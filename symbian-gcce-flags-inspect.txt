@@ -1,0 +1,161 @@
+=== GCCE FLAG FLOW INSPECTION ===
+Sun Nov 29 17:51:07 CET 2026
+
+=== cl_gcce.pm ===
+34-	GetLibList
+35-	GetRTLibList
+36-	IsTargetRT
+37-	GetToolChainAsmFileList
+38-	GetToolChainIncDir
+39-	GetToolChainPreInclude
+40-	GetToolChainPrefixFile
+41-	GetToolChainHelp_Mmp
+42:	SelectLangOptions
+43-	ArchiveObjectOption
+44-	EntryPointOption
+45-);
+46-
+47-sub GetToolChainOption($){
+48-
+49-	my $key = $_[0];
+50-
+51-	if (defined $PlatToolChainHashTbl{$key})
+52-	{
+53-		if(uc $key eq "MAP")
+54-		{
+55-			if(IsMapOptAvail() eq 0)
+56-			{
+57-				return '';
+58-			}
+59-		}
+60-		return $PlatToolChainHashTbl{$key};
+--
+166-	return "-include $IncPath\/GCCE\/GCCE.h";
+167-}
+168-
+169-sub GetToolChainPrefixFile {
+170-	my $IncPath = &main::Path_Chop(&main::EPOCIncPath);
+171-	return "$IncPath\/GCCE\/GCCE.h";
+172-}
+173-
+174:sub SelectLangOptions {
+175-	my ($Ext) = @_;
+176-	$preinclude = &GetToolChainPreInclude;
+177-	if ($Ext=~/^.cpp$/) {
+178-		return " -x c++ $preinclude ";
+179-	}
+180-	if ($Ext=~/^.cia$/) {
+181-		return " -x c++ -S -Wa,-adln ";
+182-	}
+183-	if ($Ext=~/^.c$/) {
+184-		return " -x c $preinclude ";
+185-	}
+186-	return '';
+187-}
+188-
+189-sub ArchiveObjectOption {
+190-# Alas! Couldn't find a way to say the object within the archive
+191-# even if we knew which object contains some of the symbols(like,
+192-# _E32Dll or _E32Startup). Till we find a way, we are ignoring the
+
+=== cl_gcc.pm ===
+117-	my $BasicTrgType=&main::BasicTrgType;
+118-	my @BldList=&main::BldList;
+119-	my @ChopRTWSysIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::SysIncPaths));
+120-	my @ChopRTWUserIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::UserIncPaths));
+121-	my $DefFile=&main::DefFile;
+122-	my $EPOCPath=&main::EPOCPath;
+123-	my $LinkAs=&main::LinkAs;
+124-	my $LibPath=&main::LibPath;
+125:	my @MacroList=&main::MacroList();
+126-	my $VariantFile=&main::VariantFile();
+127-	my $Plat=&main::Plat;
+128-	my $Trg=&main::Trg;
+129-	my $TrgType=&main::TrgType;
+130-	my @UidList=&main::UidList;	
+131-	my $WarningLevel=&main::CompilerOption("GCC");
+132-	my $ExportLibrary=&main::ExportLibrary;
+133-	my $NoExportLibrary=&main::NoExportLibrary;
+134-	my $SystemTrg = SystemTarget();
+135-	my %Version = &main::Version();
+136-	my $ExtraExportLibrary;
+137-	my $PrimaryExportLibrary = $ExportLibrary;
+138-	unless ($Version{explicit}) {
+139-		$ExtraExportLibrary = $ExportLibrary;
+140-		$ExtraExportLibrary =~ s/\{(\d|a|b|c|d|e|f){8}\}//i;
+141-		$PrimaryExportLibrary = $ExtraExportLibrary;
+142-	}
+143-
+--
+257-	    &main::Output("\\\n  -include \"$VariantFile\"");
+258-	}
+259-	&main::Output(
+260-		"\n",
+261-		"\n"
+262-	);
+263-
+264-	&main::Output(
+265:		"GCCFLAGS=$PlatOpt{Gcc} \\\n",
+266-		"\t\t-pipe -c -nostdinc -Wall -Wno-ctor-dtor-privacy -Wno-unknown-pragmas $WarningLevel\n",
+267-		"\n"
+268-	);
+269-
+270-	&main::Output(
+271-		"GCCDEFS ="
+272-	);
+273:	foreach(@MacroList) {
+274-		&main::Output(
+275-			" -D$_"
+276-		);
+277-	}
+278-	&main::Output(
+279-		" \$(USERDEFS)\n",
+280-		"\n"
+281-	);
+282-
+283-	foreach (@BldList) {
+284-		&main::Output(
+285-			"GCC$_ = ${GccPrefix}gcc"
+286-		);
+287-		if (/REL$/o) {
+288-			&main::Output(
+289-				      ' -s -fomit-frame-pointer ',
+290-				      $PlatOpt{Optimize}
+291-			);
+--
+296-			);
+297-			unless (&main::SrcDbg) {
+298-			    &main::Output(
+299-			    	' ', $PlatOpt{Optimize}
+300-			    );
+301-			}
+302-		}
+303-		&main::Output(
+304:			' $(GCCFLAGS)'
+305-		);
+306:		foreach (&main::MacroList($_)) {
+307-			&main::Output(
+308-				" -D$_"
+309-			);
+310-		}
+311-		&main::Output(
+312-			" \$(GCCDEFS)\n"
+313-		);
+314-	}
+315-	&main::Output(
+316-		"\n",
+317-		"\n"
+318-	);
+319-	
+320-	foreach (@BldList) {
+321-		&main::Output(
+322-			"$_ :"
+323-		);
+324-
+
+=== GCCE CONFIGURATION MACRO REFERENCES ===
+
+=== MMP UNICODE DIRECTIVES IN SDK EXAMPLES ===
+
+=== END ===
+Sun Nov 29 17:51:07 CET 2026
