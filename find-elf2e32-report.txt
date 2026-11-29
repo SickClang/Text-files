@@ -1,0 +1,42 @@
+=== RICERCA ELF2E32 ===
+Sun Nov 29 17:01:33 CET 2026
+
+=== BINARI NEL PROGETTO ===
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.o
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp.before-static-lib-imports.bak
+/data/data/com.termux/files/home/csl-gcc/bin/elf2e32
+
+=== WRAPPER GN UPOC ===
+total 16
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 abld -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 bldmake -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 bmconv -> wrapper.sh
+-rwx------. 1 u0_a747 u0_a747  70 Nov 27 23:32 cshlpcmp
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 elf2e32 -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 elftran -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 epoc -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 eshell -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 gendirective -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 genstubs -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 getexports -> wrapper.sh
+-rwx------. 1 u0_a747 u0_a747 539 Nov 27 23:32 gnupoc-common.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 makekeys -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 makesis -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 makmake -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 mifconv -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 rcomp -> wrapper.sh
+-rwx------. 1 u0_a747 u0_a747 145 Nov 27 23:32 sign.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 signsis -> wrapper.sh
+-rwx------. 1 u0_a747 u0_a747 332 Nov 27 23:32 wrapper.sh
+/data/data/com.termux/files/home/gnupoc/sign.sh
+/data/data/com.termux/files/home/gnupoc/wrapper.sh
+/data/data/com.termux/files/home/gnupoc/gnupoc-common.sh
+/data/data/com.termux/files/home/gnupoc/cshlpcmp
+
+=== BINARI INSTALLATI ===
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 24, built by NDK r30 (16248370), with debug_info, not stripped
+/data/data/com.termux/files/home/csl-gcc/bin/elf2e32: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 24, built by NDK r30 (16248370), with debug_info, not stripped
+
+=== FINE ===
