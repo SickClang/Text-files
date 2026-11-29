@@ -1,0 +1,167 @@
+=== HELLOWORLDBASIC INSPECTION ===
+Sun Nov 29 18:46:19 CET 2026
+
+=== PROJECT FILES ===
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/data/HelloWorldBasic_reg.rss
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/data/helloworldbasic.rls
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/data/helloworldbasic.rss
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/Mainpage.dox
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/annotated.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/class_c_hello_world_basic_app_ui-members.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/class_c_hello_world_basic_app_ui.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/class_c_hello_world_basic_app_view-members.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/class_c_hello_world_basic_app_view.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/class_c_hello_world_basic_application-members.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/class_c_hello_world_basic_application.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/class_c_hello_world_basic_document-members.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/class_c_hello_world_basic_document.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/doxygen.png
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/files.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/functions.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/functions_func.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/functions_vars.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/helloworldbasic_8cpp-source.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/helloworldbasic_8mmp-source.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/helloworldbasicapplication_8cpp-source.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/helloworldbasicapplication_8h-source.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/helloworldbasicappui_8cpp-source.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/helloworldbasicappui_8h-source.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/helloworldbasicappview_8cpp-source.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/helloworldbasicappview_8h-source.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/helloworldbasicdocument_8cpp-source.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/helloworldbasicdocument_8h-source.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/index.html
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/style.css
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/tab_b.gif
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/tab_l.gif
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/tab_r.gif
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/tabs.css
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/doc/top.gif
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/gfx/qgn_menu_helloworldbasic.svg
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/group/Icons_scalable_dc.mk
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/group/bld.inf
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/group/helloworldbasic.mmp
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/inc/Hello.txt
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/inc/helloworldbasic.hrh
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/inc/helloworldbasic.pan
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/inc/helloworldbasicapplication.h
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/inc/helloworldbasicappui.h
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/inc/helloworldbasicappview.h
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/inc/helloworldbasicdocument.h
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/sis/backup_registration.xml
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/sis/helloworldbasic_armv5.pkg
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/sis/helloworldbasic_armv5_abiv2.pkg
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/sis/helloworldbasic_gcce.pkg
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/src/helloworldbasic.cpp
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/src/helloworldbasicapplication.cpp
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/src/helloworldbasicappui.cpp
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/src/helloworldbasicappview.cpp
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/src/helloworldbasicdocument.cpp
+
+=== MMP ===
+     1	/*
+     2	* ==============================================================================
+     3	*  Name        : helloworldbasic.mmp
+     4	*  Part of     : Helloworldbasic
+     5	*  Interface   : 
+     6	*  Description : 
+     7	*  Version     : 
+     8	*
+     9	*  Copyright (c) 2005-2006 Nokia Corporation.
+    10	*  This material, including documentation and any related 
+    11	*  computer programs, is protected by copyright controlled by 
+    12	*  Nokia Corporation.
+    13	* ==============================================================================
+    14	*/
+    15	
+    16	TARGET            HelloWorldBasic.exe
+    17	TARGETTYPE        exe
+    18	UID		  0x100039CE 0xA000017F
+    19	
+    20	SECUREID	  0xA000017F
+    21	EPOCSTACKSIZE	  0x5000
+    22	
+    23	SOURCEPATH        ..\src
+    24	SOURCE            HelloWorldBasic.cpp
+    25	SOURCE            HelloWorldBasicApplication.cpp
+    26	SOURCE            HelloWorldBasicAppView.cpp
+    27	SOURCE            HelloWorldBasicAppUi.cpp
+    28	SOURCE            HelloWorldBasicDocument.cpp
+    29	
+    30	SOURCEPATH        ..\data
+    31	
+    32	START RESOURCE    HelloWorldBasic.rss
+    33	HEADER
+    34	TARGETPATH resource\apps
+    35	END //RESOURCE
+    36	
+    37	START RESOURCE    HelloWorldBasic_reg.rss
+    38	#ifdef WINSCW
+    39	TARGETPATH 	  \private\10003a3f\apps
+    40	#else
+    41	TARGETPATH 	  \private\10003a3f\import\apps
+    42	#endif
+    43	END //RESOURCE
+    44	
+    45	
+    46	
+    47	USERINCLUDE       ..\inc
+    48	
+    49	SYSTEMINCLUDE     \epoc32\include
+    50	
+    51	LIBRARY           euser.lib
+    52	LIBRARY           apparc.lib
+    53	LIBRARY           cone.lib
+    54	LIBRARY           eikcore.lib
+    55	LIBRARY           avkon.lib
+    56	LIBRARY           commonengine.lib
+    57	LIBRARY		  efsrv.lib 
+    58	LIBRARY           estor.lib
+    59	
+    60	LANG SC
+    61	
+    62	VENDORID	  	  0
+    63	CAPABILITY	NONE
+    64	
+    65	// End of File
+    66	
+
+=== BLD.INF ===
+     1	/*
+     2	* ==============================================================================
+     3	*  Name        : bld.inf
+     4	*  Part of     : Helloworldbasic
+     5	*  Interface   : 
+     6	*  Description : 
+     7	*  Version     : 
+     8	*
+     9	*  Copyright (c) 2005-2006 Nokia Corporation.
+    10	*  This material, including documentation and any related 
+    11	*  computer programs, is protected by copyright controlled by 
+    12	*  Nokia Corporation.
+    13	* ==============================================================================
+    14	*/
+    15	
+    16	PRJ_PLATFORMS
+    17	
+    18	PRJ_EXPORTS
+    19	..\inc\hello.txt ..\winscw\c\private\A000017F\hello.txt
+    20	
+    21	PRJ_MMPFILES
+    22	
+    23	gnumakefile icons_scalable_dc.mk
+    24	
+    25	HelloWorldBasic.mmp
+    26	
+
+=== EXISTING MAKEFILES ===
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/group/Icons_scalable_dc.mk
+/data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/group/Icons_scalable_dc.mk
+
+=== EXISTING UNICODE DEFINITIONS ===
+
+=== ABLD AND MAKMAKE TOOLS ===
+-rw-------. 1 u0_a747 u0_a747 19187 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/abld.pl
+-rw-------. 1 u0_a747 u0_a747 28451 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl
+
+=== END ===
