@@ -1,0 +1,55 @@
+================================================
+TEST LINKING IMPORT STATICI SYMBIAN
+Sun Nov 29 16:54:33 CET 2026
+================================================
+
+=== VERIFICA FILE ===
+OK: /data/data/com.termux/files/home/symbian-test-static-import/euser_test.o
+OK: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib
+OK: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/drtaeabi.dso
+OK: /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld
+
+=== LINKING ===
+LINK_EXIT=0
+
+=== FILE ELF ===
+/data/data/com.termux/files/home/symbian-test-static-import/euser_test_static.elf: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, not stripped
+
+=== MARKER IMPORT DLL ===
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+IMPORT #<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+
+=== RELOCATION ===
+
+Relocation section '.rel.plt' at offset 0xad4 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00008080  00001115 R_ARM_GLOB_DAT         00008074   _ZN4User5AfterE27TTimeIntervalMicroSeconds32
+
+Relocation section '.relStubCode' at offset 0xadc contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00008078  00000a02 R_ARM_ABS32            00000000   #<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+
+=== SIMBOLI RILEVANTI ===
+     8: 00008001    32 FUNC    LOCAL  HIDDEN    2 E32Main@@euser_test
+    10: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND #<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+    17: 00008074     0 FUNC    GLOBAL DEFAULT    3 _ZN4User5AfterE27TTimeIntervalMicroSeconds32@@euser_test
+    27: 00000000     4 NOTYPE  GLOBAL DEFAULT  UND __aeabi_unwind_cpp_pr0@drtaeabi{000a0000}.dll (4)
+   266: 00008001    32 FUNC    LOCAL  HIDDEN    2 E32Main
+   270: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND #<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+   277: 00008074     0 FUNC    GLOBAL DEFAULT    3 _ZN4User5AfterE27TTimeIntervalMicroSeconds32
+   287: 00000000     4 NOTYPE  GLOBAL DEFAULT  UND __aeabi_unwind_cpp_pr0@@drtaeabi{000a0000}.dll
+
+=== SEZIONI ===
+  [ 1] .data             PROGBITS        00400000 000510 000000 00  WA  0   0  1
+  [ 2] .text             PROGBITS        00008000 0000b8 000074 00  AX  0   0  4
+  [ 5] .rodata           PROGBITS        00008088 000140 0003b8 00   A  0   0  8
+  [11] .dynsym           DYNSYM          00000000 0006a0 0001d0 10     12   8  4
+  [13] .gnu.version      VERSYM          00000000 0009ce 00003a 02     11   0  2
+  [14] .gnu.version_d    VERDEF          00000000 000a08 00004c 00     12   3  4
+  [15] .gnu.version_r    VERNEED         00000000 000a54 000020 00     12   1  4
+  [18] .rel.plt          REL             00000000 000ad4 000008 08     11   4  4
+  [20] .relStubCode      REL             00000000 000adc 000008 08     11   3  4
+  [21] .directive        PROGBITS        00000000 000ae4 000040 00      0   0  1
+
+=== FINE REPORT ===
