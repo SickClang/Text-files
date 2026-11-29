@@ -1,0 +1,795 @@
+GnuPoc patch: controllo SDK reale
+Data: Sun Nov 29 19:51:35 CET 2026
+
+FILE ESISTENTI E TERMINAZIONI CRLF
+
+abld | NUOVO FILE
+abld.pl | bytes=19187 | CR=745
+aiftool | NUOVO FILE
+armutl.pm | bytes=4377 | CR=195
+bldmake | NUOVO FILE
+bldmake.pl | bytes=46100 | CR=1825
+bmconv | NUOVO FILE
+bpabiutl.pm | bytes=2408 | CR=95
+checkgcc.pm | bytes=2338 | CR=87
+cjpeg | NUOVO FILE
+cl_arm.pm | bytes=44715 | CR=1549
+cl_bpabi.pm | bytes=46400 | CR=1818
+cl_codewarrior.pm | bytes=25701 | CR=1095
+cl_generic.pm | bytes=18707 | CR=803
+cl_tools.pm | bytes=11313 | CR=559
+cnvtool.pl | bytes=56953 | CR=1259
+compilation_config/armv5_abiv2.mk | bytes=13190 | CR=426
+compilation_config/gcce.mk | bytes=13128 | CR=427
+cshlpcmp.pl | bytes=7713 | CR=321
+cshlpcmp/perl/asptmlfl.pm | bytes=43624 | CR=1744
+cshlpcmp/perl/cshlpfl.pm | bytes=14315 | CR=600
+cshlpcmp/perl/csptmlfl.pm | bytes=61734 | CR=2516
+cshlpcmp/perl/custfile.pm | bytes=39901 | CR=1561
+cshlpcmp/perl/parastyle.pm | bytes=9378 | CR=369
+cshlpcmp/perl/projfile.pm | bytes=26799 | CR=1167
+cshlpcmp/perl/rtffile.pm | bytes=6633 | CR=269
+def2dll | NUOVO FILE
+def2dll.bat | bytes=7195 | CR=268
+defutl.pm | bytes=4906 | CR=176
+e32env.pm | bytes=1704 | CR=54
+e32plat.pm | bytes=14061 | CR=618
+e32tpver.pm | bytes=295 | CR=21
+e32variant.pm | bytes=2655 | CR=117
+efreeze.pl | bytes=8303 | CR=297
+elf2e32 | NUOVO FILE
+elftran | NUOVO FILE
+epoc | NUOVO FILE
+epoc.pl | bytes=6061 | CR=246
+epocaif.pl | bytes=12500 | CR=502
+epocmbm.pl | bytes=2679 | CR=119
+epocrc.pl | bytes=13652 | CR=560
+eshell | NUOVO FILE
+eshell.pl | bytes=3487 | CR=157
+extmake | NUOVO FILE
+fixupsym.pl | bytes=9227 | CR=434
+fixviafile.pl | bytes=1657 | CR=61
+genbldinf.pl | NUOVO FILE
+gendirective | NUOVO FILE
+genstubs | NUOVO FILE
+genutl.pm | bytes=2182 | CR=98
+hpsym.pl | bytes=3943 | CR=191
+ide_cw.pm | bytes=125624 | CR=4038
+lockit_info.pm | bytes=5768 | CR=233
+makdeps.pm | bytes=11277 | CR=356
+makedef.pl | bytes=13697 | CR=476
+makekeys | NUOVO FILE
+makesis | NUOVO FILE
+makhelp.pm | bytes=5569 | CR=173
+makmake | NUOVO FILE
+makmake.pl | bytes=28451 | CR=1219
+maksym.pl | bytes=8180 | CR=345
+memtrace.pl | bytes=6157 | CR=260
+mifconv | NUOVO FILE
+mmp.pm | bytes=52078 | CR=1874
+modload.pm | bytes=1061 | CR=55
+output.pm | bytes=1847 | CR=101
+pathutl.pm | bytes=8440 | CR=332
+perllib/args.pm | bytes=28718 | CR=1082
+perllib/devtools.pm | bytes=16610 | CR=687
+perllib/params.pm | bytes=28457 | CR=1080
+perllib/xml/dom.pm | bytes=107472 | CR=4986
+petran | NUOVO FILE
+pfsdump | NUOVO FILE
+prepdef.pl | bytes=2542 | CR=109
+prepfile.pm | bytes=3656 | CR=136
+preprocessor.pm | bytes=1511 | CR=91
+rcomp | NUOVO FILE
+rtf2ptml | NUOVO FILE
+scanlog.pl | bytes=7513 | CR=353
+setupcomms | NUOVO FILE
+signsis | NUOVO FILE
+tranasm | NUOVO FILE
+tranasm.bat | bytes=38480 | CR=1415
+trgtype.pm | bytes=8530 | CR=364
+winutl.pm | bytes=7348 | CR=296
+
+DRY-RUN DIRETTO SULL'SDK REALE
+Nessuna modifica prevista.
+
+checking file abld
+checking file abld.pl
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 14 (different line endings).
+Hunk #3 FAILED at 67 (different line endings).
+Hunk #4 FAILED at 76 (different line endings).
+Hunk #5 FAILED at 142 (different line endings).
+Hunk #6 FAILED at 153 (different line endings).
+Hunk #7 FAILED at 270 (different line endings).
+Hunk #8 FAILED at 291 (different line endings).
+Hunk #9 FAILED at 336 (different line endings).
+Hunk #10 FAILED at 367 (different line endings).
+Hunk #11 FAILED at 422 (different line endings).
+Hunk #12 FAILED at 444 (different line endings).
+Hunk #13 FAILED at 457 (different line endings).
+Hunk #14 FAILED at 499 (different line endings).
+Hunk #15 FAILED at 549 (different line endings).
+Hunk #16 FAILED at 565 (different line endings).
+Hunk #17 FAILED at 573 (different line endings).
+Hunk #18 FAILED at 598 (different line endings).
+Hunk #19 FAILED at 647 (different line endings).
+Hunk #20 FAILED at 675 (different line endings).
+20 out of 20 hunks FAILED
+checking file aiftool
+checking file armutl.pm
+Hunk #1 FAILED at 6 (different line endings).
+Hunk #2 FAILED at 47 (different line endings).
+2 out of 2 hunks FAILED
+checking file bldmake
+checking file bldmake.pl
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 19 (different line endings).
+Hunk #3 FAILED at 103 (different line endings).
+Hunk #4 FAILED at 118 (different line endings).
+Hunk #5 FAILED at 154 (different line endings).
+Hunk #6 FAILED at 238 (different line endings).
+Hunk #7 FAILED at 248 (different line endings).
+Hunk #8 FAILED at 256 (different line endings).
+Hunk #9 FAILED at 291 (different line endings).
+Hunk #10 FAILED at 341 (different line endings).
+Hunk #11 FAILED at 361 (different line endings).
+Hunk #12 FAILED at 373 (different line endings).
+Hunk #13 FAILED at 390 (different line endings).
+Hunk #14 FAILED at 412 (different line endings).
+Hunk #15 FAILED at 449 (different line endings).
+Hunk #16 FAILED at 471 (different line endings).
+Hunk #17 FAILED at 500 (different line endings).
+Hunk #18 FAILED at 518 (different line endings).
+Hunk #19 FAILED at 546 (different line endings).
+Hunk #20 FAILED at 557 (different line endings).
+Hunk #21 FAILED at 589 (different line endings).
+Hunk #22 FAILED at 649 (different line endings).
+Hunk #23 FAILED at 698 (different line endings).
+Hunk #24 FAILED at 713 (different line endings).
+Hunk #25 FAILED at 726 (different line endings).
+Hunk #26 FAILED at 778 (different line endings).
+Hunk #27 FAILED at 787 (different line endings).
+Hunk #28 FAILED at 799 (different line endings).
+Hunk #29 FAILED at 825 (different line endings).
+Hunk #30 FAILED at 846 (different line endings).
+Hunk #31 FAILED at 881 (different line endings).
+Hunk #32 FAILED at 957 (different line endings).
+Hunk #33 FAILED at 1029 (different line endings).
+Hunk #34 FAILED at 1063 (different line endings).
+Hunk #35 FAILED at 1115 (different line endings).
+Hunk #36 FAILED at 1172 (different line endings).
+Hunk #37 FAILED at 1363 (different line endings).
+Hunk #38 FAILED at 1378 (different line endings).
+Hunk #39 FAILED at 1394 (different line endings).
+Hunk #40 FAILED at 1474 (different line endings).
+Hunk #41 FAILED at 1496 (different line endings).
+Hunk #42 FAILED at 1565 (different line endings).
+Hunk #43 FAILED at 1592 (different line endings).
+Hunk #44 FAILED at 1626 (different line endings).
+Hunk #45 FAILED at 1687 (different line endings).
+Hunk #46 FAILED at 1771 (different line endings).
+46 out of 46 hunks FAILED
+checking file bmconv
+checking file bpabiutl.pm
+Hunk #1 FAILED at 6 (different line endings).
+Hunk #2 FAILED at 22 (different line endings).
+Hunk #3 FAILED at 48 (different line endings).
+Hunk #4 FAILED at 66 (different line endings).
+Hunk #5 FAILED at 76 (different line endings).
+5 out of 5 hunks FAILED
+checking file checkgcc.pm
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 6 (different line endings).
+2 out of 2 hunks FAILED
+checking file cjpeg
+checking file cl_arm.pm
+Hunk #1 FAILED at 4 (different line endings).
+Hunk #2 FAILED at 59 (different line endings).
+Hunk #3 FAILED at 102 (different line endings).
+Hunk #4 FAILED at 247 (different line endings).
+Hunk #5 FAILED at 323 (different line endings).
+Hunk #6 FAILED at 410 (different line endings).
+Hunk #7 FAILED at 445 (different line endings).
+Hunk #8 FAILED at 467 (different line endings).
+Hunk #9 FAILED at 546 (different line endings).
+Hunk #10 FAILED at 554 (different line endings).
+Hunk #11 FAILED at 654 (different line endings).
+Hunk #12 FAILED at 738 (different line endings).
+Hunk #13 FAILED at 767 (different line endings).
+Hunk #14 FAILED at 781 (different line endings).
+Hunk #15 FAILED at 802 (different line endings).
+Hunk #16 FAILED at 821 (different line endings).
+Hunk #17 FAILED at 838 (different line endings).
+Hunk #18 FAILED at 848 (different line endings).
+Hunk #19 FAILED at 872 (different line endings).
+Hunk #20 FAILED at 892 (different line endings).
+Hunk #21 FAILED at 938 (different line endings).
+Hunk #22 FAILED at 954 (different line endings).
+Hunk #23 FAILED at 1052 (different line endings).
+Hunk #24 FAILED at 1067 (different line endings).
+Hunk #25 FAILED at 1079 (different line endings).
+Hunk #26 FAILED at 1096 (different line endings).
+Hunk #27 FAILED at 1107 (different line endings).
+Hunk #28 FAILED at 1131 (different line endings).
+Hunk #29 FAILED at 1265 (different line endings).
+Hunk #30 FAILED at 1299 (different line endings).
+Hunk #31 FAILED at 1331 (different line endings).
+Hunk #32 FAILED at 1366 (different line endings).
+Hunk #33 FAILED at 1379 (different line endings).
+Hunk #34 FAILED at 1428 (different line endings).
+Hunk #35 FAILED at 1446 (different line endings).
+Hunk #36 FAILED at 1466 (different line endings).
+Hunk #37 FAILED at 1492 (different line endings).
+Hunk #38 FAILED at 1515 (different line endings).
+38 out of 38 hunks FAILED
+checking file cl_bpabi.pm
+Hunk #1 FAILED at 4 (different line endings).
+Hunk #2 FAILED at 62 (different line endings).
+Hunk #3 FAILED at 76 (different line endings).
+Hunk #4 FAILED at 113 (different line endings).
+Hunk #5 FAILED at 131 (different line endings).
+Hunk #6 FAILED at 182 (different line endings).
+Hunk #7 FAILED at 217 (different line endings).
+Hunk #8 FAILED at 232 (different line endings).
+Hunk #9 FAILED at 437 (different line endings).
+Hunk #10 FAILED at 472 (different line endings).
+Hunk #11 FAILED at 485 (different line endings).
+Hunk #12 FAILED at 546 (different line endings).
+Hunk #13 FAILED at 554 (different line endings).
+Hunk #14 FAILED at 682 (different line endings).
+Hunk #15 FAILED at 704 (different line endings).
+Hunk #16 FAILED at 737 (different line endings).
+Hunk #17 FAILED at 748 (different line endings).
+Hunk #18 FAILED at 759 (different line endings).
+Hunk #19 FAILED at 769 (different line endings).
+Hunk #20 FAILED at 778 (different line endings).
+Hunk #21 FAILED at 843 (different line endings).
+Hunk #22 FAILED at 855 (different line endings).
+Hunk #23 FAILED at 877 (different line endings).
+Hunk #24 FAILED at 887 (different line endings).
+Hunk #25 FAILED at 995 (different line endings).
+Hunk #26 FAILED at 1012 (different line endings).
+Hunk #27 FAILED at 1044 (different line endings).
+Hunk #28 FAILED at 1054 (different line endings).
+Hunk #29 FAILED at 1077 (different line endings).
+Hunk #30 FAILED at 1218 (different line endings).
+Hunk #31 FAILED at 1276 (different line endings).
+Hunk #32 FAILED at 1317 (different line endings).
+Hunk #33 FAILED at 1344 (different line endings).
+Hunk #34 FAILED at 1359 (different line endings).
+Hunk #35 FAILED at 1370 (different line endings).
+Hunk #36 FAILED at 1434 (different line endings).
+Hunk #37 FAILED at 1453 (different line endings).
+Hunk #38 FAILED at 1473 (different line endings).
+Hunk #39 FAILED at 1499 (different line endings).
+Hunk #40 FAILED at 1519 (different line endings).
+Hunk #41 FAILED at 1663 (different line endings).
+Hunk #42 FAILED at 1761 (different line endings).
+42 out of 42 hunks FAILED
+checking file cl_codewarrior.pm
+Hunk #1 FAILED at 4 (different line endings).
+Hunk #2 FAILED at 40 (different line endings).
+Hunk #3 FAILED at 141 (different line endings).
+Hunk #4 FAILED at 172 (different line endings).
+Hunk #5 FAILED at 234 (different line endings).
+Hunk #6 FAILED at 277 (different line endings).
+Hunk #7 FAILED at 309 (different line endings).
+Hunk #8 FAILED at 320 (different line endings).
+Hunk #9 FAILED at 331 (different line endings).
+Hunk #10 FAILED at 368 (different line endings).
+Hunk #11 FAILED at 400 (different line endings).
+Hunk #12 FAILED at 409 (different line endings).
+Hunk #13 FAILED at 443 (different line endings).
+Hunk #14 FAILED at 456 (different line endings).
+Hunk #15 FAILED at 481 (different line endings).
+Hunk #16 FAILED at 497 (different line endings).
+Hunk #17 FAILED at 543 (different line endings).
+Hunk #18 FAILED at 559 (different line endings).
+Hunk #19 FAILED at 586 (different line endings).
+Hunk #20 FAILED at 601 (different line endings).
+Hunk #21 FAILED at 623 (different line endings).
+Hunk #22 FAILED at 699 (different line endings).
+Hunk #23 FAILED at 725 (different line endings).
+Hunk #24 FAILED at 761 (different line endings).
+Hunk #25 FAILED at 774 (different line endings).
+Hunk #26 FAILED at 809 (different line endings).
+Hunk #27 FAILED at 839 (different line endings).
+Hunk #28 FAILED at 869 (different line endings).
+Hunk #29 FAILED at 878 (different line endings).
+Hunk #30 FAILED at 897 (different line endings).
+Hunk #31 FAILED at 914 (different line endings).
+Hunk #32 FAILED at 922 (different line endings).
+Hunk #33 FAILED at 944 (different line endings).
+Hunk #34 FAILED at 971 (different line endings).
+Hunk #35 FAILED at 991 (different line endings).
+Hunk #36 FAILED at 1001 (different line endings).
+Hunk #37 FAILED at 1046 (different line endings).
+Hunk #38 FAILED at 1075 (different line endings).
+38 out of 38 hunks FAILED
+checking file cl_generic.pm
+Hunk #1 FAILED at 38 (different line endings).
+Hunk #2 FAILED at 86 (different line endings).
+Hunk #3 FAILED at 117 (different line endings).
+Hunk #4 FAILED at 308 (different line endings).
+Hunk #5 FAILED at 422 (different line endings).
+Hunk #6 FAILED at 431 (different line endings).
+Hunk #7 FAILED at 446 (different line endings).
+Hunk #8 FAILED at 461 (different line endings).
+Hunk #9 FAILED at 571 (different line endings).
+Hunk #10 FAILED at 607 (different line endings).
+Hunk #11 FAILED at 644 (different line endings).
+11 out of 11 hunks FAILED
+checking file cl_tools.pm
+Hunk #1 FAILED at 243 (different line endings).
+1 out of 1 hunk FAILED
+checking file cnvtool.pl
+Hunk #1 FAILED at 734 (different line endings).
+1 out of 1 hunk FAILED
+checking file compilation_config/armv5_abiv2.mk
+Hunk #1 FAILED at 139 (different line endings).
+Hunk #2 FAILED at 179 (different line endings).
+Hunk #3 FAILED at 284 (different line endings).
+Hunk #4 FAILED at 341 (different line endings).
+Hunk #5 FAILED at 410 (different line endings).
+5 out of 5 hunks FAILED
+checking file compilation_config/gcce.mk
+Hunk #1 FAILED at 140 (different line endings).
+Hunk #2 FAILED at 180 (different line endings).
+2 out of 2 hunks FAILED
+checking file cshlpcmp.pl
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 41 (different line endings).
+Hunk #3 FAILED at 98 (different line endings).
+Hunk #4 FAILED at 144 (different line endings).
+4 out of 4 hunks FAILED
+checking file cshlpcmp/perl/asptmlfl.pm
+Hunk #1 FAILED at 1303 (different line endings).
+1 out of 1 hunk FAILED
+checking file cshlpcmp/perl/cshlpfl.pm
+Hunk #1 FAILED at 137 (different line endings).
+1 out of 1 hunk FAILED
+checking file cshlpcmp/perl/csptmlfl.pm
+Hunk #1 FAILED at 1569 (different line endings).
+1 out of 1 hunk FAILED
+checking file cshlpcmp/perl/custfile.pm
+Hunk #1 FAILED at 1055 (different line endings).
+Hunk #2 FAILED at 1106 (different line endings).
+2 out of 2 hunks FAILED
+checking file cshlpcmp/perl/parastyle.pm
+Hunk #1 FAILED at 17 (different line endings).
+1 out of 1 hunk FAILED
+checking file cshlpcmp/perl/projfile.pm
+Hunk #1 FAILED at 42 (different line endings).
+Hunk #2 FAILED at 335 (different line endings).
+Hunk #3 FAILED at 512 (different line endings).
+Hunk #4 FAILED at 524 (different line endings).
+Hunk #5 FAILED at 542 (different line endings).
+Hunk #6 FAILED at 567 (different line endings).
+Hunk #7 FAILED at 584 (different line endings).
+Hunk #8 FAILED at 634 (different line endings).
+Hunk #9 FAILED at 694 (different line endings).
+9 out of 9 hunks FAILED
+checking file cshlpcmp/perl/rtffile.pm
+Hunk #1 FAILED at 106 (different line endings).
+1 out of 1 hunk FAILED
+checking file def2dll
+checking file def2dll.bat
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 20 (different line endings).
+Hunk #3 FAILED at 114 (different line endings).
+Hunk #4 FAILED at 167 (different line endings).
+Hunk #5 FAILED at 179 (different line endings).
+Hunk #6 FAILED at 196 (different line endings).
+Hunk #7 FAILED at 235 (different line endings).
+Hunk #8 FAILED at 245 (different line endings).
+8 out of 8 hunks FAILED
+checking file defutl.pm
+Hunk #1 FAILED at 8 (different line endings).
+1 out of 1 hunk FAILED
+checking file e32env.pm
+Hunk #1 FAILED at 6 (different line endings).
+Hunk #2 FAILED at 14 (different line endings).
+2 out of 2 hunks FAILED
+checking file e32plat.pm
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 9 (different line endings).
+Hunk #3 FAILED at 24 (different line endings).
+Hunk #4 FAILED at 40 (different line endings).
+Hunk #5 FAILED at 134 (different line endings).
+Hunk #6 FAILED at 188 (different line endings).
+Hunk #7 FAILED at 198 (different line endings).
+Hunk #8 FAILED at 208 (different line endings).
+Hunk #9 FAILED at 274 (different line endings).
+Hunk #10 FAILED at 300 (different line endings).
+Hunk #11 FAILED at 354 (different line endings).
+Hunk #12 FAILED at 366 (different line endings).
+Hunk #13 FAILED at 398 (different line endings).
+Hunk #14 FAILED at 446 (different line endings).
+Hunk #15 FAILED at 492 (different line endings).
+Hunk #16 FAILED at 601 (different line endings).
+16 out of 16 hunks FAILED
+checking file e32tpver.pm
+Hunk #1 FAILED at 6 (different line endings).
+1 out of 1 hunk FAILED
+checking file e32variant.pm
+Hunk #1 FAILED at 2 (different line endings).
+Hunk #2 FAILED at 10 (different line endings).
+Hunk #3 FAILED at 20 (different line endings).
+Hunk #4 FAILED at 29 (different line endings).
+Hunk #5 FAILED at 49 (different line endings).
+Hunk #6 FAILED at 65 (different line endings).
+Hunk #7 FAILED at 87 (different line endings).
+7 out of 7 hunks FAILED
+checking file efreeze.pl
+Hunk #1 FAILED at 19 (different line endings).
+1 out of 1 hunk FAILED
+checking file elf2e32
+checking file elftran
+checking file epoc
+checking file epoc.pl
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 107 (different line endings).
+Hunk #3 FAILED at 117 (different line endings).
+Hunk #4 FAILED at 137 (different line endings).
+Hunk #5 FAILED at 205 (different line endings).
+5 out of 5 hunks FAILED
+checking file epocaif.pl
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 18 (different line endings).
+Hunk #3 FAILED at 39 (different line endings).
+Hunk #4 FAILED at 108 (different line endings).
+Hunk #5 FAILED at 151 (different line endings).
+Hunk #6 FAILED at 176 (different line endings).
+Hunk #7 FAILED at 187 (different line endings).
+Hunk #8 FAILED at 209 (different line endings).
+Hunk #9 FAILED at 230 (different line endings).
+Hunk #10 FAILED at 248 (different line endings).
+Hunk #11 FAILED at 279 (different line endings).
+Hunk #12 FAILED at 301 (different line endings).
+Hunk #13 FAILED at 319 (different line endings).
+Hunk #14 FAILED at 330 (different line endings).
+Hunk #15 FAILED at 346 (different line endings).
+Hunk #16 FAILED at 372 (different line endings).
+16 out of 16 hunks FAILED
+checking file epocmbm.pl
+Hunk #1 FAILED at 14 (different line endings).
+Hunk #2 FAILED at 89 (different line endings).
+2 out of 2 hunks FAILED
+checking file epocrc.pl
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 17 (different line endings).
+Hunk #3 FAILED at 169 (different line endings).
+3 out of 3 hunks FAILED
+checking file eshell
+checking file eshell.pl
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 98 (different line endings).
+Hunk #3 FAILED at 109 (different line endings).
+Hunk #4 FAILED at 131 (different line endings).
+4 out of 4 hunks FAILED
+checking file extmake
+checking file fixupsym.pl
+Hunk #1 FAILED at 406 (different line endings).
+1 out of 1 hunk FAILED
+checking file fixviafile.pl
+Hunk #1 FAILED at 16 (different line endings).
+1 out of 1 hunk FAILED
+checking file genbldinf.pl
+checking file gendirective
+checking file genstubs
+checking file genutl.pm
+Hunk #1 FAILED at 6 (different line endings).
+1 out of 1 hunk FAILED
+checking file hpsym.pl
+Hunk #1 FAILED at 161 (different line endings).
+1 out of 1 hunk FAILED
+checking file ide_cw.pm
+Hunk #1 FAILED at 1261 (different line endings).
+1 out of 1 hunk FAILED
+checking file lockit_info.pm
+Hunk #1 FAILED at 22 (different line endings).
+Hunk #2 FAILED at 30 (different line endings).
+Hunk #3 FAILED at 48 (different line endings).
+Hunk #4 FAILED at 67 (different line endings).
+Hunk #5 FAILED at 80 (different line endings).
+Hunk #6 FAILED at 99 (different line endings).
+Hunk #7 FAILED at 118 (different line endings).
+Hunk #8 FAILED at 127 (different line endings).
+Hunk #9 FAILED at 139 (different line endings).
+Hunk #10 FAILED at 158 (different line endings).
+Hunk #11 FAILED at 171 (different line endings).
+Hunk #12 FAILED at 206 (different line endings).
+12 out of 12 hunks FAILED
+checking file makdeps.pm
+Hunk #1 FAILED at 7 (different line endings).
+Hunk #2 FAILED at 23 (different line endings).
+Hunk #3 FAILED at 58 (different line endings).
+Hunk #4 FAILED at 72 (different line endings).
+Hunk #5 FAILED at 96 (different line endings).
+Hunk #6 FAILED at 116 (different line endings).
+Hunk #7 FAILED at 163 (different line endings).
+Hunk #8 FAILED at 184 (different line endings).
+Hunk #9 FAILED at 246 (different line endings).
+Hunk #10 FAILED at 296 (different line endings).
+Hunk #11 FAILED at 322 (different line endings).
+11 out of 11 hunks FAILED
+checking file makedef.pl
+Hunk #1 FAILED at 21 (different line endings).
+Hunk #2 FAILED at 221 (different line endings).
+Hunk #3 FAILED at 261 (different line endings).
+Hunk #4 FAILED at 272 (different line endings).
+4 out of 4 hunks FAILED
+checking file makekeys
+checking file makesis
+checking file makhelp.pm
+Hunk #1 FAILED at 4 (different line endings).
+Hunk #2 FAILED at 14 (different line endings).
+Hunk #3 FAILED at 26 (different line endings).
+Hunk #4 FAILED at 87 (different line endings).
+4 out of 4 hunks FAILED
+checking file makmake
+checking file makmake.pl
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 20 (different line endings).
+Hunk #3 FAILED at 60 (different line endings).
+Hunk #4 FAILED at 110 (different line endings).
+Hunk #5 FAILED at 180 (different line endings).
+Hunk #6 FAILED at 287 (different line endings).
+Hunk #7 FAILED at 341 (different line endings).
+Hunk #8 FAILED at 359 (different line endings).
+Hunk #9 FAILED at 503 (different line endings).
+Hunk #10 FAILED at 527 (different line endings).
+Hunk #11 FAILED at 537 (different line endings).
+Hunk #12 FAILED at 546 (different line endings).
+Hunk #13 FAILED at 617 (different line endings).
+Hunk #14 FAILED at 655 (different line endings).
+Hunk #15 FAILED at 725 (different line endings).
+Hunk #16 FAILED at 745 (different line endings).
+Hunk #17 FAILED at 840 (different line endings).
+Hunk #18 FAILED at 903 (different line endings).
+Hunk #19 FAILED at 920 (different line endings).
+Hunk #20 FAILED at 949 (different line endings).
+Hunk #21 FAILED at 993 (different line endings).
+Hunk #22 FAILED at 1023 (different line endings).
+Hunk #23 FAILED at 1082 (different line endings).
+Hunk #24 FAILED at 1100 (different line endings).
+Hunk #25 FAILED at 1127 (different line endings).
+25 out of 25 hunks FAILED
+checking file maksym.pl
+Hunk #1 FAILED at 322 (different line endings).
+1 out of 1 hunk FAILED
+checking file memtrace.pl
+Hunk #1 FAILED at 237 (different line endings).
+1 out of 1 hunk FAILED
+checking file mifconv
+checking file mmp.pm
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 6 (different line endings).
+Hunk #3 FAILED at 27 (different line endings).
+Hunk #4 FAILED at 48 (different line endings).
+Hunk #5 FAILED at 69 (different line endings).
+Hunk #6 FAILED at 303 (different line endings).
+Hunk #7 FAILED at 318 (different line endings).
+Hunk #8 FAILED at 326 (different line endings).
+Hunk #9 FAILED at 334 (different line endings).
+Hunk #10 FAILED at 360 (different line endings).
+Hunk #11 FAILED at 392 (different line endings).
+Hunk #12 FAILED at 401 (different line endings).
+Hunk #13 FAILED at 414 (different line endings).
+Hunk #14 FAILED at 422 (different line endings).
+Hunk #15 FAILED at 433 (different line endings).
+Hunk #16 FAILED at 441 (different line endings).
+Hunk #17 FAILED at 449 (different line endings).
+Hunk #18 FAILED at 465 (different line endings).
+Hunk #19 FAILED at 474 (different line endings).
+Hunk #20 FAILED at 507 (different line endings).
+Hunk #21 FAILED at 518 (different line endings).
+Hunk #22 FAILED at 542 (different line endings).
+Hunk #23 FAILED at 572 (different line endings).
+Hunk #24 FAILED at 585 (different line endings).
+Hunk #25 FAILED at 618 (different line endings).
+Hunk #26 FAILED at 669 (different line endings).
+Hunk #27 FAILED at 688 (different line endings).
+Hunk #28 FAILED at 698 (different line endings).
+Hunk #29 FAILED at 709 (different line endings).
+Hunk #30 FAILED at 728 (different line endings).
+Hunk #31 FAILED at 761 (different line endings).
+Hunk #32 FAILED at 791 (different line endings).
+Hunk #33 FAILED at 807 (different line endings).
+Hunk #34 FAILED at 820 (different line endings).
+Hunk #35 FAILED at 852 (different line endings).
+Hunk #36 FAILED at 860 (different line endings).
+Hunk #37 FAILED at 868 (different line endings).
+Hunk #38 FAILED at 888 (different line endings).
+Hunk #39 FAILED at 899 (different line endings).
+Hunk #40 FAILED at 914 (different line endings).
+Hunk #41 FAILED at 922 (different line endings).
+Hunk #42 FAILED at 937 (different line endings).
+Hunk #43 FAILED at 948 (different line endings).
+Hunk #44 FAILED at 972 (different line endings).
+Hunk #45 FAILED at 998 (different line endings).
+Hunk #46 FAILED at 1023 (different line endings).
+Hunk #47 FAILED at 1048 (different line endings).
+Hunk #48 FAILED at 1061 (different line endings).
+Hunk #49 FAILED at 1077 (different line endings).
+Hunk #50 FAILED at 1088 (different line endings).
+Hunk #51 FAILED at 1110 (different line endings).
+Hunk #52 FAILED at 1126 (different line endings).
+Hunk #53 FAILED at 1139 (different line endings).
+Hunk #54 FAILED at 1150 (different line endings).
+Hunk #55 FAILED at 1159 (different line endings).
+Hunk #56 FAILED at 1182 (different line endings).
+Hunk #57 FAILED at 1202 (different line endings).
+Hunk #58 FAILED at 1221 (different line endings).
+Hunk #59 FAILED at 1240 (different line endings).
+Hunk #60 FAILED at 1262 (different line endings).
+Hunk #61 FAILED at 1406 (different line endings).
+Hunk #62 FAILED at 1431 (different line endings).
+Hunk #63 FAILED at 1482 (different line endings).
+Hunk #64 FAILED at 1619 (different line endings).
+Hunk #65 FAILED at 1667 (different line endings).
+Hunk #66 FAILED at 1682 (different line endings).
+Hunk #67 FAILED at 1700 (different line endings).
+67 out of 67 hunks FAILED
+checking file modload.pm
+Hunk #1 FAILED at 7 (different line endings).
+Hunk #2 FAILED at 19 (different line endings).
+Hunk #3 FAILED at 40 (different line endings).
+3 out of 3 hunks FAILED
+checking file output.pm
+Hunk #1 FAILED at 6 (different line endings).
+Hunk #2 FAILED at 15 (different line endings).
+Hunk #3 FAILED at 86 (different line endings).
+3 out of 3 hunks FAILED
+checking file pathutl.pm
+Hunk #1 FAILED at 9 (different line endings).
+Hunk #2 FAILED at 61 (different line endings).
+Hunk #3 FAILED at 82 (different line endings).
+Hunk #4 FAILED at 118 (different line endings).
+Hunk #5 FAILED at 146 (different line endings).
+Hunk #6 FAILED at 172 (different line endings).
+Hunk #7 FAILED at 184 (different line endings).
+Hunk #8 FAILED at 205 (different line endings).
+Hunk #9 FAILED at 234 (different line endings).
+Hunk #10 FAILED at 244 (different line endings).
+Hunk #11 FAILED at 261 (different line endings).
+Hunk #12 FAILED at 282 (different line endings).
+Hunk #13 FAILED at 299 (different line endings).
+Hunk #14 FAILED at 313 (different line endings).
+Hunk #15 FAILED at 322 (different line endings).
+15 out of 15 hunks FAILED
+checking file perllib/args.pm
+Hunk #1 FAILED at 685 (different line endings).
+1 out of 1 hunk FAILED
+checking file perllib/devtools.pm
+Hunk #1 FAILED at 251 (different line endings).
+Hunk #2 FAILED at 309 (different line endings).
+2 out of 2 hunks FAILED
+checking file perllib/params.pm
+Hunk #1 FAILED at 51 (different line endings).
+Hunk #2 FAILED at 111 (different line endings).
+Hunk #3 FAILED at 160 (different line endings).
+Hunk #4 FAILED at 192 (different line endings).
+Hunk #5 FAILED at 390 (different line endings).
+Hunk #6 FAILED at 458 (different line endings).
+Hunk #7 FAILED at 717 (different line endings).
+Hunk #8 FAILED at 1021 (different line endings).
+8 out of 8 hunks FAILED
+checking file perllib/xml/dom.pm
+Hunk #1 FAILED at 50 (different line endings).
+Hunk #2 FAILED at 191 (different line endings).
+2 out of 2 hunks FAILED
+checking file petran
+checking file pfsdump
+checking file prepdef.pl
+Hunk #1 FAILED at 14 (different line endings).
+1 out of 1 hunk FAILED
+checking file prepfile.pm
+Hunk #1 FAILED at 7 (different line endings).
+Hunk #2 FAILED at 17 (different line endings).
+Hunk #3 FAILED at 43 (different line endings).
+Hunk #4 FAILED at 65 (different line endings).
+Hunk #5 FAILED at 87 (different line endings).
+Hunk #6 FAILED at 109 (different line endings).
+6 out of 6 hunks FAILED
+checking file preprocessor.pm
+Hunk #1 FAILED at 7 (different line endings).
+Hunk #2 FAILED at 54 (different line endings).
+Hunk #3 FAILED at 89 (different line endings).
+3 out of 3 hunks FAILED
+checking file rcomp
+checking file rtf2ptml
+checking file scanlog.pl
+Hunk #1 FAILED at 12 (different line endings).
+1 out of 1 hunk FAILED
+checking file setupcomms
+checking file signsis
+checking file tranasm
+checking file tranasm.bat
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 17 (different line endings).
+Hunk #3 FAILED at 108 (different line endings).
+Hunk #4 FAILED at 123 (different line endings).
+Hunk #5 FAILED at 1179 (different line endings).
+Hunk #6 FAILED at 1403 (different line endings).
+6 out of 6 hunks FAILED
+checking file trgtype.pm
+Hunk #1 FAILED at 10 (different line endings).
+Hunk #2 FAILED at 19 (different line endings).
+Hunk #3 FAILED at 86 (different line endings).
+Hunk #4 FAILED at 101 (different line endings).
+Hunk #5 FAILED at 122 (different line endings).
+Hunk #6 FAILED at 133 (different line endings).
+Hunk #7 FAILED at 172 (different line endings).
+Hunk #8 FAILED at 183 (different line endings).
+Hunk #9 FAILED at 194 (different line endings).
+Hunk #10 FAILED at 219 (different line endings).
+Hunk #11 FAILED at 227 (different line endings).
+Hunk #12 FAILED at 323 (different line endings).
+Hunk #13 FAILED at 331 (different line endings).
+13 out of 13 hunks FAILED
+checking file winutl.pm
+Hunk #1 FAILED at 7 (different line endings).
+Hunk #2 FAILED at 37 (different line endings).
+Hunk #3 FAILED at 208 (different line endings).
+Hunk #4 FAILED at 264 (different line endings).
+4 out of 4 hunks FAILED
+
+TOOLS_DRYRUN_EXIT=0
+
+PATCH INCLUDE
+can't find file to patch at input line 5
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|diff --git a/AknQueryDialog.h b/AknQueryDialog.h
+|index 1f51131..b6fcc7c 100644
+|--- a/AknQueryDialog.h
+|+++ b/AknQueryDialog.h
+--------------------------
+No file to patch.  Skipping patch.
+1 out of 1 hunk ignored
+can't find file to patch at input line 18
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|diff --git a/SenSoapMessage.h b/SenSoapMessage.h
+|index 30f9d0d..e2492e3 100644
+|--- a/SenSoapMessage.h
+|+++ b/SenSoapMessage.h
+--------------------------
+No file to patch.  Skipping patch.
+1 out of 1 hunk ignored
+checking file asn1dec.h
+Hunk #1 FAILED at 144 (different line endings).
+1 out of 1 hunk FAILED
+checking file attrlut.h
+Hunk #1 FAILED at 36 (different line endings).
+1 out of 1 hunk FAILED
+checking file coecntrl.h
+Hunk #1 FAILED at 491 (different line endings).
+1 out of 1 hunk FAILED
+checking file d32locd.h
+Hunk #1 FAILED at 185 (different line endings).
+1 out of 1 hunk FAILED
+checking file eikmenup.h
+Hunk #1 FAILED at 180 (different line endings).
+1 out of 1 hunk FAILED
+checking file gcce/gcce.h
+Hunk #1 FAILED at 59 (different line endings).
+Hunk #2 FAILED at 69 (different line endings).
+2 out of 2 hunks FAILED
+checking file imageconversion.h
+Hunk #1 FAILED at 491 (different line endings).
+1 out of 1 hunk FAILED
+checking file miutmsg.h
+Hunk #1 FAILED at 829 (different line endings).
+1 out of 1 hunk FAILED
+checking file mmf/common/mmfcontrollerpluginresolver.h
+Hunk #1 FAILED at 1074 (different line endings).
+1 out of 1 hunk FAILED
+
+INCLUDE_DRYRUN_EXIT=0
+
+FINE CONTROLLO
+SDK originale non modificato.
