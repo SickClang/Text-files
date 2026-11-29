@@ -1,0 +1,521 @@
+=== SDK PATH AND PERL MODULE CHECK ===
+Sun Nov 29 19:08:20 CET 2026
+
+=== SDK ROOT CASE ===
+total 68
+drwx------. 18 u0_a747 u0_a747 3488 Nov 29 04:10 .
+drwx------.  4 u0_a747 u0_a747 3488 Nov 29 18:38 ..
+drwx------.  2 u0_a747 u0_a747 3488 Nov 29 04:10 Carbideintegration
+drwx------.  3 u0_a747 u0_a747 3488 Nov 29 04:10 CommonFileTools
+drwx------. 10 u0_a747 u0_a747 3488 Nov 29 04:10 Epoc32
+drwx------.  3 u0_a747 u0_a747 3488 Nov 29 04:10 NCF
+drwx------.  3 u0_a747 u0_a747 8192 Nov 29 04:10 Series60Doc
+drwx------.  6 u0_a747 u0_a747 3488 Nov 29 04:10 Series60Tools
+drwx------.  2 u0_a747 u0_a747 3488 Nov 29 04:10 _Engine_EngineCommonPlaceHolder
+drwx------.  2 u0_a747 u0_a747 3488 Nov 29 04:10 _Engine_EngineCommonPlaceHolderSelfReg
+drwx------.  2 u0_a747 u0_a747 3488 Nov 29 04:10 _Engine_Kernel_Placeholder
+drwx------.  2 u0_a747 u0_a747 3488 Nov 29 04:10 _Support_Build_Generated_Support_Files
+drwx------.  2 u0_a747 u0_a747 3488 Nov 29 04:10 _Support_English_Files
+drwx------.  2 u0_a747 u0_a747 3488 Nov 29 04:10 _Support_English_String_Tables
+drwx------.  2 u0_a747 u0_a747 3488 Nov 29 04:10 _Support_Language_Independent_OS_Independent_Files
+drwx------.  2 u0_a747 u0_a747 3488 Nov 29 04:10 _Support_Misc_Support_Files
+drwx------.  2 u0_a747 u0_a747 3488 Nov 29 04:10 _Support_Non-SelfRegistering
+drwx------.  2 u0_a747 u0_a747 3488 Nov 29 04:10 icon
+ls: cannot access '/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32': No such file or directory
+drwx------. 10 u0_a747 u0_a747 3488 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32
+
+=== BLDMAKE PERL INITIALIZATION ===
+     1	# BLDMAKE.PL
+     2	#
+     3	# Copyright (c) 1997-2005 Symbian Ltd.  All rights reserved.
+     4	#
+     5	
+     6	
+     7	# all variables called *Path* are set up to end with a backslash
+     8	# all variables called *Path or *File are stored as absolute (file)paths within makmake
+     9	# all variables called UpPath* are stored as relative paths within makmake
+    10	
+    11	
+    12	use FindBin;		# for FindBin::Bin
+    13	use Getopt::Long;
+    14	
+    15	my $PerlLibPath;    # fully qualified pathname of the directory containing our Perl modules
+    16	
+    17	BEGIN {
+    18	# check user has a version of perl that will cope
+    19		require 5.005_03;
+    20	# establish the path to the Perl libraries: currently the same directory as this script
+    21		$PerlLibPath = $FindBin::Bin;	# X:/epoc32/tools
+    22		$PerlLibPath =~ s/\//\\/g;	# X:\epoc32\tools
+    23		$PerlLibPath .= "\\";
+    24	}
+    25	sub ExportDirs ($);
+    26	
+    27	use lib $PerlLibPath;
+    28	use E32env;
+    29	use E32Plat;
+    30	use Modload;
+    31	use Output;
+    32	use Pathutl;
+    33	use E32Variant;
+    34	use Armutl;
+    35	use BPABIutl;
+    36	
+    37	my %Options;
+    38	my %KeepGoing;
+    39	my @DefaultPlats=('WINSCW', 'GCCXML', 'EDG', 'GCCE');
+    40	my @BaseDefaultPlats=('ARM4', 'ARM4T', 'WINSCW', 'GCCXML', 'EDG', 'GCCE');
+    41	my @OptionalPlats=('VS6', 'VS2003');
+    42	my @PlatsReq;
+    43	
+    44	# Need to add ARMV4 and ARMV5 if RVCT compiler is present
+    45	# Use ARMROOT to determine the presence of the compiler
+    46	push @BaseDefaultPlats, 'ARMV4', 'ARMV5' if (exists($ENV{'ARMROOT'}));
+    47	
+    48	my $ArvctVersion=&Armutl_ArmVersion;
+    49	# Add the BPABI Platforms to be added 
+    50	my @BPABIPlats = &BPABIutl_Plat_List;
+    51	push @OptionalPlats, @BPABIPlats;
+    52	
+    53	
+    54	if ($ArvctVersion){
+    55		#determine the presence of ARVCT compiler
+    56		push @DefaultPlats, 'ARMV5';
+    57	}
+    58	
+    59	# Need to add WINS and X86 if MSDEV compiler is present
+    60	# Use MSDevDir to determine the presence of the compiler
+    61	push @BaseDefaultPlats, 'WINS', 'X86' if (exists($ENV{'MSDevDir'}));
+    62	
+    63	my $variantMacroHRHFile = Variant_GetMacroHRHFile();
+    64	sub ExportDirs ($);
+    65	
+
+=== ABLD PERL INITIALIZATION ===
+     1	# ABLD.PL
+     2	#
+     3	# Copyright (c) 1997-2004 Symbian Ltd.  All rights reserved.
+     4	#
+     5	
+     6	
+     7	use FindBin;		# for FindBin::Bin
+     8	use Getopt::Long;
+     9	
+    10	my $PerlLibPath;    # fully qualified pathname of the directory containing our Perl modules
+    11	
+    12	BEGIN {
+    13	# check user has a version of perl that will cope
+    14		require 5.005_03;
+    15	# establish the path to the Perl libraries: currently the same directory as this script
+    16		$PerlLibPath = $FindBin::Bin;	# X:/epoc32/tools
+    17		$PerlLibPath =~ s/\//\\/g;	# X:\epoc32\tools
+    18		$PerlLibPath .= "\\";
+    19	}
+    20	
+    21	use lib $PerlLibPath;
+    22	use E32env;
+    23	
+    24	# command data structure
+    25	my %Commands=(
+    26		BUILD=>{
+    27			build=>1,
+    28			program=>1,
+    29			what=>1,
+    30			function=>'Combines commands EXPORT,MAKEFILE,LIBRARY,RESOURCE,TARGET,FINAL',
+    31			subcommands=>['EXPORT','MAKEFILE', 'LIBRARY', 'RESOURCE', 'TARGET', 'FINAL'],
+    32			savespace=>1,
+    33	        instructionset=>1,
+    34		},
+    35		CLEAN=>{
+    36			build=>1,
+    37			program=>1,
+    38			function=>'Removes everything built with ABLD TARGET',
+    39			what=>1,
+    40		},
+    41		CLEANALL=>{
+    42			program=>1,
+    43			function=>'Removes everything built with ABLD TARGET',
+    44			what=>1,
+    45		},
+    46		CLEANEXPORT=>{
+    47			function=>'Removes files created by ABLD EXPORT',
+    48			what=>1,
+    49			noplatform=>1,
+    50		},
+    51		CLEANMAKEFILE=>{
+    52			program=>1,
+    53			function=>'Removes files generated by ABLD MAKEFILE',
+    54			what=>1,
+    55			hidden=>1,
+    56		},
+    57		EXPORT=>{
+    58			noplatform=>1,
+    59			what=>1,
+    60			function=>'Copies the exported files to their destinations',
+    61		},
+    62		FINAL=>{
+    63			build=>1,
+    64			program=>1,
+    65			function=>'Allows extension makefiles to execute final commands',
+    66		},
+    67		FREEZE=>{
+    68			program=>1,
+    69			remove=>1,
+    70			function=>'Freezes exported functions in a .DEF file',
+    71		},
+    72		HELP=>{
+    73			noplatform=>1,
+    74			function=>'Displays commands, options or help about a particular command',
+    75			notest=>1,
+
+=== MAKMAKE PERL INITIALIZATION ===
+     1	# MAKMAKE.PL
+     2	#
+     3	# Copyright (c) 1997-2005 Symbian Software Ltd.  All rights reserved.
+     4	#
+     5	
+     6	
+     7	# all variables called *Path* are set up to end with a backslash
+     8	# all variables called *Path or *File are stored as absolute (file)paths within makmake
+     9	# all variables called UpPath* are stored as relative paths within makmake
+    10	
+    11	
+    12	use FindBin;		# for FindBin::Bin
+    13	use Getopt::Long;
+    14	use Cwd;
+    15	
+    16	my $PerlLibPath;    # fully qualified pathname of the directory containing our Perl modules
+    17	
+    18	BEGIN {
+    19	# check user has a version of perl that will cope
+    20		require 5.005_03;
+    21	# establish the path to the Perl libraries: currently the same directory as this script
+    22		$PerlLibPath = $FindBin::Bin;	# X:/epoc32/tools
+    23		$PerlLibPath =~ s/\//\\/g;	# X:\epoc32\tools
+    24		$PerlLibPath .= "\\";
+    25	}
+    26	
+    27	use lib $PerlLibPath;
+    28	use E32env;
+    29	use E32Plat;
+    30	use E32Variant;
+    31	use Genutl;
+    32	use Modload;
+    33	use Pathutl;
+    34	use Trgtype;
+    35	
+    36	# THE MAIN PROGRAM SECTION
+    37	##########################
+    38	
+    39	{
+    40		Load_SetModulePath($PerlLibPath);
+    41		Plat_Init($PerlLibPath);
+    42	}
+    43	
+    44	my $MAKEFILE;
+    45	my $MMPFILE;
+    46	my %Options;
+    47	my %Plat;
+    48	my %TruePlat;
+    49	my %BldMacros;
+    50	my $PlatArg;
+    51	my @PlatOverrideList=();
+    52	my $EABIDef;
+    53	
+    54	{
+    55		# process the command line
+    56		unless (GetOptions(\%Options, 'd', 'mmp', 'plat=s', 'v', 'arm', 'nd' , 'ithumb' , 'iarm')) {
+    57			exit 1;
+    58		}
+    59	
+    60		$Options{makemakefile}='1' unless ($Options{mmp} || $Options{plat});
+    61	
+    62		if ($Options{mmp} or $Options{plat}) {
+    63			eval { &Load_ModuleL('MAKHELP'); };
+    64			die $@ if $@;
+    65		}
+    66	
+    67		if ($Options{mmp}) {
+    68			&Help_Mmp;
+    69			exit;
+    70		}
+    71	
+    72		if ($Options{plat}) {
+    73			eval { &Plat_GetL($Options{plat},\%Plat,\%BldMacros); };
+    74			die $@ if $@;
+    75			eval { &Load_ModuleL($Plat{MakeMod}); };
+
+=== E32ENV MODULE ===
+     1	# E32ENV.PM
+     2	#
+     3	# Copyright (c) 1997-2000 Symbian Ltd.  All rights reserved.
+     4	#
+     5	
+     6	# Contains information for makmake and associated e32tools perl programs
+     7	# within the Epoc32 Environment
+     8	
+     9	package E32env;
+    10	
+    11	
+    12	use vars qw(%Data);
+    13	
+    14	BEGIN {
+    15		my $epocroot = $ENV{EPOCROOT};
+    16		die "ERROR: Must set the EPOCROOT environment variable\n" if (!defined($epocroot));
+    17		$epocroot =~ s-/-\\-go;	# for those working with UNIX shells
+    18		die "ERROR: EPOCROOT must not include a drive letter\n" if ($epocroot =~ /^.:/);
+    19		die "ERROR: EPOCROOT must be an absolute path without a drive letter\n" if ($epocroot !~ /^\\/);
+    20		die "ERROR: EPOCROOT must not be a UNC path\n" if ($epocroot =~ /^\\\\/);
+    21		die "ERROR: EPOCROOT must end with a backslash\n" if ($epocroot !~ /\\$/);
+    22	 	open PIPE, "set EPOCROOT |";
+    23	 	my $found=0;
+    24		while (<PIPE>) {
+    25			if (/^EPOCROOT=.*/) {
+    26				$found=1;
+    27				last;
+    28			}
+    29		}
+    30		close PIPE;
+    31		die "EPOCROOT environment variable must be capitalised\n" if (!$found);
+    32		print "WARNING: EPOCROOT does not specify an existing directory\n" if (!-d $epocroot);
+    33	
+    34		$epocroot=~ s-\\$--;		# chop trailing \\
+    35	
+    36		$Data{EPOCPath} = $epocroot."\\EPOC32\\";
+    37	
+    38		$Data{EPOCDataPath} = $epocroot."\\EPOC32\\DATA\\";
+    39		$Data{EPOCIncPath} = $epocroot."\\EPOC32\\INCLUDE\\";
+    40		$Data{BldPath} = $epocroot."\\EPOC32\\BUILD\\";
+    41	#regression hack
+    42	#	$Data{LinkPath} = $epocroot."\\EPOC32\\LIBRARY\\";
+    43		$Data{LinkPath} = $epocroot."\\EPOC32\\RELEASE\\";
+    44	#regression hack end
+    45		$Data{RelPath} = $epocroot."\\EPOC32\\RELEASE\\";
+    46		$Data{EPOCToolsPath} = $epocroot."\\EPOC32\\TOOLS\\";
+    47		$Data{RomPath} = $epocroot."\\EPOC32\\ROM\\";
+    48	
+    49		$Data{DataPath} = "Z\\System\\Data\\";
+    50		
+    51		$Data{SecurePlatform} = 1;
+    52	}
+    53	
+    54	1;
+
+=== E32VARIANT MODULE ===
+     1	# e32variant.pm
+     2	#
+     3	# Copyright (c) 2004 Symbian Ltd.  All rights reserved.
+     4	#
+     5	package E32Variant;
+     6	
+     7	require Exporter;
+     8	
+     9	@ISA = qw(Exporter);
+    10	
+    11	@EXPORT = qw(Variant_GetMacroList Variant_GetMacroHRHFile);
+    12	
+    13	use Pathutl;
+    14	
+    15	# using $FindBin::Bin to figure out the location of the epoc32\tools directory as 
+    16	# IDE doesn't understand env{EPOCROOT}
+    17	
+    18	my $PerlBinPath;	# fully qualified pathname of the directory containing this script
+    19	
+    20	BEGIN {
+    21		require 5.005_03;		# check user has a version of perl that will cope
+    22		$PerlBinPath = $FindBin::Bin;	# X:/epoc32/tools
+    23		$PerlBinPath =~ s/\//\\/g;	# X:\epoc32\tools
+    24	}
+    25	
+    26	# get epocroot if it is set
+    27	my $epocroot = $ENV{EPOCROOT};
+    28	my $toolspath;
+    29	
+    30	#if epocroot is not set figure it out
+    31	if(!$epocroot){
+    32	    $epocroot = $PerlBinPath . "\\..\\..\\" ; #infer epocroot
+    33	    $toolspath = $PerlBinPath;
+    34	}else{
+    35	    $toolspath = $epocroot . "epoc32\\tools\\";
+    36	}
+    37	
+    38	$epocroot=~s/^(.:)//io;    # remove drive letter
+    39	$epocroot=&Path_Strip($epocroot); # collapse
+    40	
+    41	my $cfgFile =  $toolspath . "variant\\variant.cfg"; # default location
+    42	$cfgFile =~ /^(.:)/i; # match the drive
+    43	my $MacroHRHLocation_Drive = lc($1); # save the drive 
+    44	
+    45	sub Variant_GetMacroHRHFile{
+    46	    my $file;
+    47	    if(-e $cfgFile){
+    48		open(FILE, $cfgFile) || die "\nCould not open: " . $cfgFile ."\n";
+    49		while (<FILE>) {
+    50		    # strip comments
+    51		    s/^([^#]*)#.*$/$1/o;
+    52		    # skip blank lines
+    53		    if (/^\s*$/o) {
+    54			next;
+    55		    }
+    56		    # get the hrh file
+    57		    if($_ =~ /\.hrh/xi){
+    58			$file = $_; 
+    59			last;
+    60		    }
+    61		}
+    62		close FILE;
+    63		die "\nERROR: No variant file specified in $cfgFile!\n" unless $file;
+    64		$file =~ s/\s+//g;
+    65		$file=~s/^(.:)//io;    # remove drive letter
+    66		my $paths_drive = lc($1);
+    67	
+    68		$file = Path_MakeEAbs($epocroot."EPOC32\\", $epocroot, $file); # assume relative to EPOCROOT
+    69	
+    70		if($paths_drive){
+    71		    die "\nERROR: Variant file specified in $cfgFile is not on the same drive as \\epoc32\\\n" 
+    72			unless ($paths_drive eq $MacroHRHLocation_Drive);
+    73		}
+    74		if(!(-e $file)) {
+    75		    die "\nERROR: $cfgFile specifies $file which doesn't exist!\n";
+    76		}
+    77	
+    78		# make sure it is in dos syntax
+    79		$file=~ s/\//\\/g;
+    80	    }
+    81	    return $file;
+    82	}
+    83	
+    84	
+    85	# returns the variant specific macro definitions as a list
+    86	sub Variant_GetMacroList{
+    87	
+    88	    my @macros = ();
+    89	    my $vfile = Variant_GetMacroHRHFile();
+    90	    
+    91	    if($vfile)
+    92	    {   
+    93		$vfile = &Path_RltToWork($vfile);
+    94		open CPPPIPE,"cpp -undef -dM $vfile |" or die "ERROR: Can't invoke CPP.EXE\n";
+    95		while(<CPPPIPE>){
+    96		    if($_ =~ /(\#define)(\s+)(.+)/){
+    97			push @macros, $3;
+    98		    }
+    99		}
+   100		close CPPPIPE;
+
+=== BPABI UTILITY MODULE ===
+     1	# BPABIUTL.PM
+     2	#
+     3	# Copyright (c) 1997-2005 Symbian Ltd.  All rights reserved.
+     4	#
+     5	
+     6	
+     7	# This package  does various ancillary things for BPABI (Base Platform ABI) platforms
+     8	
+     9	package BPABIutl;
+    10	
+    11	require Exporter;
+    12	@ISA=qw(Exporter);
+    13	@EXPORT=qw(
+    14		BPABIutl_Plat_List
+    15		BPABIutl_Config_Path
+    16		BPABIutl_Get_Config_Variables
+    17	);
+    18	
+    19	my %ConfigPath;
+    20	
+    21	sub BPABIutl_Plat_List {
+    22	
+    23	# Identify the BPABI platforms to be supported based on the compiler configuration files
+    24	# present in the location specified by the environment variable "SYMBIAN_COMPILATION_CONFIG_DIR"
+    25	# and in the directory $EPOCROOT\epoc32\tools\compilation_config
+    26	
+    27		my @CompilerConfigPath;
+    28	
+    29		if (exists($ENV{'SYMBIAN_COMPILATION_CONFIG_DIR'})) 
+    30		{
+    31			my $Path = $ENV{SYMBIAN_COMPILATION_CONFIG_DIR};
+    32			@CompilerConfigPath = split(/;/, $Path);
+    33		}
+    34	
+    35		push @CompilerConfigPath, "$ENV{EPOCROOT}epoc32\\tools\\compilation_config\\";
+    36	
+    37		my $ConfigDir;
+    38		my @BPABIPlats;
+    39	
+    40		foreach $ConfigDir (@CompilerConfigPath)
+    41		{
+    42			opendir DIR, "$ConfigDir";
+    43			my @Plats=grep /\.mk/i, readdir DIR;
+    44			my $Plat;
+    45			foreach $Plat (@Plats) 
+    46			{
+    47	# The platform name will be same as the name of the configuration file <config.mk>
+    48	# with the suffix '.mk' removed
+    49				$Plat =~ s/\.mk//;
+    50				unless (grep /$Plat$/i, @BPABIPlats) {
+    51					$Plat = uc $Plat;
+    52					push @BPABIPlats, $Plat;
+    53					$ConfigPath{$Plat} = "$ConfigDir\\$Plat.mk";
+    54				}
+    55			}
+    56		}
+    57		closedir DIR;
+    58		return @BPABIPlats;
+    59	}
+    60	
+    61	sub BPABIutl_Config_Path($) {
+    62		my ($plat) = @_;
+    63	# Returns the Path of the compiler configuration file
+    64		if (!keys(%ConfigPath))
+    65		{
+    66		    # Running for first time so initialise ConfigPath
+    67		    BPABIutl_Plat_List();
+    68		}
+    69		return "$ConfigPath{$plat}";
+    70	}
+    71	
+    72	# routine to extract a set of variables from the compilation configuration
+    73	# file. The variables extracted are determined by the extractvars.make file.
+    74	# The variables are returned in a hash.
+    75	sub BPABIutl_Get_Config_Variables
+    76	{
+    77	    my ($plat) = @_;
+    78	    my $configfile = BPABIutl_Config_Path($plat);
+    79	    my $extractvars = "$ENV{EPOCROOT}epoc32\\tools\\compilation_config\\extractvars.make";
+    80	    my $command = "make CONFIG_FILE=$configfile -s -f $extractvars" ;
+    81	    my $result = `$command`;
+    82	    my %vars;
+    83	    my @lines = split('\n', $result);
+    84	    foreach my $line (@lines)
+    85	    {
+    86		chomp $line;
+    87		if ($line =~ /(\w+)=(.*)/)
+    88		{
+    89		    $vars{$1} = $2;
+    90		}
+    91	    }
+    92	    return %vars;
+    93	}
+    94	
+    95	1;
+
+=== PLATFORM CONFIGURATION FILES ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk
+
+=== PERL MODULE SEARCH PATH ===
+/data/data/com.termux/files/usr/lib/perl5/site_perl/5.44.0/aarch64-android
+/data/data/com.termux/files/usr/lib/perl5/site_perl/5.44.0
+/data/data/com.termux/files/usr/lib/perl5/5.44.0/aarch64-android
+/data/data/com.termux/files/usr/lib/perl5/5.44.0
+
+=== PROJECT SOURCE NAMES ===
+helloworldbasic.cpp
+helloworldbasicapplication.cpp
+helloworldbasicappui.cpp
+helloworldbasicappview.cpp
+helloworldbasicdocument.cpp
+
+=== END ===
