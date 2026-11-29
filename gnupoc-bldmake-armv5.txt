@@ -1,0 +1,30 @@
+GNUPOC BLDMAKE ARMV5 TEST
+Sun Nov 29 21:17:58 CET 2026
+
+=== AMBIENTE ===
+SDK=/data/data/com.termux/files/home/symbian-sdks/S60_30
+TOOLS=/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools
+GROUP=/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group
+
+=== ESECUZIONE BLDMAKE VERBOSE ARMV5 ===
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 43.
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 68.
+Reading "/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/bld.inf" for platforms and exports
+BLDMAKE ERROR: Platform ARMV5 not supported by "/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/bld.inf"
+
+Platforms: "WINSCW GCCXML EDG GCCE ARMV5_ABIV2 GCCE ARMV6_ABIV2 VS2003 VS6 CW_IDE"
+BLDMAKE_EXIT=1
+
+=== FILE GENERATI NEL GROUP ===
+Icons_scalable_dc.mk (1092 bytes)
+bld.inf (626 bytes)
+helloworldbasic.mmp (1496 bytes)
+
+=== FILE GENERATI IN EPOC32/BUILD ===
+
+=== MODULI PIATTAFORMA ARM ===
+cl_arm.pm
+cl_bpabi.pm
+cl_gcc.pm
+
+FINE TEST
