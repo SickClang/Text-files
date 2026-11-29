@@ -1,0 +1,2474 @@
+=== GCCE MODULE CHAIN ===
+Sun Nov 29 18:04:27 CET 2026
+
+=== PLATFORM GCCE / BPABI DEFINITIONS ===
+24-	Plat_Customizes
+25-);
+26-
+27-use Winutl;
+28-use Armutl;
+29:use BPABIutl;
+30-
+31-my %Mode=(
+32-	Verbose=>0
+33-);
+34-my $ModulePath;
+--
+50-	UREL=>['NDEBUG','_UNICODE']
+51-);
+52-#Added SERIES60 macros
+53-my @EpocMacros=('__SYMBIAN32__','__SERIES60_30__','__SERIES60_3X__');
+54-
+55:my @BPABIPlats = &BPABIutl_Plat_List;
+56-
+57-my %Plat=(
+58-	ARM4=>{
+59-		ABI=>'ARM4',
+60-		ASSP=>'MARM',
+--
+99-		Generic=>1,
+100-	},
+101-	TOOLS=>{
+102-		ABI=>'TOOLS',
+103-		ASSPABI=>'',
+104:		Compiler=>'VC32',
+105-		CPU=>'TOOLS',
+106-		OS=>'TOOLS',
+107:		MakeMod=>'Cl_win',
+108-		MakeCmd=>'nmake',
+109-	},
+110-	CWTOOLS=>{
+111- 		ABI=>'TOOLS',
+112- 		ASSPABI=>'',
+113: 		Compiler=>'CW32',
+114- 		CPU=>'TOOLS',
+115- 		OS=>'TOOLS',
+116: 		MakeMod=>'Cl_tools',
+117- 		MakeCmd=>'make',
+118- 	},
+119-	VC6TOOLS=>{
+120-		ABI=>'TOOLS',
+121-		ASSPABI=>'',
+122:		Compiler=>'VC32',
+123-		CPU=>'TOOLS',
+124-		Ext=>'.DSP',
+125:		MakeMod=>'Ide_vc6',
+126-		MakeCmd=>'nmake',
+127-		OS=>'TOOLS',
+128-		Real=>'TOOLS',
+129-		UsrHdrsOnly=>1,
+130-	},
+131-	WINS=>{
+132-		ABI=>'WINS',
+133-		ASSPABI=>'',
+134:		Compiler=>'VC32',
+135-		CPU=>'WINS',
+136:		MakeMod=>'Cl_win',
+137-		MakeCmd=>'nmake',
+138-		OS=>'WINS',
+139-	},
+140-	VC6=>{
+141-		ABI=>'WINS',
+142-		ASSPABI=>'',
+143:		Compiler=>'VC32',
+144-		CPU=>'WINS',
+145-		Ext=>'.DSP',
+146:		MakeMod=>'Ide_vc6',
+147-		MakeCmd=>'nmake',
+148-		OS=>'WINS',
+149-		Real=>'WINS',
+150-		UsrHdrsOnly=>1,
+151-	},
+152-	WINSCW=>{
+153-		ABI=>'WINSCW',
+154-		ASSPABI=>'',
+155:		Compiler=>'CW32',
+156-		CPU=>'WINS',
+157:		MakeMod=>'Cl_codewarrior',
+158-		OS=>'WINS',
+159-		DefFile=>'WINS',	# use the MSVC def files
+160-	},
+161-	CW_IDE=>{
+162-		ABI=>'WINSCW',
+163-		ASSPABI=>'',
+164:		Compiler=>'CW32',
+165-		CPU=>'WINS',
+166-		Ext=>'.xml',
+167:		MakeMod=>'Ide_cw',
+168-		MakeCmd=>'make',
+169-		OS=>'WINS',
+170-		Real=>'WINSCW',
+171-		DefFile=>'WINS',	# use the MSVC def files
+172-		UsrHdrsOnly=>1,
+173-		SupportsMultiplePlatforms=>1,	# supports more than one real platform
+174-	},
+175-	X86=>{
+176-		ABI=>'X86',
+177-		ASSPABI=>'',
+178:		Compiler=>'VC32',
+179-		CPU=>'X86',
+180:		MakeMod=>'Cl_x86',
+181-		MakeCmd=>'nmake',
+182-		OS=>'EPOC32',
+183-		DefFile=>'X86',
+184-		Generic=>1,
+185-	},
+186-	ARMV4=>{
+187-		ABI=>'ARMV4',
+188-		ASSP=>'MARM',
+189-		ASSPABI=>'',
+190-		Generic=>1,
+191:		MakeMod=>'Cl_arm',
+192:		Compiler=>'ARMCC',
+193-		DefFile=>'EABI',
+194-		EABI=>1,
+195-	},
+196-	ARMV5=>{
+197-		ABI=>'ARMV5',
+198-		ASSP=>'MARM',
+199-		ASSPABI=>'',
+200-		Generic=>1,
+201:		MakeMod=>'Cl_arm',
+202:		Compiler=>'ARMCC',
+203-		DefFile=>'EABI',
+204-		EABI=>1,
+205-	},
+206-	ABIV2=>{
+207-		ABI=>'ARMV5',
+208-		ASSP=>'MARM',
+209-		ASSPABI=>'',
+210-		Generic=>1,
+211:		MakeMod=>'Cl_bpabi',
+212-		DefFile=>'EABI',
+213-		EABI=>1,
+214-	},
+215-	GCCXML=>{
+216-		ABI=>'ARM4',
+217-		ASSP=>'MARM',
+218-		ASSPABI=>'',
+219-		Generic=>1,
+220:		MakeMod=>'cl_gccxml',
+221-	},
+222-	VS6=>{
+223-		ABI=>'WINSCW',
+224-		ASSPABI=>'',
+225:		Compiler=>'CW32',
+226-		CPU=>'WINS',
+227:		MakeMod=>'Cl_vscw',
+228-		OS=>'WINS',
+229-		Real=>'WINSCW',
+230-		DefFile=>'WINS',	# use the MSVC def files
+231-		Ext=>'.mak'		
+232-	},
+233-	VS2003=>{
+234-		ABI=>'WINSCW',
+235-		ASSPABI=>'',
+236:		Compiler=>'CW32',
+237-		CPU=>'WINS',
+238:		MakeMod=>'Cl_vscw',
+239-		OS=>'WINS',
+240-		Real=>'WINSCW',
+241-		DefFile=>'WINS',	# use the MSVC def files
+242-		Ext=>'.mak'
+243-	},
+244-	EDG=>{
+245-		ABI=>'ARMV5',
+246-		ASSP=>'MARM',
+247-		ASSPABI=>'',
+248-		Generic=>1,
+249:		MakeMod=>'cl_edg',
+250-	},
+251-
+252-	# ASSP platforms should be described using .ASSP files
+253-	# Do not add additional ASSP platforms to this file.
+254-);
+--
+339-
+340-	my %PlatHashKeys=(
+341-		ABI=>1,
+342-		ASSPABI=>1,
+343-		SINGLE=>1,
+344:		Compiler=>1,
+345-		CPU=>1,
+346:		MakeMod=>1,
+347-		MakeCmd=>1,
+348-		OS=>1,
+349-		DefFile=>1,
+350-		ASSP=>1,
+351-	);
+--
+449-	$Candidate=uc $Candidate;
+450-
+451-# is platform in our list?
+452-	unless (defined $Plat{$Candidate}) {
+453-
+454:		# is platform BPABI compliant one?
+455:		if (not(grep /^$Candidate$/i, @BPABIPlats))
+456-		{
+457-			die "ERROR: Platform \"$Candidate\" not supported\n";
+458-		}
+459-	}
+460-
+461:	my $BPABIPlat;
+462-	my %PlatHash=();
+463-
+464-# check the data
+465:	if (grep /^$Candidate$/i, @BPABIPlats) 
+466-	{
+467:		$BPABIPlat='ABIV2';
+468:		%PlatHash=%{$Plat{$BPABIPlat}};
+469-	}
+470-	else
+471-	{
+472-		%PlatHash=%{$Plat{$Candidate}};
+473-	}
+--
+476-	$PlatHash{Name}=$Candidate;
+477-	$PlatHash{Real}=$PlatHash{Name} unless $PlatHash{Real};
+478-	$PlatHash{Ext}=".$PlatHash{Real}" unless $PlatHash{Ext};
+479-	$PlatHash{ASSP}=$PlatHash{Real} unless $PlatHash{ASSP};
+480-
+481:	if ($BPABIPlat) {
+482-		if ($Candidate eq 'ARMV5_ABIV2') {  
+483-			$PlatHash{Compiler}='ARMCC';
+484-			$PlatHash{Toolchain}='rvct22';
+485-		}
+486-		else {
+--
+490-	}
+491-	else {
+492-		$PlatHash{Compiler}='GCC32' unless $PlatHash{Compiler};
+493-	}
+494-	$PlatHash{OS}='EPOC32' unless $PlatHash{OS};
+495:	$PlatHash{MakeMod}='Cl_gcc' unless $PlatHash{MakeMod};
+496-	$PlatHash{MakeCmd}='make' unless $PlatHash{MakeCmd};
+497-	$PlatHash{CPU}='MARM' unless $PlatHash{CPU};
+498-	$PlatHash{Single}=0 unless $PlatHash{Single};
+499-	$PlatHash{UsrHdrsOnly}=0 unless $PlatHash{UsrHdrsOnly};
+500-	$PlatHash{Generic}=0 unless $PlatHash{Generic}; # generic means "for a target device but no particular ASSP"
+--
+577-			"OS               $PlatHash{OS}\n",
+578-			"CPU              $PlatHash{CPU}\n",
+579-			"ASSP             $PlatHash{ASSP}\n",
+580-			"ABI              $PlatHash{ABI}\n",
+581-			"ASSPABI          $PlatHash{ASSPABI}\n",
+582:			"Makefile Module  $PlatHash{MakeMod}\n",
+583-			"Makefile Type    $PlatHash{MakeCmd}\n",
+584-			"MMP Macros       @{$PlatHash{MmpMacros}}\n",
+585-			"Macros           @{$PlatHash{Macros}}\n",
+586-			"Blds             @{$PlatHash{Blds}}\n"
+587-		;
+
+=== MODULE LOADER IN MAKMAKE ===
+55-	# process the command line
+56-	unless (GetOptions(\%Options, 'd', 'mmp', 'plat=s', 'v', 'arm', 'nd' , 'ithumb' , 'iarm')) {
+57-		exit 1;
+58-	}
+59-
+60-	$Options{makemakefile}='1' unless ($Options{mmp} || $Options{plat});
+61-
+62-	if ($Options{mmp} or $Options{plat}) {
+63:		eval { &Load_ModuleL('MAKHELP'); };
+64-		die $@ if $@;
+65-	}
+66-
+67-	if ($Options{mmp}) {
+68-		&Help_Mmp;
+69-		exit;
+70-	}
+71-
+72-	if ($Options{plat}) {
+73-		eval { &Plat_GetL($Options{plat},\%Plat,\%BldMacros); };
+74-		die $@ if $@;
+75:		eval { &Load_ModuleL($Plat{MakeMod}); };
+76-		die $@ if $@;
+77-		&Help_Plat($Plat{Real},$Plat{CPU}, $Plat{DefFile}, \@{$Plat{MmpMacros}},\@{$Plat{Macros}});
+78-		exit;
+79-	}
+80-
+81-#	show help & exit if necessary
+82-	if (@ARGV != 2) {
+83-		&Usage();
+--
+109-
+110-	$MMPFILE=pop @ARGV;
+111-	die "ERROR: Can't specify MMP file on a different drive\n" if $MMPFILE=~/^\w:\\/o;
+112-	if ($MMPFILE!~/.MMP$/io) {
+113-		$MMPFILE.='.MMP';
+114-	}
+115-	$MMPFILE=&Path_AbsToWork($MMPFILE);
+116-
+117:	eval { &Load_ModuleL('Mmp'); };
+118-	die $@ if $@;
+119-	if ($Options{v}) {
+120-		&Mmp_SetVerbose;
+121-	}
+122-	if ($Options{d}) {
+123-		die "ERROR: $E32env::Data{EPOCPath} does not exist\n" if (!-d $E32env::Data{EPOCPath});
+124-	}
+125-}
+--
+186-		$MAKEFILE=join "", &Path_WorkPath, &Path_Split('Base',$MMPFILE), $TruePlat{Ext};
+187-	}
+188-}
+189-
+190-{
+191-
+192-
+193-#	load the platform module
+194:	eval { &Load_ModuleL($TruePlat{MakeMod}); };
+195-	die $@ if $@;
+196-
+197-	unless (defined &PMHelp_Mmp) {
+198-#		check this function is defined - all modules must have it - if not perhaps the
+199-#		platform module has not loaded is compiler module successfully via "use"
+200:		die "ERROR: Module \"$Plat{MakeMod}\" not loaded successfully\n";
+201-	}
+202-}
+203-
+204-{
+205-	# allow the platform to bow out if it can't support some .MMP file specifications
+206-	if (defined &PMCheckPlatformL) {
+207-		eval { &PMCheckPlatformL(); };
+208-		die $@ if $@;
+--
+253-	&InitLinkPaths();
+254-}
+255-
+256-{
+257-
+258-	# LOOPING SECTION
+259-	#----------------
+260-	# Load the output module
+261:	eval { &Load_ModuleL('OUTPUT'); };
+262-	die $@ if $@;
+263-
+264- 
+265-	# Believe include first on the system list. 
+266-    my $VariantFile=&main::VariantFile();
+267-
+268-    if($VariantFile){
+269-        my $VariantFilePath = Path_Split('Path',$VariantFile);
+--
+280-		&PMBld if defined &PMBld;
+281-	}
+282-	undef $CurBld;
+283-	undef $LoopBld;
+284-	&PMEndBldList if defined &PMEndBldList;
+285-
+286-
+287-	# Load the Dependency Generator
+288:	eval { &Load_ModuleL('MAKDEPS'); };
+289-	die $@ if $@;
+290-	eval { &Deps_InitL($E32env::Data{EPOCIncPath},@StdIncPaths); };
+291-	die $@ if $@;
+292-	if ($Options{v}) {
+293-		&Deps_SetVerbose;
+294-	}
+295-	if ($Plat{UsrHdrsOnly}) {
+296-		&Deps_SetUserHdrsOnly;
+--
+591-sub FatalError (@) {
+592-
+593-	print STDERR "MAKMAKE ERROR: @_\n";
+594-	exit 1;
+595-}
+596-
+597-sub Usage () {
+598-
+599:		eval { &Load_ModuleL('MAKHELP'); };
+600-		die $@ if $@; 
+601-		eval { &Help_Invocation; };
+602-		die $@ if $@;
+603-		exit;
+604-}
+605-
+606-sub getEABIDef() {
+607-	# Preprocess the mmp with ARMv5 platform settings so we can pick up 
+--
+1059-	$PerlLibPath;
+1060-}
+1061-sub Plat () {
+1062-	$Plat{Real};
+1063-}
+1064-sub PlatABI () {
+1065-	$Plat{"ABI"};
+1066-}
+1067:sub PlatCompiler () {
+1068:	$Plat{"Compiler"};
+1069-}
+1070-sub PlatName () {
+1071-	$Plat{Name};
+1072-}
+1073-sub PlatOS () {
+1074-	$Plat{OS};
+1075-}
+1076-sub PlatOverrideList () {
+--
+1160-	@UidList;
+1161-}
+1162-sub UserIncPaths () {
+1163-	@UserIncPaths;
+1164-}
+1165-sub SrcDbg () {
+1166-	$SrcDbg;
+1167-}
+1168:sub CompilerOption
+1169-{
+1170-	my $CompOption=$WarningLevel{$_[0]};
+1171-	$CompOption="" if (!defined($CompOption)); 
+1172-	$CompOption;
+1173-}
+1174-sub LinkerOption
+1175-{
+1176-    my $lnkOption = $LinkerOptions{$_[0]};
+
+=== REFERENCES TO GCCE MODULE AND FUNCTIONS ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:1340:sub SelectLangOptions {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:1372:	my $LangOptions = &SelectLangOptions($Ext);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:1434:	my $LangOptions = &SelectLangOptions($Ext);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:1350:	my $LangOptions = &SelectLangOptions($Ext);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:1354:	$preinclude = &GetToolChainPreInclude();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:1440:#	my $LangOptions = &main::SelectLangOptions($Ext);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:1441:	my $LangOptions = &SelectLangOptions($Ext);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:1579:sub GetToolChainPreInclude {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:1589:sub SelectLangOptions {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:1591:	$preinclude = &GetToolChainPreInclude;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi_rvct.pm:51:	ComputeToolChainCompilerOpts
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi_rvct.pm:59:	GetToolChainPreInclude
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi_rvct.pm:62:	SelectLangOptions
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi_rvct.pm:129:sub ComputeToolChainCompilerOpts() {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi_rvct.pm:229:sub GetToolChainPreInclude {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi_rvct.pm:284:sub SelectLangOptions {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi_rvct.pm:286:	$preinclude = &GetToolChainPreInclude;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:1:# CL_GCCE.PM
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:6:package Cl_gcce;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:31:	ComputeToolChainCompilerOpts
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:39:	GetToolChainPreInclude
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:42:	SelectLangOptions
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:64:		print "cl_gcce.pm : $key is not defined in tool options \n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:71:sub ComputeToolChainCompilerOpts{
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:163:sub GetToolChainPreInclude {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:174:sub SelectLangOptions {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:176:	$preinclude = &GetToolChainPreInclude;
+
+=== BPABI GENERATOR ===
+     1	# CL_BPABI.PM
+     2	#
+     3	# Copyright (c) 1997-2005 Symbian Software Ltd.  All rights reserved.
+     4	#
+     5	
+     6	# This package contains routines to handle Base Platform ABI (BPABI) Platforms.
+     7	package Cl_bpabi;
+     8	
+     9	my $commonOptions;
+    10	my $thumbOptions;
+    11	my $armOptions;
+    12	my $kernelOptions; 
+    13	my $invariantOptions;
+    14	my $ArmIncDir;
+    15	my @ArmLibList;
+    16	
+    17	my %configVariables;
+    18	
+    19	# the following custom dlls are required to be built
+    20	my @CustomDlls=(
+    21	'dfprvct2_2.dll' ,
+    22	'dfprvct2_2_vfpv2.dll' ,
+    23	'dfpaeabi.dll' ,
+    24	'dfpaeabi_vfpv2.dll' ,
+    25	'drtaeabi.dll' ,
+    26	'drtrvct2_2.dll',
+    27	'drtrvct2_2_vfpv2.dll',
+    28	'scppnwdl.dll' 
+    29	);
+    30	
+    31	# takes an 'expression'  to evaluate with $_ bound to each of the 
+    32	# remaining args
+    33	sub PrintList
+    34	{
+    35	    my $expr = shift @_;
+    36	    foreach (@_) {
+    37		my $str = eval($expr);
+    38		&main::Output($str);
+    39	    }
+    40	}
+    41	
+    42	require Exporter;
+    43	@ISA=qw(Exporter);
+    44	@EXPORT=qw(
+    45		PMHelp_Mmp
+    46		PMPlatProcessMmp
+    47		PMStartBldList
+    48			PMBld
+    49		PMStartSrcList
+    50			PMBitMapBld
+    51			PMResrcBld
+    52			PMStartSrc
+    53			PMAifBld
+    54			PMSrcDepend
+    55				PMSrcBldDepend
+    56				PMEndSrcBld
+    57			PMEndSrc
+    58		PMEndSrcList
+    59		PMPrefixFile
+    60	);
+    61	
+    62	use Cwd;
+    63	
+    64	# Armutl package does various ancillary things for armedg modules
+    65	use Armutl;
+    66	use BPABIutl;
+    67	
+    68	# This is the RVCT Version information required by Armutl package
+    69	my $RVCTMajorVersion;
+    70	my $RVCTMinorVersion;
+    71	my $RVCTVersion;
+    72	
+    73	# cl_generic package contains generic routines to handle bits of makefiles which are
+    74	# common to all of the platforms. Currently it deals with AIF, MBM amd RSC files.
+    75	use cl_generic;
+    76	
+    77	# E32env package contains information for makmake and associated e32tools perl programs
+    78	# within the Epoc32 Environment
+    79	use E32env;
+    80	
+    81	# Genutl package contains utility subroutines for MAKMAKE and associated scripts
+    82	use Genutl;
+    83	
+    84	# Modload package is the runtime module-loading routine for loading e32tools modules into
+    85	# 'main' module
+    86	use Modload;
+    87	
+    88	sub PMHelp_Mmp {
+    89		my $Plat=&main::Plat;
+    90	
+    91	# Help Text for ARM Platform, lists out the MMP keywords used incase of ARM Compiler
+    92		if($Plat eq "ARMV5_ABIV2")
+    93		{
+    94			return &Armutl_Help_Mmp;
+    95		}
+    96		else
+    97		{
+    98			return "";
+    99		}
+   100	}
+   101	
+   102	my $ToolChainIncDir;
+   103	my @ToolChainLibList;
+   104	my $ArmRT = 0;
+   105	my %AsmFiles = ();
+   106	my %AsmDirs = ();
+   107	
+   108	
+   109	sub PMPlatProcessMmp (@) {
+   110		&InitToolChain(@_);    
+   111		$ToolChainIncDir = &GetToolChainIncDir;
+   112		&main::SetStdIncPaths($ToolChainIncDir);
+   113		@ToolChainLibList = &GetLibList;
+   114		$TargetRT = &IsTargetRT;
+   115		my @AsmFileList = &GetToolChainAsmFileList;
+   116		foreach (@AsmFileList) { $AsmFiles{ucfirst lc $_} = 1; }
+   117	}
+   118	
+   119	my $preinclude;
+   120	
+   121	my $Makecmd;
+   122	
+   123	sub PMStartBldList($) {
+   124		($Makecmd) = @_;
+   125		my $ABI=&main::ABI;
+   126		my $BaseTrg=&main::BaseTrg;
+   127		my $BasicTrgType=&main::BasicTrgType;
+   128		my @BldList=&main::BldList;
+   129		my @ChopRTWSysIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::SysIncPaths));
+   130		my @ChopRTWUserIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::UserIncPaths));
+   131		my $DefFile=&main::DefFile;
+   132		my $EPOCPath=&main::EPOCPath;
+   133		my $LinkAs=&main::LinkAs;
+   134		my $LibPath=&main::LibPath.'LIB\\';
+   135		my @MacroList=&main::MacroList();
+   136		push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__";
+   137		
+   138		my $myStatLinkPath;
+   139		$myStatLinkPath = "$E32env::Data{LinkPath}";
+   140		$myStatLinkPath .= "ARMV5";
+   141		&main::SetStatLinkPath($myStatLinkPath);
+   142	
+   143		my $VariantFile=&ChangeSlash(&main::VariantFile);
+   144	
+   145		my $Plat=&main::Plat;
+   146		my $Trg=&main::Trg;
+   147		my $TrgType=&main::TrgType;
+   148		my @UidList=&main::UidList;	
+   149	    my $SystemTrg = &main::SystemTrg;
+   150	    my $ExportLibrary=&main::ExportLibrary;
+   151	    my $NoExportLibrary=&main::NoExportLibrary;
+   152	    # N.B. should get better way to detect kernel probably!!
+   153	    $SystemTrg = 1 if ($ExportLibrary =~ /EKERN/i);
+   154		
+   155	    # N.B. should get better way to detect this
+   156	    $SystemTrg = 1 if ($Trg =~ /KSRT/i);
+   157	
+   158		my %Version = &main::Version();
+   159		my $ExtraExportLibrary;
+   160		my $PrimaryExportLibrary = $ExportLibrary;
+   161		unless ($Version{explicit}) {
+   162			$ExtraExportLibrary = $ExportLibrary;
+   163			$ExtraExportLibrary =~ s/\{(\d|a|b|c|d|e|f){8}\}//i;
+   164			$PrimaryExportLibrary = $ExtraExportLibrary;
+   165		}
+   166	
+   167	#	set up LinkAs
+   168		$UidList[2]=~/^0x(.*)$/o;
+   169		if ($1 ne '00000000') { # have to make sure than series of noughts in brackets doesn't appear in name for null uids
+   170			$LinkAs=join '', &main::Path_Split('Base',$LinkAs),"[$1]",&main::Path_Split('Ext',$LinkAs);
+   171		}
+   172	
+   173	#	work out the flags for various platforms
+   174	#	unless ($ABI eq 'BPABI' ) {
+   175	#		&main::FatalError("Platform module - ABI \"$ABI\" unrecognised");
+   176	#	}
+   177	
+   178	
+   179		# need to add config file for makmake invocation
+   180		my $config_file = BPABIutl_Config_Path(&main::Plat);
+   181		
+   182		&main::Output("\n", "include $config_file\n", "\n");
+   183		&Generic_Header(1,$Makecmd);	# define standard things using relative paths
+   184			 
+   185		if ($Makecmd eq "nmake") {
+   186			&main::Output(
+   187				"\n",
+   188				"PATH=",&main::Path_Drive,$EPOCPath,"gcc\\bin;\$(PATH)\n",
+   189				"\n"
+   190			);
+   191		}
+   192		else {
+   193			&main::Output(
+   194				"\n",
+   195				"# must set both PATH and Path to make it work correctly\n",
+   196				"Path:=",&main::Path_Drive,$EPOCPath,"gcc\\bin;\$(Path)\n",
+   197				"PATH:=\$(Path)\n",
+   198				"\n"
+   199			);
+   200		}
+   201	
+   202		if ($BasicTrgType=~/^(DLL|EXE)/o) 
+   203		{
+   204	
+   205			# In case of GCCE releases, '--map' option was supported only from build 3.4.3 Q1C release
+   206			# Hence this is a special case, where GCCE platform is checked to ensure that the --map option
+   207			# is accepted in the correct relase. Even if the option is provided in the config file, it will be
+   208			# ignored for versions before 3.4.3 Q1C 2005 release.
+   209			if($Plat eq "GCCE")
+   210			{
+   211				if(IsMapOptAvail() eq 0)
+   212				{
+   213					&main::Output(
+   214						"LINKER_SYMBOLS_MAP_OPTION=",
+   215						"\n"
+   216					);
+   217				}
+   218			# Incase of GCCE, the following paths should be provided to the linker
+   219	
+   220			my $gccinstallpath = &GCCInstallPath;
+   221			$gccinstallpath .= "\\\.\.";
+   222				&main::Output(
+   223					"ifndef CC_INSTALL_PATH\n",
+   224	 				"\tCC_INSTALL_PATH=",$gccinstallpath,"\n",
+   225					"\tSTATIC_LIBS = \$(STATIC_LIBS_PATH)\"\$(CC_INSTALL_PATH)\\arm-none-symbianelf\\lib\" \$(STATIC_LIBS_PATH)\"\$(CC_INSTALL_PATH)\\lib\\gcc\\arm-none-symbianelf\\3.4.3\"",
+   226					"\nendif\n"
+   227				);
+   228	
+   229			}
+   230	
+   231			# Check to be included in the Makefile, so that the map filename is provided as input only
+   232			# when the MAP option is supplied
+   233			&main::Output(
+   234				"ifdef LINKER_SYMBOLS_MAP_OPTION\n",
+   235				"\tUREL_MAP_FILE=\"\$(EPOCTRGUREL)\\$Trg.map\"\n",
+   236				"\tUDEB_MAP_FILE=\"\$(EPOCTRGUDEB)\\$Trg.map\"\n",
+   237				"else\n",
+   238				"\tUREL_MAP_FILE=\n",
+   239				"\tUDEB_MAP_FILE=\n",
+   240				"endif\n\n"
+   241			);
+   242	
+   243			#	In some compiler toolchains, the start address may be required to be provided using the appropriate option.
+   244			# 	Incase if the option is provided by the toolchain, then pass we need to pass in the start address.
+   245			&main::Output(
+   246				"\nifdef CODE_SEGMENT_START\n",
+   247				"\tCODE_SEGMENT_START += 0x8000 \n",
+   248				"endif\n",
+   249			);
+   250	
+   251	
+   252			# In some compiler toolchain, the symboled archives may have to be listed
+   253			&main::Output(
+   254				"ifdef START_GROUP_SYMBOL\n",
+   255				"\tEEXE_OBJECT=\$(START_GROUP_SYMBOL)UC_EXE_.o\$(END_GROUP_SYMBOL)\n",
+   256				"\tEDLL_OBJECT=\$(START_GROUP_SYMBOL)UC_DLL_.o\$(END_GROUP_SYMBOL)\n",
+   257				"\tDENTRY_OBJECT=\$(START_GROUP_SYMBOL)D_ENTRY_.o\$(END_GROUP_SYMBOL)\n",
+   258				"\tLENTRY_OBJECT=\$(START_GROUP_SYMBOL)L_ENTRY_.o\$(END_GROUP_SYMBOL)\n",
+   259				"\tXENTRY_OBJECT=\$(START_GROUP_SYMBOL)X_ENTRY_.o\$(END_GROUP_SYMBOL)\n",
+   260				"\tVENTRY_OBJECT=\$(START_GROUP_SYMBOL)V_ENTRY_.o\$(END_GROUP_SYMBOL)\n",
+   261				"\tKENTRY_OBJECT=\$(START_GROUP_SYMBOL)K_ENTRY_.o\$(END_GROUP_SYMBOL)\n",
+   262				"endif\n\n"
+   263			);
+   264		}
+   265	
+   266		&main::Output(
+   267			"INCDIR ="
+   268		);
+   269	
+   270		PrintList("\"  \\\$(INCLUDE_OPTION) \$_\"", @ChopRTWUserIncPaths);
+   271		PrintList("\" \\\$(INCLUDE_OPTION) \$_\"", @ChopRTWSysIncPaths);
+   272		
+   273		$ToolchainIncDir = &GetToolChainIncDir;
+   274	
+   275		if($ToolchainIncDir ne '')
+   276		{
+   277			&main::Output(
+   278				" \$(INCLUDE_OPTION) ","\"$ToolchainIncDir\"");
+   279		}
+   280	
+   281		&main::Output(
+   282			"\n",
+   283			"\n"
+   284		);
+   285	
+   286		my %plat = &main::PlatRec();
+   287		Set_Compiler_Options() if ($plat{'CUSTOMIZES'});
+   288	
+   289		my $kernelOption=0;
+   290		my $buildAsArmOption=0;
+   291		my $thumbOption=0;
+   292	
+   293		if (SysTrg())
+   294		{
+   295			$kernelOption=1;
+   296		}
+   297		elsif (main::BuildAsARM() or ($ABI eq 'ARMV4'))
+   298		{
+   299			$buildAsArmOption=1;
+   300		}
+   301		else
+   302		{
+   303			$thumbOption=1;
+   304		}
+   305	
+   306		my $OtherOptionFlag=0;
+   307		my $OtherOpts;
+   308		my $mmpReplaceOptions;
+   309	
+   310		if($Plat eq "ARMV5_ABIV2")
+   311		{
+   312			$OtherOpts=&main::CompilerOption("ARMCC");
+   313		}
+   314		else
+   315		{
+   316			$OtherOpts=&main::CompilerOption($Plat);
+   317		}
+   318	
+   319		if($OtherOpts)
+   320		{
+   321			$OtherOptionFlag=1;
+   322		}
+   323	
+   324		if($kernelOption==1 || $buildAsArmOption==1)
+   325		{
+   326			$OtherOptionFlag=1;
+   327			$OtherOpts .= " \$(ARM_INSTRUCTION_SET) ";
+   328		}
+   329		elsif($thumbOption==1)
+   330		{
+   331			$OtherOptionFlag=1;
+   332			$OtherOpts .= " \$(THUMB_INSTRUCTION_SET) ";
+   333		}
+   334	
+   335		if($thumbOption==1 || $buildAsArmOption==1)
+   336		{
+   337			$OtherOptionFlag=1;
+   338			if (&main::ARMFPU && (&main::ARMFPU =~ /^VFPV2$/i)) 
+   339			{
+   340				$OtherOpts .=	" \$(VFP2MODE_OPTION) ";
+   341			}
+   342			else
+   343			{
+   344				$OtherOpts .=	" \$(SOFTVFPMODE_OPTION) ";
+   345			}
+   346		}
+   347	
+   348		if ($thumbOption==1)
+   349		{
+   350			$OtherOpts .= " \$(COMPILER_THUMB_DEFINES) ";
+   351		}
+   352	
+   353		$OtherOpts .= " \$(COMPILER_INTERWORK_DEFINES) ";
+   354	
+   355		if($OtherOptionFlag eq 1)
+   356		{
+   357			&main::Output(
+   358				"OTHEROPTIONS=$OtherOpts",
+   359				"\n",
+   360				"CCFLAGS += \$(OTHEROPTIONS)",
+   361				"\n"
+   362			);
+   363		}
+   364	
+   365		&main::Output(
+   366			"CCDEFS = \$(COMPILER_DEFINES) "
+   367		);
+   368		
+   369		PrintList("\" -D\$_\"", @MacroList);
+   370	
+   371		&main::Output(
+   372			" \$(PLATFORM_DEFINES) "
+   373		);
+   374	
+   375		&main::Output(
+   376			
+   377		);
+   378	
+   379		if($kernelOption==1)
+   380		{
+   381			&main::Output(
+   382				"-D__KERNEL_MODE__ "
+   383			);
+   384		}
+   385		
+   386		if($VariantFile){
+   387		    &main::Output(" -D__PRODUCT_INCLUDE__=\\\"${VariantFile}\\\"");
+   388		}
+   389	
+   390		&main::Output(
+   391			" \$(USERDEFS)\n",
+   392			"\n"
+   393		);
+   394	
+   395		foreach (@BldList) {
+   396			&main::Output(
+   397				"CC$_ = ","\$(CC) "
+   398			);
+   399			if (/DEB$/o) {
+   400				&main::Output(
+   401					" \$(SYMBIAN_UDEB_CCFLAGS) "
+   402				);
+   403			}
+   404			else {
+   405				&main::Output(
+   406					" \$(SYMBIAN_UREL_CCFLAGS) "
+   407				);
+   408	
+   409			}
+   410	
+   411			&main::Output(
+   412				"\$(RUNTIME_SYMBOL_VISIBILITY_OPTION) "
+   413			);
+   414			
+   415			&main::Output(
+   416				'$(CCFLAGS) '
+   417			);
+   418	
+   419			my @ml = &main::MacroList($_);
+   420			PrintList("\" -D\$_\"", @ml);
+   421	
+   422			&main::Output(
+   423				" \$(CCDEFS)\n"
+   424			);
+   425		}
+   426	
+   427		&main::Output(
+   428			"\n",
+   429			"\n"
+   430		);
+   431	
+   432		foreach (@BldList) {
+   433			&main::Output(
+   434				"$_ :"
+   435			);
+   436	
+   437			if ($BasicTrgType !~ /IMPLIB/io) {
+   438				&main::Output (
+   439					" \\\n\t",
+   440					&Generic_Quote("\$(EPOCTRG$_)\\$Trg")
+   441				);
+   442			}
+   443	
+   444	#		lib has to come after the main target so that a .DEF file will be generated if the project is not frozen
+   445			if ($DefFile and not &main::ExportUnfrozen) {
+   446				&main::Output(
+   447					" \\\n",
+   448					"\tLIBRARY\n"
+   449				);
+   450			}
+   451			&main::Output(
+   452				"\n",
+   453				"\n"
+   454			);
+   455		}
+   456	
+   457		# Resource building is done entirely via cl_generic.pm
+   458		PrintList("\"\nRESOURCE\$_ : MAKEWORK\$_\"", @BldList);
+   459		&main::Output(
+   460			"\n",
+   461			"\n",
+   462		);
+   463	
+   464		&main::Output(
+   465			"LIBRARY : MAKEWORKLIBRARY"
+   466		);
+   467		if ($BasicTrgType=~/^LIB$/o) {
+   468	#		code to ensure that the static libraries for all builds are built at the library stage
+   469		        PrintList("\" \$_\"", @BldList);
+   470		}
+   471		elsif ($DefFile and !$NoExportLibrary) {
+   472			unless (&main::ExportUnfrozen) {
+   473				if (-e $DefFile) { # effectively "if project frozen ..."
+   474					&main::Output(
+   475						" ", &Generic_Quote("\$(EPOCLIB)\\LIB\\$PrimaryExportLibrary.dso"), "\n"
+   476					);
+   477				}
+   478				else {
+   479					&main::Output(
+   480						"\n",
+   481						"\t\@echo WARNING: Not attempting to create any import libraries.\n",
+   482						"\t\@echo When exports are frozen in \"$DefFile\", regenerate Makefile.\n"
+   483					);
+   484				}
+   485			} else {
+   486				&main::Output(
+   487					"\n",
+   488					"\t\@echo Not attempting to create \"\$(EPOCLIB)\\LIB\\$PrimaryExportLibrary.dso\"\n",
+   489					"\t\@echo from frozen .DEF file, since EXPORTUNFROZEN specified.\n"
+   490				);
+   491			}
+   492	
+   493			my $theDefFile = $DefFile;
+   494			$theDefFile = "\$(EPOCBLD)\\$BaseTrg.def" unless (-e $DefFile);
+   495			&main::Output(
+   496				"\n",
+   497				"\n",
+   498				"# REAL TARGET - LIBRARY\n",
+   499				"\n",
+   500				&Generic_Quote("\$(EPOCLIB)\\LIB\\$ExportLibrary.dso"), " : ",
+   501				&Generic_Quote($DefFile), "\n",
+   502					"\tcopy ", &Generic_Quote($DefFile), " \"\$(EPOCBLD)\\$ExportLibrary.prep.def\"\n",
+   503					"\telf2e32 --definput=\"\$(EPOCBLD)\\$ExportLibrary.prep.def\" --dso=",
+   504					&Generic_Quote("\$(EPOCLIB)\\LIB\\$ExportLibrary.dso"),
+   505					" --linkas=$LinkAs\n",
+   506				"\n"
+   507			 );
+   508			if ($ExtraExportLibrary) {
+   509				&main::Output(
+   510					"\n",
+   511					&Generic_Quote("\$(EPOCLIB)\\LIB\\$ExtraExportLibrary.dso"), " : ",
+   512					&Generic_Quote("\$(EPOCLIB)\\LIB\\$ExportLibrary.dso"), "\n",
+   513					"\tcopy \$< \$@\n"
+   514				);
+   515			}
+   516		}
+   517	
+   518		my $freezeDir = &main::Path_Split('Path', $DefFile);
+   519		chop($freezeDir);
+   520	
+   521		# dummy rule for def files to cope with filename case differences
+   522		unless (&main::ExportUnfrozen) {
+   523			if (-e $DefFile) { # effectively "if project frozen ..."
+   524				&main::Output(
+   525					"\n",
+   526					"\n",
+   527					&Generic_Quote($DefFile), " : ", "\n",
+   528					"\t\@rem Do nothing\n",
+   529				);
+   530			}
+   531		}
+   532	
+   533		&main::Output(
+   534			"\n",
+   535			"\n",
+   536			&Generic_Quote($freezeDir), " : ", "\n",
+   537			"\tperl -S emkdir.pl \$\@\n",
+   538		);
+   539	
+   540		&main::Output(
+   541			"\n",
+   542			"\n",
+   543			"FREEZE : ",
+   544			&Generic_Quote($freezeDir), "\n",
+   545		);
+   546		if ($DefFile and $BasicTrgType!~/^IMPLIB$/io) {
+   547	# 	    call perl on the script here so make will die if there are errors 
+   548	#           - this doesn't happen if calling perl in a batch file
+   549		    &main::Output( "\tperl -S efreeze.pl \$(EFREEZE_ALLOW_REMOVE) \"$DefFile\" \"\$(EPOCBLD)\\$ExportLibrary.def\" \n" );
+   550		}
+   551		&main::Output(
+   552			"\n",
+   553			"CLEANLIBRARY :\n"
+   554		);
+   555		if ($DefFile and !$NoExportLibrary) {
+   556			&main::Output(
+   557				"\t-\$(ERASE) \"\$(EPOCLIB)\\LIB\\$ExportLibrary.dso\"\n"
+   558			);
+   559			if ($ExtraExportLibrary) {
+   560				&main::Output(
+   561					"\t-\$(ERASE) \"\$(EPOCLIB)\\LIB\\$ExtraExportLibrary.dso\"\n"
+   562				);
+   563			}
+   564		}
+   565		&main::Output(
+   566			"\n",
+   567			"\n"
+   568		);
+   569		&Generic_MakeWorkDir('MAKEWORKLIBRARY',"${LibPath}");
+   570	
+   571		&Generic_Releaseables;
+   572	}
+   573	
+   574	
+   575	sub PMBld {
+   576	
+   577	    my $ABI=&main::ABI;
+   578	    my @ASSPLibList=&main::ASSPLibList;
+   579	    my @SrcList=&main::SrcList;
+   580	    my $BaseTrg=&main::BaseTrg;
+   581	    my $Bld=&main::Bld;
+   582	    my $ChopBldPath=&main::Path_Chop(&main::BldPath);
+   583	    my $DefFile=&main::DefFile;
+   584	    my $EPOCIncPath=&main::EPOCIncPath;
+   585	    my $FirstLib=&main::FirstLib;
+   586	    my $BasicTrgType=&main::BasicTrgType;
+   587	    my @LibList;
+   588	    my @RTLibList = &GetRTLibList();
+   589	    my $SystemTrg = &main::SystemTrg;
+   590	    my $LibPath= &main::LibPath;
+   591	    my $LinkAs=&main::LinkAs;
+   592	    my $ExportLibrary=&main::ExportLibrary;
+   593	    my $NoExportLibrary=&main::NoExportLibrary;
+   594	    # N.B. should get better way to detect kernel probably!!
+   595	    $SystemTrg = 1 if ($ExportLibrary =~ /EKERN/i);
+   596	    my $ChopRelPath=&main::Path_Chop(&main::RelPath);
+   597	    my $RelPath=&main::RelPath;
+   598	    my @StatLibList=&main::StatLibList;
+   599	    my $StatLinkPath=&main::StatLinkPath;
+   600	    my $Trg=&main::Trg;
+   601	    my $TrgType=&main::TrgType;
+   602	    my @UidList=&main::UidList;
+   603		my %Version = &main::Version();
+   604		my $ExtraExportLibrary;
+   605		unless ($Version{explicit}) {
+   606			$ExtraExportLibrary = $ExportLibrary;
+   607			$ExtraExportLibrary =~ s/\{(\d|a|b|c|d|e|f){8}\}//i;
+   608		}	
+   609		my $objectFiles;
+   610	
+   611	    if ($Bld =~ /DEB/) {
+   612		@LibList = &main::DebugLibList;
+   613	    } else {
+   614		@LibList = &main::LibList;
+   615	    }
+   616	
+   617	#	set up $LinkAs
+   618	    $UidList[2]=~/^0x(.*)$/o;
+   619	    if ($1 ne '00000000') {	# have to make sure than series of noughts in brackets doesn't appear in name for null uids
+   620		$LinkAs=join '', &main::Path_Split('Base',$LinkAs),"[$1]",&main::Path_Split('Ext',$LinkAs);
+   621	    }
+   622	
+   623	
+   624	    # REAL TARGETS
+   625	    #-------------
+   626	    &main::Output(
+   627			  "# REAL TARGET - BUILD VARIANT $Bld\n",
+   628			  "\n"
+   629			  );
+   630	
+   631	#	releasables
+   632		my @releaseables;
+   633		
+   634		push @releaseables, "$RelPath$Trg" if ($BasicTrgType!~/^IMPLIB$/io);
+   635		if ($BasicTrgType=~/^(DLL|EXE)$/o) {
+   636			push @releaseables, "$RelPath$Trg.map";
+   637		}
+   638		if (-e $DefFile and !$NoExportLibrary) { # effectively "if project frozen ..."
+   639			push @releaseables, "$LibPath$ExportLibrary.dso";
+   640			push @releaseables, "$LibPath$ExtraExportLibrary.dso" if ($ExtraExportLibrary);
+   641		}
+   642	
+   643		&main::Output(
+   644			"WHAT$Bld : WHATGENERIC\n",
+   645			"\n",
+   646			"CLEAN$Bld : CLEANBUILD$Bld CLEANRELEASE$Bld\n",
+   647			"\n",
+   648			"CLEANBUILD$Bld : \n",
+   649			"\t\@perl -S ermdir.pl \"\$(EPOCBLD$Bld)\"\n",
+   650			"\n",
+   651			"CLEANRELEASE$Bld : CLEANGENERIC\n",
+   652			"\n"
+   653		);
+   654		&Generic_WhatCleanTargets($Bld, "WHAT$Bld", "CLEANRELEASE$Bld", @releaseables);
+   655	
+   656		&Generic_MakeWorkDir("MAKEWORK$Bld",$ChopBldPath);
+   657		&Generic_MakeWorkDir("MAKEWORK$Bld",$ChopRelPath);
+   658	
+   659		return if ($BasicTrgType=~/^IMPLIB$/io);
+   660	
+   661		&main::Output(
+   662			"LISTING$Bld : MAKEWORK$Bld"
+   663		);
+   664		foreach (@SrcList) {
+   665		    	my $BaseSrc = &main::Path_Split('Base', $_);
+   666		    	my $Ext = &main::Path_Split('Ext', $_);
+   667			if ($Ext =~ /cia/i) {
+   668			    $BaseSrc = "$BaseSrc\_";
+   669			}
+   670			&main::Output(
+   671				" \\\n\tLISTING$Bld$BaseSrc"
+   672			);
+   673		}
+   674		&main::Output(
+   675			"\n",
+   676			"\n"
+   677		);
+   678	
+   679		&main::Output(
+   680			"LIBS$Bld="
+   681		);
+   682		if ($BasicTrgType=~/^DLL$/o) { # Add the DLL stub library
+   683			&main::Output(
+   684				" \\\n\t",
+   685				&Generic_Quote("\$(EPOCSTATLINK$Bld)\\EDLLSTUB.lib")
+   686			);
+   687		}
+   688	        PrintList("\' \\\n\t\'\.\&Generic_Quote\(\"\\\$\(EPOCSTATLINK$Bld\)\\\\\$_\"\)", @StatLibList);
+   689	        my @ImportLibList = ImportLibraryList(@LibList);
+   690			PrintList("\' \\\n\t\'\.\&Generic_Quote\(\"\\\$\(EPOCLIB\)\\\\LIB\\\\\$_\"\)", @ImportLibList);
+   691	        
+   692	        my $StaticRTLib = "usrt2_2" ;
+   693	        # use ksrt for system code and for user ARM code
+   694	        $StaticRTLib = "ksrt2_2" if ($SystemTrg);
+   695	        &main::Output(
+   696		        " \\\n\t",
+   697			&Generic_Quote("\$(EPOCSTATLINK$Bld)\\$StaticRTLib\.lib")
+   698		) unless ($Trg =~ /(U|K)SRT/i || ($BasicTrgType=~/^LIB$/o));
+   699	
+   700		unless ($ArmRT || ($BasicTrgType=~/^LIB$/o)) {
+   701		    my $TargLib = "$ExportLibrary.dso";
+   702			$TargLib =~ s/\{(\d|a|b|c|d|e|f){8}\}//i;
+   703		    unless ($SystemTrg) {
+   704				foreach (@RTLibList) {
+   705					&main::Output(
+   706						" \\\n\t",
+   707						&Generic_Quote("\$(EPOCLIB)\\LIB\\$_")
+   708					) unless ($_ =~ /$TargLib/i);
+   709				}
+   710		    }
+   711		}
+   712	        PrintList("\' \\\n\t\'\.\&Generic_Quote\(\"\$_\"\)", @ToolChainLibList);
+   713		&main::Output(
+   714			"\n",
+   715			"\n"
+   716		);
+   717	
+   718		&main::Output(
+   719			"VTBLEXPORTS$Bld="
+   720		);
+   721	        my $vtobj = quotemeta("(VtblExports.o)");
+   722	#        PrintList("\' \\\n\t\'\.\&Generic_Quote\(\"\\\$\(EPOCLIB\)\\\\LIB\\\\\$_$vtobj\"\)", @LibList);
+   723		&main::Output(
+   724			"\n",
+   725			"\n"
+   726		);
+   727	
+   728	        &main::Output(
+   729		        "OBJECTS$Bld="
+   730			);
+   731	        foreach (@SrcList) {
+   732		    	my $BaseSrc = &main::Path_Split('Base', $_);
+   733		    	my $Ext = &main::Path_Split('Ext', $_);
+   734			if ($Ext =~ /cia/i) {
+   735			    $BaseSrc = "$BaseSrc\_";
+   736			}
+   737	
+   738		        &main::Output(
+   739			        " \\\n\t",
+   740				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.o")
+   741			      );
+   742	
+   743			    $objectFiles .= &main::BldPath.$BaseSrc.".o\n";
+   744		}
+   745	        &main::Output(
+   746		        "\n",
+   747			"\n"
+   748		);
+   749	
+   750	           &main::Output(
+   751			     &Generic_Quote("\$(EPOCTRG$Bld)\\$Trg"),
+   752			     " : \$(OBJECTS$Bld)"
+   753			);
+   754	
+   755		if (-e $DefFile) { # effectively "if project frozen ..."
+   756			&main::Output(
+   757				" ", &Generic_Quote($DefFile)
+   758			);
+   759		}
+   760	#	if ($BasicTrgType=~/^(EXE|DLL)$/o) {
+   761	#		&main::Output(
+   762	#			" ", &Generic_Quote("\$(EPOCSTATLINK$Bld)\\$FirstLib")
+   763	#		);
+   764	#	}
+   765	#	&main::Output(
+   766	#		" \$(LIBS$Bld)"
+   767	#	);
+   768	
+   769		my $IsCustomDll = IsCustomDllUseCase($Trg);
+   770		if($BasicTrgType=~/^DLL$/o && $IsCustomDll eq 1)
+   771		{
+   772			&main::Output( "\t\$(EPOCBLD$Bld)\\$ExportLibrary.exp " );
+   773		}
+   774	
+   775	    &main::Output("\n");
+   776		
+   777	
+   778	#       get rid of any -symbols produced .map file
+   779	        if ($BasicTrgType=~/^(DLL|EXE)/o) {
+   780		        &main::Output(
+   781				"\t-\$(ERASE) \"\$(EPOCTRG$Bld)\\$Trg.map\" \n"
+   782			);	
+   783			}
+   784	
+   785			my $AbsentSubst = '';
+   786	        if ($BasicTrgType=~/^(DLL|EXE)/o) {
+   787	
+   788				if ($Bld =~ /DEB/)
+   789				{
+   790					&main::Output(
+   791						"\t\$(LD) ","\$(STATIC_LIBS) ","\$(SYMBIAN_UDEB_LINK_FLAGS) ", "\$(SHARED_OBJECT_OPTION) ",
+   792						"\$(CODE_SEGMENT_START) ", "\$(DATA_SEGMENT_START) 0x400000 ", "\$(SYMVER_OPTION) ","\$(SO_NAME_OPTION) ","$LinkAs"
+   793					);
+   794				}
+   795				else
+   796				{
+   797					&main::Output(
+   798						"\t\$(LD) ","\$(STATIC_LIBS) ","\$(SYMBIAN_UREL_LINK_FLAGS) ","\$(SHARED_OBJECT_OPTION) ",
+   799						"\$(CODE_SEGMENT_START) ", "\$(DATA_SEGMENT_START) 0x400000 ", "\$(SYMVER_OPTION) ","\$(SO_NAME_OPTION) ","$LinkAs"
+   800					);
+   801				}
+   802	
+   803				my $EntrySymbol;
+   804				if ($BasicTrgType=~/^DLL$/o) {
+   805					$EntrySymbol = '_E32Dll';
+   806				}
+   807				elsif ($BasicTrgType=~/^EXE$/o) {
+   808					$EntrySymbol = '_E32Startup';
+   809				}
+   810				if ($EntrySymbol) {
+   811					$AbsentSubst = " --absent $EntrySymbol";
+   812				}
+   813	
+   814				if (($BasicTrgType=~/^DLL$/o) || ($BasicTrgType=~/^EXE$/o)) {
+   815					&main::Output(
+   816						" \$(LINKER_ENTRY_OPTION)",
+   817						" $EntrySymbol "
+   818						);
+   819					my $undefined_option = getConfigVariable('UNDEFINED_SYMBOL_REF_OPTION');
+   820					if ($undefined_option)
+   821					{
+   822						&main::Output(
+   823							" \$(UNDEFINED_SYMBOL_REF_OPTION)",
+   824							" $EntrySymbol "
+   825						);
+   826					}
+   827				}
+   828	
+   829		        if ($BasicTrgType=~/^DLL$/o) {
+   830		            # get the right object file for the entry point
+   831		            my $ObjFile="\$(EDLL_OBJECT)";
+   832		            if ($FirstLib =~ /EDEV/i) {
+   833			            $ObjFile="\$(DENTRY_OBJECT)";
+   834		            }
+   835		            if ($FirstLib =~ /EKLL/i) {
+   836			            $ObjFile="\$(LENTRY_OBJECT)";
+   837		            }
+   838		            if ($FirstLib =~ /EEXT/i) {
+   839			            $ObjFile="\$(XENTRY_OBJECT)";
+   840		            }
+   841		            if ($FirstLib =~ /EVAR/i) {
+   842			            $ObjFile="\$(VENTRY_OBJECT)";
+   843		            }
+   844	
+   845		            &main::Output(
+   846						" \$(EPOCSTATLINK$Bld)\\$FirstLib",
+   847						"$ObjFile",
+   848						" \\\n"
+   849					);
+   850		        } elsif ($BasicTrgType=~/^EXE$/o || $TrgType=~/^EXEXP$/o) {
+   851				    # get the right object file for the entry point
+   852					my $ObjFile="\$(EEXE_OBJECT)";
+   853				    if ($FirstLib =~ /KC_EXE/i) {
+   854						$ObjFile="\$(KENTRY_OBJECT)";
+   855				    }
+   856					
+   857				    &main::Output(
+   858					" \$(EPOCSTATLINK$Bld)\\$FirstLib",
+   859					"$ObjFile",
+   860					" \\\n"	
+   861						);
+   862				}
+   863	
+   864		        &main::Output(
+   865			        "\t\t\$(OUTPUT_OPTION) \"\$(EPOCBLD$Bld)\\$Trg\" \\\n",
+   866	#				"\t\t\$(OBJECTS$Bld) \\\n"
+   867				);
+   868			
+   869			&main::Output(
+   870				"\t\t\$(LINKER_SYMBOLS_MAP_OPTION) ",
+   871				"\$(","$Bld","_MAP_FILE) \\\n"
+   872			);
+   873	
+   874		        &main::Output(
+   875					"\t\t\$(OBJECTS$Bld) \\\n"
+   876				);
+   877	
+   878				if($BasicTrgType=~/^DLL$/o && $IsCustomDll eq 1)
+   879				{
+   880					&main::Output( "\t\t\$(EPOCBLD$Bld)\\$ExportLibrary.exp \\\n" );
+   881				}
+   882	
+   883		        &main::Output(
+   884			        "\t\t\$(LIBS$Bld) \\\n",
+   885					"\t\t\$(VTBLEXPORTS$Bld) \$(USERLDFLAGS) \n"
+   886				);
+   887	
+   888		        if ($Bld=~/^U?DEB$/o) {
+   889		               &main::Output(
+   890				       "\tcopy \"\$(EPOCBLD$Bld)\\$Trg\" \"\$(EPOCTRG$Bld)\\$BaseTrg.sym\"\n"
+   891			       );
+   892		        }
+   893			if (-e $DefFile) {
+   894				&main::Output(
+   895					"\tcopy ", &Generic_Quote($DefFile), " \"\$(EPOCBLD)\\$ExportLibrary.prep.def\"\n",
+   896				);
+   897			}
+   898					
+   899			&main::Output(
+   900				"\telf2e32 --sid=", &main::SecureId(), " "
+   901			);
+   902			# hack - exexps are allowed data, but they look like dlls to elftran....
+   903			if (&main::AllowDllData || $TrgType=~/^EXEXP$/o || $TrgType=~/^EXEDLL$/o) {
+   904				&main::Output(
+   905	#				' --allow'
+   906					' --dlldata'
+   907				);
+   908			}
+   909	#		if (not &main::CallDllEntryPoints ) {
+   910	#			&main::Output(
+   911	#				' --nocall'
+   912	#			);
+   913	#		}
+   914			if (&main::DataLinkAddress) {
+   915				&main::Output(
+   916					' --datalinkaddress=',&main::DataLinkAddress
+   917				);
+   918			}
+   919			if (&main::FixedProcess) {
+   920				&main::Output(
+   921					' --fixedaddress'
+   922				);
+   923			}
+   924			if (&main::HeapSize) {
+   925				my %HeapSize=&main::HeapSize;
+   926				&main::Output(
+   927					' --heap=',$HeapSize{Min},',',$HeapSize{Max}
+   928				);
+   929			}
+   930			if (&main::ProcessPriority) {
+   931				&main::Output(
+   932					' --priority=',&main::ProcessPriority
+   933				);
+   934			}
+   935			if (&main::StackSize) {
+   936				&main::Output(
+   937					' --stack=',&main::StackSize
+   938				);
+   939			}
+   940			&main::Output(
+   941				"\\\n\t\t"
+   942			);
+   943	
+   944			my $i=1;
+   945			foreach (@UidList) {
+   946				&main::Output(
+   947					" --uid$i=$_"
+   948				);
+   949				$i++;
+   950			}
+   951			if(&main::VendorId) {
+   952				&main::Output(
+   953					' --vid=',&main::VendorId
+   954				);
+   955			}
+   956			&main::Output(
+   957				"\\\n\t\t"
+   958			);
+   959			
+   960			&main::Output(
+   961				' --capability=',&main::Capability
+   962			);
+   963	
+   964			my $vfpv2_support = getConfigVariable('VFP2MODE_OPTION');
+   965			if ($vfpv2_support && &main::ARMFPU && (&main::ARMFPU =~ /^VFPV2$/i))
+   966			{
+   967				&main::Output(
+   968					' --fpu=vfpv2'
+   969				);
+   970			}
+   971			else
+   972			{
+   973				&main::Output(
+   974					' --fpu=softvfp'
+   975				);
+   976			}
+   977	
+   978		if(($BasicTrgType=~/^DLL/ && $TrgType!~/^DLL/ ) || $TrgType=~/^EXEXP/){
+   979	 			&main::Output(
+   980	 				' --targettype=',$TrgType
+   981	 				);
+   982	 		}
+   983	 		else{
+   984	 			&main::Output(
+   985	 				' --targettype=',$BasicTrgType
+   986	 				);
+   987	 		}
+   988	
+   989	#		&main::Output(
+   990	#			' --targettype=',$BasicTrgType
+   991	#			);
+   992			&main::Output(
+   993				' --output=',"\"\$\@\""
+   994				);
+   995			if ($BasicTrgType=~/^DLL$/o || $TrgType=~/^EXEXP$/o || $TrgType=~/^EXEDLL$/o) {
+   996				if (-e $DefFile) {
+   997					&main::Output(
+   998						' --definput=',"\"\$(EPOCBLD)\\$ExportLibrary.prep.def\""
+   999						);
+  1000				}
+  1001				&main::Output(
+  1002					' --dso=',
+  1003					&Generic_Quote("\$(EPOCBLD$Bld)\\$ExportLibrary.dso")
+  1004					);
+  1005				&main::Output(
+  1006					' --defoutput=',
+  1007					&Generic_Quote("\$(EPOCBLD$Bld)\\$ExportLibrary.def")
+  1008					);
+  1009					if(&main::ExportUnfrozen) {
+  1010						&main::Output( ' --unfrozen ');
+  1011					}
+  1012				}
+  1013			#the input elf file - as the last arg
+  1014			&main::Output(
+  1015				" --elfinput=","\"\$(EPOCBLD$Bld)\\$Trg\"",
+  1016				" --linkas=$LinkAs"
+  1017				);
+  1018	
+  1019			&main::Output(
+  1020	#		" --uncompressed",
+  1021	 		" --libpath=", "\"\$(EPOCLIB)\\LIB\""
+  1022	 		);
+  1023	
+  1024			if($BasicTrgType=~/^DLL/ && $TrgType!~/^DLL/){
+  1025				my $Export;
+  1026				my $Ordinal=1;
+  1027				foreach $Export (&main::Exports) {
+  1028					if($Ordinal == 1) {
+  1029					&main::Output(" --sysdef=");
+  1030					}
+  1031					&main::Output(
+  1032						"$Export,$Ordinal; "
+  1033					);
+  1034					$Ordinal++;
+  1035				}
+  1036	 		}
+  1037	 
+  1038	 		&main::Output(
+  1039	 			"\n"
+  1040	 		);
+  1041			
+  1042			}
+  1043	         elsif ($BasicTrgType=~/^LIB$/o) {
+  1044		        &main::Output(
+  1045				"\t\$(ARCHIVER) ",
+  1046					" \$(ARCHIVER_CREATE_OPTION) ",
+  1047					" \$(EPOCSTATLINK$Bld)\\$Trg \$(OBJECTS$Bld)\n"
+  1048				);
+  1049	         }
+  1050	
+  1051	         &main::Output(
+  1052			 "\n"
+  1053		 );
+  1054	
+  1055		if ($BasicTrgType=~/^DLL$/o || $TrgType=~/^EXEXP$/o || $TrgType=~/^EXEDLL$/o) {
+  1056			&main::Output(
+  1057				"\tcopy ", " \"\$(EPOCBLD$Bld)\\$ExportLibrary.def\"", " \"\$(EPOCBLD)\\$ExportLibrary.def\"\n"
+  1058				);
+  1059			if  (&main::ExportUnfrozen) {
+  1060			    &main::Output(
+  1061				          "\n",
+  1062					  "\tcopy \$(EPOCBLD$Bld)\\$ExportLibrary.dso ",
+  1063					  "\$(EPOCLIB)\\LIB\\$ExportLibrary.dso",
+  1064					  "\n"
+  1065					 ); 
+  1066	
+  1067			    &main::Output(
+  1068				          "\n",
+  1069					  "\tcopy \$(EPOCBLD$Bld)\\$ExportLibrary.dso ",
+  1070					  "\$(EPOCLIB)\\LIB\\$ExtraExportLibrary.dso",
+  1071					  "\n"
+  1072					 ) if ($ExtraExportLibrary); 
+  1073	
+  1074			}
+  1075		}
+  1076	
+  1077		if($BasicTrgType=~/^DLL$/o && $IsCustomDll eq 1)
+  1078		{
+  1079			&main::Output(
+  1080				&Generic_Quote("\$(EPOCBLD$Bld)\\$ExportLibrary.exp"), ": $DefFile\n");
+  1081	
+  1082		    my $theDefFile = "\$(EPOCBLD)\\$ExportLibrary.def";
+  1083		    $theDefFile = $DefFile if (-e $DefFile && !&main::ExportUnfrozen);
+  1084		    my $theAssembler = " \$(ASM) ";
+  1085		    &main::Output(
+  1086			"\telf2e32  \\\n\t\t--definput=$theDefFile \\\n\t\t--dump=a \\\n\t\t--output=\$(EPOCBLD)\\$ExportLibrary.s \n",
+  1087			"\t$theAssembler \\\n\t\t \$(OUTPUT_OPTION) \$(EPOCBLD$Bld)\\$ExportLibrary.exp  \$(EPOCBLD)\\$ExportLibrary.s\n\n"	    
+  1088		    );
+  1089			&main::Output(
+  1090				"\t-\$(ERASE) \"\$(EPOCBLD)\\$ExportLibrary.s\"\n\n"
+  1091			);
+  1092		}
+  1093	
+  1094	    &main::Output( "\n" );
+  1095	}
+  1096	
+  1097	# Set to 1 if multifile compilation wanted
+  1098	my $domultifile = 0;
+  1099	
+  1100	sub DoMultiFile () {
+  1101	        return $ENV{RVCTMultiFile} if (defined $ENV{RVCTMultiFile});
+  1102		return $domultifile;
+  1103	}
+  1104	
+  1105	my %CompilationGroups = ();
+  1106	
+  1107	sub InitMultiFileCompilation() {
+  1108	#	Do preparatory work for multifile compilation
+  1109		my $SourceStructRef=&main::SourceStructRef;
+  1110	
+  1111	#	We sort the source files by path and extension. These form natural groups to compile together.
+  1112		my %PathToSourceMap = ();
+  1113		foreach my $SourceRef (@$SourceStructRef) {
+  1114			my $SrcFile = $$SourceRef{CurFile};
+  1115			my $Ext = &main::Path_Split('Ext', $SrcFile);
+  1116		        push @{$PathToSourceMap{$$SourceRef{SrcPath}}{$Ext}}, $SrcFile;
+  1117		}
+  1118	
+  1119	#	Now we split each group into sets of 10. 
+  1120		foreach my $SrcPath (keys %PathToSourceMap) {
+  1121			foreach my $Ext (keys %{$PathToSourceMap{$SrcPath}}) {
+  1122				my @FileList;
+  1123				my @ObjectList;
+  1124				my @SourceList;
+  1125				my $NumToGo = 10;
+  1126				foreach my $File (@{$PathToSourceMap{$SrcPath}{$Ext}}) {
+  1127					my $base = &main::Path_Split('Base', $File);
+  1128					my $cia = ($Ext =~ /cia/i);
+  1129					$base .= "_" if $cia;
+  1130					push @FileList, $File;
+  1131					push @ObjectList, "$base.o";
+  1132	#				this gives us our source files xxx				
+  1133					push @SourceList, $cia ? "$base.cpp" : "$SrcPath$base$Ext";
+  1134					$NumToGo--;
+  1135					unless ($NumToGo) {
+  1136	#				       Use the last file as the key. This means e.g that all the dependency
+  1137	#				       info will have been generated for the earlier files in the list
+  1138					       push @{$CompilationGroups{$FileList[$#FileList]}{Sources}}, @SourceList;
+  1139	       				       push @{$CompilationGroups{$FileList[$#FileList]}{Objects}}, @ObjectList;
+  1140					       $NumToGo = 10;
+  1141					       undef @FileList;
+  1142					       undef @ObjectList;
+  1143					       undef @SourceList;
+  1144					}
+  1145				}
+  1146				push @{$CompilationGroups{$FileList[$#FileList]}{Sources}}, @SourceList;
+  1147				push @{$CompilationGroups{$FileList[$#FileList]}{Objects}}, @ObjectList;
+  1148			}
+  1149		}
+  1150	
+  1151	#	debug print out	
+  1152		if (0) {
+  1153		foreach my $keyfile (keys %CompilationGroups) {
+  1154			print "$keyfile :\n";
+  1155			foreach my $class (keys %{$CompilationGroups{$keyfile}}) {
+  1156				print "\t$class:\n\t\t";
+  1157				print join " ", @{$CompilationGroups{$keyfile}{$class}}, "\n";
+  1158			}
+  1159		}
+  1160		}
+  1161				
+  1162	}
+  1163	
+  1164	sub PMStartSrcList {
+  1165	
+  1166		&main::Output(
+  1167			"# SOURCES\n",
+  1168			"\n"
+  1169		);
+  1170	
+  1171		InitMultiFileCompilation() if DoMultiFile();
+  1172	
+  1173	}
+  1174	
+  1175	sub PMBitMapBld {
+  1176	
+  1177		&Generic_BitMapBld;
+  1178	
+  1179	}
+  1180	
+  1181	sub PMResrcBld {
+  1182	
+  1183		&Generic_ResrcBld;
+  1184	
+  1185	}
+  1186	
+  1187	sub PMAifBld {
+  1188		&Generic_AifBld;
+  1189	}
+  1190	
+  1191	
+  1192	sub PMStartSrc {
+  1193		my $Src=&main::Src;
+  1194	
+  1195		&main::Output(
+  1196			"# Source $Src\n",
+  1197			"\n"
+  1198		);
+  1199	}
+  1200	
+  1201	sub PMSrcDepend {
+  1202		my @DepList=&main::DepList;
+  1203		return if (@DepList == 0);
+  1204	
+  1205		my @BldList=&main::BldList;	
+  1206		my $BaseSrc=&main::BaseSrc;
+  1207		my $ExtSrc=&main::ExtSrc;
+  1208		
+  1209		my $BaseObj=$BaseSrc;
+  1210		my $cia = 0;
+  1211		if ($ExtSrc =~ /cia/i ) {
+  1212			$cia = 1;
+  1213			$BaseObj .= '_';
+  1214		}
+  1215	
+  1216		foreach (@BldList) {
+  1217			my $tranasm = getConfigVariable('TRANASM');
+  1218			if ($tranasm)
+  1219			{
+  1220				&main::Output(
+  1221					&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.pre"), " ",
+  1222				) if $cia;
+  1223			}
+  1224	
+  1225			&main::Output(
+  1226				&Generic_Quote("\$(EPOCBLD$_)\\$BaseObj.cpp"), " ",
+  1227			) if $cia;
+  1228			&main::Output(
+  1229				&Generic_Quote("\$(EPOCBLD$_)\\$BaseSrc.lis"), " ",
+  1230				&Generic_Quote("\$(EPOCBLD$_)\\$BaseObj.o"), " \\\n",
+  1231			);
+  1232		}
+  1233		&main::Output(
+  1234			":"
+  1235		);
+  1236	
+  1237		my $prefix_file=getConfigVariable('PREFIXFILE');
+  1238	
+  1239		my @tempdeplist = &main::DepList;
+  1240	
+  1241		my $totalcount = $#tempdeplist;
+  1242		my $count = 0;
+  1243		while( $totalcount >= $count )
+  1244		{
+  1245			my $dependencyfile = shift(@tempdeplist);
+  1246			if($dependencyfile eq $prefix_file )
+  1247			{
+  1248				$DepList[$count]="\$(PREFIXFILE)";
+  1249			}
+  1250			$count += 1;
+  1251		}
+  1252	
+  1253	        PrintList("\' \\\n\t\'\.\&Generic_Quote\(\$_\)", @DepList);
+  1254		&main::Output(
+  1255			"\n",
+  1256			"\n"
+  1257		);
+  1258	}
+  1259	
+  1260	sub PMSrcBldDepend {
+  1261		my @DepList=&main::DepList;
+  1262		return if (@DepList == 0);
+  1263		
+  1264		my $Bld=&main::Bld;
+  1265		my $BaseSrc=&main::BaseSrc;
+  1266		my $ExtSrc=&main::ExtSrc;
+  1267		
+  1268		my $BaseObj=$BaseSrc;
+  1269		my $cia = 0;
+  1270		if ($ExtSrc =~ /cia/i ) {
+  1271			$cia = 1;
+  1272			$BaseObj .= '_';
+  1273		}
+  1274	
+  1275		my $tranasm = getConfigVariable('TRANASM');
+  1276		if ($tranasm)
+  1277		{
+  1278			&main::Output(
+  1279				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.pre"), " ",
+  1280			) if $cia;
+  1281		}
+  1282	
+  1283		&main::Output(
+  1284			&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseObj.cpp"), " ",
+  1285		) if $cia;
+  1286	
+  1287		&main::Output(
+  1288			&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.lis"), " ",
+  1289			&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseObj.o"), " :",
+  1290		);
+  1291	
+  1292		my $prefix_file=getConfigVariable('PREFIXFILE');
+  1293	
+  1294		my @tempdeplist = &main::DepList;
+  1295	
+  1296		my $totalcount = $#tempdeplist;
+  1297		my $count = 0;
+  1298		while( $totalcount >= $count )
+  1299		{
+  1300			my $dependencyfile = shift(@tempdeplist);
+  1301			if($dependencyfile eq $prefix_file )
+  1302			{
+  1303				$DepList[$count]="\$(PREFIXFILE)";
+  1304			}
+  1305			$count += 1;
+  1306		}
+  1307	
+  1308	        PrintList("\' \\\n\t\'\.\&Generic_Quote\(\$_\)", @DepList);
+  1309		&main::Output(
+  1310			"\n",
+  1311			"\n"
+  1312		);
+  1313	}
+  1314	
+  1315	my $curdrive = "x";
+  1316	
+  1317	sub quoted_path
+  1318	    {
+  1319	    my ($arg) = @_;
+  1320	    return "\"$arg\"" if ($arg !~ /^\\[^\\]/);	# not an absolute path
+  1321	    if ($curdrive eq "x")
+  1322			{
+  1323			$curdrive="";
+  1324			$curdrive=$1 if (cwd =~ /^(.:)/);	
+  1325			}
+  1326	    return "\"$curdrive$arg\"";
+  1327	    }
+  1328	
+  1329	sub PMPrefixFile 
+  1330	{
+  1331	# Prefix Header File passed to the preprocessor
+  1332	    
+  1333		my $prefix_file=getConfigVariable('PREFIXFILE');	
+  1334		return quoted_path($prefix_file) if defined $prefix_file;
+  1335	}
+  1336	
+  1337	sub PMEndSrcBld {
+  1338	#       Generate multifile compilation stuff if needed.
+  1339	        if (DoMultiFile()) {
+  1340		       MultiFileEndSrcBld();
+  1341		       return;
+  1342		}
+  1343	
+  1344		my $ABI=&main::ABI;
+  1345		my $BaseSrc=&main::BaseSrc;
+  1346		my $Bld=&main::Bld;
+  1347		my $Src=ucfirst lc &main::Src;
+  1348		my $SrcPath=&main::SrcPath;
+  1349		my $Ext = &main::Path_Split('Ext', $Src);
+  1350		my $LangOptions = &SelectLangOptions($Ext);
+  1351		# support for auto 'translated' ASM 
+  1352		my $AsmFilep = $AsmFiles{$Src};
+  1353	
+  1354		$preinclude = &GetToolChainPreInclude();
+  1355	
+  1356		my $RTWSrcPath=&main::Path_Chop(&main::Path_RltToWork($SrcPath));
+  1357		my $lfboption = LinkerFeedBackOption();
+  1358	
+  1359		if ($AsmFilep || $Ext =~ /cia/i) {
+  1360			&main::Output(
+  1361	# compile the translated, preprocessed source
+  1362				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.o"), " : ",
+  1363				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.cpp"), "\n",
+  1364				"\t\@echo $Src\n",
+  1365				"\t\$(CC$Bld) $lfboption $LangOptions ", "\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) \$(OUTPUT_OPTION) \$\@ \$(EPOCBLD$Bld)\\$BaseSrc\_.cpp\n",
+  1366				"\n"
+  1367				);
+  1368	# rule to translate the preprocessed source
+  1369				my $tranasm = getConfigVariable('TRANASM');
+  1370				if ($tranasm)
+  1371				{
+  1372			&main::Output(
+  1373				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.cpp"), " : ",
+  1374				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.pre"), "\n",
+  1375	
+  1376					"\t\$(TRANASM) \$(TRANASM_FLAGS) \$(TRANASM_OUTPUT_OPTION)\$\@ \$(TRANASM_INPUT_OPTION)\$(EPOCBLD$Bld)\\$BaseSrc.pre\n",
+  1377	#			"\ttranasm.bat -n -s -o=\$\@ \$(EPOCBLD$Bld)\\$BaseSrc.pre\n",
+  1378				"\n"
+  1379				);
+  1380	# rule to preprocess the source
+  1381			&main::Output(
+  1382				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.pre"), " : ",
+  1383				&Generic_Quote("$SrcPath$Src"), "\n",
+  1384				"\t\$(CC$Bld) -E $preinclude $LangOptions ","\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) $RTWSrcPath\\$Src \$(OUTPUT_OPTION) \$\@ \n",
+  1385	# generate an assembly listing target too
+  1386				"LISTING$Bld$BaseSrc\_ : ", &Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.lis"), "\n",
+  1387				"\t", &Generic_CopyAction("$SrcPath$BaseSrc\_.$ABI.lst"),
+  1388				"\n",
+  1389				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.lis"), " : ",
+  1390				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.cpp"), "\n",
+  1391				"\t\$(CC$Bld) $LangOptions ", "\$(ASSEMBLER_LISTING_OPTION) ","\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) \$(OUTPUT_OPTION) \$\@ \$(EPOCBLD$Bld)\\$BaseSrc\_.cpp\n",
+  1392				"\n"
+  1393				);
+  1394				}
+  1395				else
+  1396				{
+  1397				&main::Output(
+  1398				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.cpp"), " : ",
+  1399				&Generic_Quote("$SrcPath$Src"), "\n",
+  1400				"\t\$(CC$Bld) -E $preinclude $LangOptions ","\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) $RTWSrcPath\\$Src \$(OUTPUT_OPTION) \$\@ \n",
+  1401	# generate an assembly listing target too
+  1402				"LISTING$Bld$BaseSrc\_ : ", &Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.lis"), "\n",
+  1403				"\t", &Generic_CopyAction("$SrcPath$BaseSrc\_.$ABI.lst"),
+  1404				"\n",
+  1405				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.lis"), " : ",
+  1406				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.cpp"), "\n",
+  1407				"\t\$(CC$Bld) $LangOptions ", "\$(ASSEMBLER_LISTING_OPTION) ","\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) \$(OUTPUT_OPTION) \$\@ \$(EPOCBLD$Bld)\\$BaseSrc\_.cpp\n",
+  1408				"\n"
+  1409				);
+  1410				}
+  1411		} else {
+  1412	
+  1413			&main::Output(
+  1414				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.o"), " : ",
+  1415				&Generic_Quote("$SrcPath$Src"), "\n",
+  1416				"\t\@echo $Src\n",
+  1417				"\t\$(CC$Bld) $lfboption $LangOptions ", "\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) \$(OUTPUT_OPTION) \$\@ $RTWSrcPath\\$Src\n",
+  1418				"\n",
+  1419	# generate an assembly listing target too
+  1420				"LISTING$Bld$BaseSrc : ", &Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.lis"), "\n",
+  1421				"\t", &Generic_CopyAction("$SrcPath$BaseSrc.$ABI.lst"),
+  1422				"\n",
+  1423				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.lis"), " : ",
+  1424				&Generic_Quote("$SrcPath$Src"), "\n",
+  1425				"\t\$(CC$Bld) $LangOptions ","\$(ASSEMBLER_LISTING_OPTION) ","\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) \$(OUTPUT_OPTION) \$\@ $RTWSrcPath\\$Src \n",
+  1426				"\n"
+  1427				);
+  1428		}
+  1429	}
+  1430	
+  1431	my $MFVarN = 0;
+  1432	sub MultiFileEndSrcBld {
+  1433		my $ABI=&main::ABI;
+  1434		my $BaseSrc=&main::BaseSrc;
+  1435		my $Bld=&main::Bld;
+  1436	        my $KeyFile = &main::Src;
+  1437		my $Src=ucfirst lc $KeyFile;
+  1438		my $SrcPath=&main::SrcPath;
+  1439		my $Ext = &main::Path_Split('Ext', $Src);
+  1440	#	my $LangOptions = &main::SelectLangOptions($Ext);
+  1441		my $LangOptions = &SelectLangOptions($Ext);
+  1442		# support for auto 'translated' ASM 
+  1443		my $AsmFilep = $AsmFiles{$Src};
+  1444	
+  1445		my $RTWSrcPath=&main::Path_Chop(&main::Path_RltToWork($SrcPath));
+  1446		my $lfboption = LinkerFeedBackOption();
+  1447	
+  1448		if ($AsmFilep || $Ext =~ /cia/i) {
+  1449			if ($CompilationGroups{$KeyFile}) {
+  1450	#		       print "$KeyFile :\n";
+  1451	#		       print "\tSources : ", join " ", @{$CompilationGroups{$KeyFile}{Sources}}, "\n";
+  1452	#      		       print "\tSources : ", join " ", @{$CompilationGroups{$KeyFile}{Objects}}, "\n";
+  1453	# compile the translated, preprocessed source
+  1454			       &main::Output( "OBJECTS$MFVarN = ");
+  1455			       foreach my $obj (@{$CompilationGroups{$KeyFile}{Objects}}) {
+  1456				       &main::Output( &Generic_Quote("\\\n\t\$(EPOCBLD$Bld)\\$obj"), " "); 
+  1457			       }
+  1458	       		       &main::Output( "\n\n");
+  1459			       &main::Output( "SOURCES$MFVarN = ");
+  1460			       foreach my $src (@{$CompilationGroups{$KeyFile}{Sources}}) {
+  1461				       &main::Output( &Generic_Quote("\\\n\t\$(EPOCBLD$Bld)\\$src", " "));
+  1462			       }
+  1463	       		       &main::Output( "\n\n");
+  1464			       &main::Output( "\$(OBJECTS$MFVarN) : \$(SOURCES$MFVarN) \n");
+  1465	
+  1466			       &main::Output(
+  1467					     "\t\@echo Compiling \$(SOURCES$MFVarN)\n", 
+  1468					     "\t\$(CC$Bld) ","\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) $lfboption\\\n",
+  1469					     "\t\t$LangOptions \$(OUTPUT_OPTION) \$\@ --multifile \$(SOURCES$MFVarN)"
+  1470			      );
+  1471	       		       &main::Output( "\n\n");
+  1472			       $MFVarN++;
+  1473			}
+  1474			&main::Output(
+  1475	# rule to translate the preprocessed source
+  1476				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.cpp"), " : ",
+  1477				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.pre"), "\n",
+  1478				"\ttranasm.bat -n -s -o=\$\@ \$(EPOCBLD$Bld)\\$BaseSrc.pre\n",
+  1479				"\n",
+  1480	# rule to preprocess the source
+  1481				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.pre"), " : ",
+  1482				&Generic_Quote("$SrcPath$Src"), "\n",
+  1483				"\t\$(CC$Bld) -E $preinclude $LangOptions ","\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) $RTWSrcPath\\$Src \$(OUTPUT_OPTION) \$\@ \n",
+  1484	# generate an assembly listing target too
+  1485				"LISTING$Bld$BaseSrc\_ : ", &Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.lis"), "\n",
+  1486				"\t", &Generic_CopyAction("$SrcPath$BaseSrc\_.$ABI.lst"),
+  1487				"\n",
+  1488				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.lis"), " : ",
+  1489				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc\_.cpp"), "\n",
+  1490				"\t\$(CC$Bld) $LangOptions ", "\$(ASSEMBLER_LISTING_OPTION) ","\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) \$(OUTPUT_OPTION) \$\@ \$(EPOCBLD$Bld)\\$BaseSrc\_.cpp\n",
+  1491				"\n"
+  1492				);
+  1493		} else {
+  1494	
+  1495			if ($CompilationGroups{$KeyFile}) {
+  1496	#		       print "$KeyFile :\n";
+  1497	#		       print "\tSources : ", join " ", @{$CompilationGroups{$KeyFile}{Sources}}, "\n";
+  1498	#      		       print "\tSources : ", join " ", @{$CompilationGroups{$KeyFile}{Objects}}, "\n";
+  1499	#                      compile the source
+  1500			       &main::Output( "OBJECTS$MFVarN = ");
+  1501			       foreach my $obj (@{$CompilationGroups{$KeyFile}{Objects}}) {
+  1502				       &main::Output( &Generic_Quote("\\\n\t\$(EPOCBLD$Bld)\\$obj"), " "); 
+  1503			       }
+  1504	       		       &main::Output( "\n\n");
+  1505			       &main::Output( "SOURCES$MFVarN = ");
+  1506			       foreach my $src (@{$CompilationGroups{$KeyFile}{Sources}}) {
+  1507				       &main::Output( &Generic_Quote("\\\n\t$src"), " ");
+  1508			       }
+  1509	       		       &main::Output( "\n\n");
+  1510			       &main::Output( "\$(OBJECTS$MFVarN) : \$(SOURCES$MFVarN) \n");
+  1511	
+  1512			       &main::Output(
+  1513					     "\t\@echo Compiling \$(SOURCES$MFVarN)\n", 
+  1514					     "\t\$(CC$Bld) ", "\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) $lfboption\\\n",
+  1515					     "\t\t$LangOptions \$(OUTPUT_OPTION) \$\@ --multifile \$(SOURCES$MFVarN)"
+  1516			      );
+  1517	       		       &main::Output( "\n\n");
+  1518			       $MFVarN++;
+  1519			}
+  1520	#		generate an assembly listing target too
+  1521			&main::Output(
+  1522				"LISTING$Bld$BaseSrc : ", &Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.lis"), "\n",
+  1523				"\t", &Generic_CopyAction("$SrcPath$BaseSrc.$ABI.lst"),
+  1524				"\n",
+  1525				&Generic_Quote("\$(EPOCBLD$Bld)\\$BaseSrc.lis"), " : ",
+  1526				&Generic_Quote("$SrcPath$Src"), "\n",
+  1527				"\t\$(CC$Bld) $LangOptions ","\$(ASSEMBLER_LISTING_OPTION) ","\$(INCLUDE_OPTION)"," $RTWSrcPath \$(INCDIR) \$(OUTPUT_OPTION) \$\@ $RTWSrcPath\\$Src \n",
+  1528				"\n"
+  1529				);
+  1530		}
+  1531	}
+  1532	
+  1533	
+  1534	sub PMEndSrc {
+  1535	
+  1536		&main::Output(
+  1537			"\n",
+  1538			"\n"
+  1539		);
+  1540	}
+  1541	
+  1542	sub PMEndSrcList {
+  1543	
+  1544		# Deal with accumulated MAKEDIRS etc.
+  1545	
+  1546		&Generic_End;
+  1547	}
+  1548	
+  1549	sub ImportLibraryList {
+  1550		my $dso;
+  1551		my $base;
+  1552		my @ImportLibList;
+  1553		foreach $dso (@_) {
+  1554			$base = &main::Path_Split('Base', $dso);
+  1555			$dso = $base.".dso";
+  1556			push @ImportLibList, $dso;
+  1557		}
+  1558		return @ImportLibList;
+  1559	}
+  1560	
+  1561	sub ChangeSlash($) {
+  1562		my $abspath = $_[0];
+  1563		$abspath =~ s/\\/\//g ;
+  1564		return $abspath;
+  1565	}
+  1566	
+  1567	
+  1568	sub IsCustomDllUseCase($)	{
+  1569		my $OrigTrg = $_[0];
+  1570	
+  1571		foreach (@CustomDlls) { 
+  1572			if ($OrigTrg =~ /$_/i)	{
+  1573				return 1;
+  1574			}
+  1575		}
+  1576		return 0;	
+  1577	}
+  1578	
+  1579	sub GetToolChainPreInclude {
+  1580		my $preinclude_file = getConfigVariable('PREINCLUDE_OPTION');
+  1581		my $Plat=&main::Plat;
+  1582		if($Plat eq "GCCE")
+  1583		{
+  1584			$preinclude_file =~ s/\\/\//g;
+  1585		}
+  1586	  	return "$preinclude_file";
+  1587	}
+  1588	
+  1589	sub SelectLangOptions {
+  1590		my ($Ext) = @_;
+  1591		$preinclude = &GetToolChainPreInclude;
+  1592		if ($Ext=~/^.cpp$/) {
+  1593			return " \$(CPP_LANG_OPTION) $preinclude ";
+  1594		}
+  1595		if ($Ext=~/^.cia$/) {
+  1596			return " \$(CIA_LANG_OPTION) ";
+  1597		}
+  1598		if ($Ext=~/^.c$/) {
+  1599			return " \$(C_LANG_OPTION) $preinclude ";
+  1600		}
+  1601		return '';
+  1602	}
+  1603	
+  1604	sub IsMapOptAvail() {
+  1605		open PIPE, "arm-none-symbianelf-g++ -v 2>&1 | ";
+  1606		while(<PIPE>){
+  1607			
+  1608			if($_ =~ /gcc version (.*) \(release\).*/i)
+  1609			{
+  1610				if($1 lt "3.4.3")
+  1611				{
+  1612					return 0;
+  1613				}
+  1614				elsif($_ =~ /gcc version (.*) \(release\) \(CodeSourcery ARM (.*) (\d*)\)/i)
+  1615				{
+  1616					if($1 eq "3.4.3" && uc $2 ne "Q1B" && $3 ge 2005)
+  1617					{
+  1618						return 1;
+  1619					}
+  1620					elsif($1 gt "3.4.3")
+  1621					{
+  1622						return 1;
+  1623					}
+  1624					else
+  1625					{
+  1626						return 0;
+  1627					}
+  1628				}
+  1629	
+  1630			}
+  1631			
+  1632		}
+  1633		close PIPE;
+  1634	}
+  1635	
+  1636	sub GetRTLibList() {
+  1637		my @RtLib;
+  1638		my $list = getConfigVariable('RUNTIME_LIBS_LIST') ;
+  1639		if (length($list) >0)
+  1640		{
+  1641			@RtLib = split(/\s+/, $list);
+  1642		}
+  1643			return @RtLib;
+  1644	}
+  1645	
+  1646	sub InitToolChain(@) {
+  1647	
+  1648		my $Plat=&main::Plat;
+  1649	
+  1650		if($Plat eq "ARMV5_ABIV2")
+  1651		{
+  1652			$RVCTMajorVersion = Armutl_RVCTMajorVersion();
+  1653			$RVCTMinorVersion = Armutl_RVCTMinorVersion();
+  1654			$RVCTVersion = "${RVCTMajorVersion}_${RVCTMinorVersion}";
+  1655			&Armutl_DoMmp(@_);
+  1656		}
+  1657	}
+  1658	
+  1659	sub GCCInstallPath {
+  1660		my $gccInstallPath;
+  1661	
+  1662		open PIPE, "arm-none-symbianelf-g++ -print-libgcc-file-name 2>&1 | ";
+  1663		while(<PIPE>)
+  1664		{
+  1665			$gccInstallPath = $_;
+  1666			$gccInstallPath =~ s/\//\\/g;
+  1667		}
+  1668		close PIPE;
+  1669	
+  1670	#	Extract the path till the occurence of bin directory.
+  1671		my @Installpath = split(/\\\.\./, $gccInstallPath);
+  1672	
+  1673		return @Installpath[0];
+  1674	}
+  1675	
+  1676	my %BSF_keywords = (
+  1677			    COMMON_OPTIONS => 1,
+  1678			    THUMB_OPTIONS => 1,
+  1679			    ARM_OPTIONS => 1,
+  1680			    KERNEL_OPTIONS => 1,
+  1681			    INVARIANT_OPTIONS => 1
+  1682			   );
+  1683	
+  1684	
+  1685	sub Set_Compiler_Options() {
+  1686	        my %plat = (main::PlatRec());
+  1687		foreach my $option (@{$plat{'CUSTOMIZATION_DATA'}}) {
+  1688		        warn "Unrecognized BSF syntax: $option.\n"
+  1689			        unless ($option =~ /\s*(\S+)\s+(.+)$/);
+  1690			my $key = uc $1;
+  1691			my $val = $2;
+  1692		        warn "Unrecognized BSF keyword: $key.\n"
+  1693			        unless ($BSF_keywords{$key});
+  1694			if ($key =~ /COMMON_OPTIONS/) {
+  1695			        $commonOptions = $val;
+  1696				next;
+  1697			}
+  1698			if ($key =~ /THUMB_OPTIONS/) {
+  1699			        $thumbOptions = $val;
+  1700				next;
+  1701			}
+  1702			if ($key =~ /ARM_OPTIONS/) {
+  1703			        $armOptions = $val;
+  1704				next;
+  1705			}
+  1706			if ($key =~ /KERNEL_OPTIONS/) {
+  1707			        $kernelOptions = $val;
+  1708				next;
+  1709			}
+  1710			if ($key =~ /INVARIANT_OPTIONS/) {
+  1711			        $invariantOptions = $val;
+  1712				next;
+  1713			}
+  1714	
+  1715		}		
+  1716	}
+  1717	
+  1718	sub SysTrg () {
+  1719		return 1 if &main::SystemTrg;
+  1720		my $ExportLibrary=&main::ExportLibrary;
+  1721		return 1 if ($ExportLibrary =~ /EKERN/i);
+  1722		my $Trg=&main::Trg;
+  1723		return 1 if ($Trg =~ /KSRT/i);
+  1724		return 0;
+  1725	}
+  1726	
+  1727	sub GetLibList() {
+  1728		my @LibList;
+  1729		@LibList=&Armutl_ArmLibList;
+  1730		if(@LibList==0)
+  1731		{
+  1732			@LibList = ('$(STATIC_LIBS_LIST)');
+  1733		}
+  1734		return @LibList;
+  1735	}
+  1736	
+  1737	sub GetToolChainAsmFileList() {
+  1738		my @FileList;
+  1739		@FileList=&Armutl_AsmFileList;
+  1740		if(@FileList)
+  1741		{
+  1742			return @FileList;
+  1743		}
+  1744		return;
+  1745	}
+  1746	
+  1747	sub IsTargetRT() {
+  1748		my $RTtarget=&Armutl_ArmRT;
+  1749		if($RTtarget)
+  1750		{
+  1751			return $RTtarget;
+  1752		}
+  1753		return;
+  1754	}
+  1755	
+  1756	sub GetToolChainIncDir {
+  1757		my $Plat=&main::Plat;
+  1758		if($Plat eq "ARMV5_ABIV2")
+  1759		{
+  1760			return &Armutl_ArmIncDir;
+  1761		}
+  1762		if($Plat eq "GCCE")
+  1763		{
+  1764			my $gcc_install_path=GCCInstallPath;
+  1765			return "$gcc_install_path\\..\\lib\\gcc\\arm-none-symbianelf\\3.4.3\\include";
+  1766		}
+  1767		else
+  1768		{
+  1769			my $ToolChainIncDir;
+  1770			my $compiler_inc_path = getConfigVariable('COMPILER_INCLUDE_PATH');
+  1771			if (length($compiler_inc_path) > 0)
+  1772			{ 
+  1773				$ToolChainIncDir = $compiler_inc_path;
+  1774			}
+  1775			return $ToolChainIncDir;
+  1776		}
+  1777	}
+  1778	
+  1779	my $useLinkerFeedBack = 0;
+  1780	
+  1781	sub LinkerFeedBackFile() {
+  1782	  return unless $useLinkerFeedBack;
+  1783	  my $Trg = &main::Trg;
+  1784	  return "$Trg.lfb";
+  1785	}
+  1786	
+  1787	sub LinkerFeedBackOption() {
+  1788		return "" unless $useLinkerFeedBack;
+  1789		my $BasicTrgType=&main::BasicTrgType;
+  1790		return "" unless ($BasicTrgType=~/^(DLL|EXE)/o);
+  1791		my $file = LinkerFeedBackFile();
+  1792		return "/$(FEEDBACK_FILE_OPTION) $file ";
+  1793	
+  1794	}
+  1795	
+  1796	sub getConfigVariable
+  1797	{
+  1798	    my ($variable) = @_;
+  1799	    initialiseConfigVariables();
+  1800	    return $configVariables{$variable};
+  1801	}
+  1802	
+  1803	sub initialiseConfigVariables()
+  1804	{
+  1805	    if (!keys(%configVariables))
+  1806	    {
+  1807		my $plat = &main::Plat;
+  1808		%configVariables = BPABIutl_Get_Config_Variables($plat);
+  1809	
+  1810		if (!keys(%configVariables))
+  1811		{
+  1812		    # no variables were extracted from configuration file.
+  1813		    &main::FatalError("Cannot extract configuration variables for $plat");
+  1814		}
+  1815	    }
+  1816	}
+  1817	
+  1818	1;
+
+=== ARM GENERATOR: MODULE AND COMPILER REFERENCES ===
+40-@ISA=qw(Exporter);
+41-@EXPORT=qw(
+42-	PMHelp_Mmp
+43-
+44-	PMPlatProcessMmp
+45-	
+46:	PMStartBldList
+47:		PMBld
+48-	PMStartSrcList
+49-		PMBitMapBld
+50-		PMResrcBld
+51-		PMStartSrc
+52-		PMAifBld
+53-		PMSrcDepend
+--
+209-			next;
+210-		}
+211-
+212-	}		
+213-}
+214-
+215:sub ComputeCompilerOpts() {
+216-	my %plat = &main::PlatRec();
+217-	Set_Compiler_Options() if ($plat{'CUSTOMIZES'});
+218-	my $ABI=&main::ABI;
+219-	if (SysTrg()) {
+220-	        $contingentOptions = $kernelOptions;
+221-        } elsif (main::BuildAsARM() or ($ABI eq 'ARMV4')) {
+--
+233-	}
+234-	return $commonOptions.' '.$contingentOptions.' '.$invopts.' '.&main::CompilerOption("ARMCC");
+235-}
+236-
+237-my $Makecmd;
+238-
+239:sub PMStartBldList($) {
+240-	($Makecmd) = @_;
+241-	my $ABI=&main::ABI;
+242-	my $BaseTrg=&main::BaseTrg;
+243-	my $BasicTrgType=&main::BasicTrgType;
+244-	my @BldList=&main::BldList;
+245-	my @ChopRTWSysIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::SysIncPaths));
+246-	my @ChopRTWUserIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::UserIncPaths));
+247-	my $DefFile=&main::DefFile;
+248-	my $EPOCPath=&main::EPOCPath;
+249-	my $LinkAs=&main::LinkAs;
+250-	my $LibPath=&main::LibPath.'LIB\\';
+251:	my @MacroList=&main::MacroList();
+252:	push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__";
+253-	
+254-	my $VariantFile=&main::VariantFile();
+255-
+256-	my $Plat=&main::Plat;
+257-	my $Trg=&main::Trg;
+258-	if ($RVCTMajorVersion == 2 && $RVCTMinorVersion < 2) {
+--
+297-	}
+298-
+299-#	work out the flags for various platforms
+300-	unless ($ABI eq 'ARMV5' or $ABI eq 'ARMV4') {
+301-		&main::FatalError("Platform module - ABI \"$ABI\" unrecognised");
+302-	}
+303:	my $ComputeCompilerOpts=ComputeCompilerOpts();
+304-	my $replace_count = $#mmpOption;
+305-	while( $replace_count >= 0 ) {
+306-		my $opt = shift(@mmpOption);
+307-		my $rep = shift(@mmpOption);
+308:		if( !($ComputeCompilerOpts =~ s/$opt\s+\S+\s+/\ $opt $rep /g) ){
+309:			$ComputeCompilerOpts .= " ".$opt." ".$rep." ";
+310-		}
+311-		$replace_count -= 2;
+312-	}
+313:	$PlatOpt{Arm} = $ComputeCompilerOpts;
+314-
+315-	my $InterWorking = ($ABI eq 'ARMV4') ? "" : "--inter";
+316-
+317-	$Archive=$ToolPrefix.'armar';
+318-	$Link=$ToolPrefix."armlink ${oP}diag_suppress 6331,6780 ";
+319-	$Objcopy=$ToolPrefix.'objcopy';
+--
+356-		"\n"
+357-	);
+358-
+359-	&main::Output(
+360-		"ARMCCDEFS = "
+361-	);
+362:	PrintList("\" -D\$_\"", @MacroList);
+363-	
+364-	if($VariantFile){
+365-	    &main::Output(" -D__PRODUCT_INCLUDE__=\\\"${VariantFile}\\\"");
+366-	}
+367-
+368-	&main::Output(
+369:		" \$(USERDEFS)\n",
+370-		"\n"
+371-	);
+372-
+373-
+374-
+375-
+--
+388-				      ' -O2'
+389-			);
+390-		}		
+391-		&main::Output(
+392-			' $(ARMCCFLAGS)'
+393-		);
+394:		my @ml = &main::MacroList($_);
+395-		PrintList("\" -D\$_\"", @ml);
+396-		&main::Output(
+397-			" \$(ARMCCDEFS)\n"
+398-		);
+399-	}
+400-	&main::Output(
+--
+569-	&Generic_MakeWorkDir('MAKEWORKLIBRARY',"${LibPath}");
+570-
+571-	&Generic_Releaseables;
+572-}
+573-
+574-
+575:sub PMBld {
+576-
+577-	my $ABI=&main::ABI;
+578-    my @ASSPLibList=&main::ASSPLibList;
+579-    my @SrcList=&main::SrcList;
+580-    my $BaseTrg=&main::BaseTrg;
+581-    my $Bld=&main::Bld;
+--
+1334-    return quoted_path(&Generic_Quote("$IncPath"."RVCT${RVCTVersion}\\RVCT${RVCTVersion}.H"));
+1335-}
+1336-
+1337-
+1338-my $preinclude =   "--preinclude \$(EPOCINC)\\RVCT${RVCTVersion}\\RVCT${RVCTVersion}.h";
+1339-
+1340:sub SelectLangOptions {
+1341-	my ($Ext) = @_;
+1342-	if ($Ext=~/^.cpp$/) {
+1343-		return "--cpp $preinclude ";
+1344-	}
+1345-	if ($Ext=~/^.cia$/) {
+1346-		return "--cpp ";
+--
+1366-	my $ABI=&main::ABI;
+1367-	my $BaseSrc=&main::BaseSrc;
+1368-	my $Bld=&main::Bld;
+1369-	my $Src=ucfirst lc &main::Src;
+1370-	my $SrcPath=&main::SrcPath;
+1371-	my $Ext = &main::Path_Split('Ext', $Src);
+1372:	my $LangOptions = &SelectLangOptions($Ext);
+1373-	# support for auto 'translated' ASM 
+1374-	my $AsmFilep = $AsmFiles{$Src};
+1375-
+1376-	my $RTWSrcPath=&main::Path_Chop(&main::Path_RltToWork($SrcPath));
+1377-	my $lfboption = LinkerFeedBackOption();
+1378-
+--
+1428-	my $BaseSrc=&main::BaseSrc;
+1429-	my $Bld=&main::Bld;
+1430-        my $KeyFile = &main::Src;
+1431-	my $Src=ucfirst lc $KeyFile;
+1432-	my $SrcPath=&main::SrcPath;
+1433-	my $Ext = &main::Path_Split('Ext', $Src);
+1434:	my $LangOptions = &SelectLangOptions($Ext);
+1435-	# support for auto 'translated' ASM 
+1436-	my $AsmFilep = $AsmFiles{$Src};
+1437-
+1438-	my $RTWSrcPath=&main::Path_Chop(&main::Path_RltToWork($SrcPath));
+1439-	my $lfboption = LinkerFeedBackOption();
+1440-
+
+=== GCCE MAKEFILE TEMPLATE REFERENCES ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:366:		"CCDEFS = \$(COMPILER_DEFINES) "
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:372:		" \$(PLATFORM_DEFINES) "
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:401:				" \$(SYMBIAN_UDEB_CCFLAGS) "
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:406:				" \$(SYMBIAN_UREL_CCFLAGS) "
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:1580:	my $preinclude_file = getConfigVariable('PREINCLUDE_OPTION');
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk:54:SYMBIAN_UDEB_CCFLAGS=$(DEBUG_OPTION) $(DEBUG_FORMAT) $(DEBUG_OPTIMISATION)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk:182:PREINCLUDE_OPTION=--preinclude $(EPOCROOT)EPOC32\INCLUDE\RVCT2_2\RVCT2_2.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk:199:SYMBIAN_UREL_CCFLAGS=$(REL_OPTIMISATION)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk:351:PLATFORM_DEFINES=
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk:353:COMPILER_DEFINES=
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk:377:export  PREINCLUDE_OPTION
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk:380:export  SYMBIAN_UREL_CCFLAGS
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk:381:export  SYMBIAN_UDEB_CCFLAGS
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk:416:export  COMPILER_DEFINES
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk:419:export  PLATFORM_DEFINES
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk:55:SYMBIAN_UDEB_CCFLAGS= $(DEBUG_OPTION) $(DEBUG_FORMAT) $(DEBUG_OPTIMISATION)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk:183:PREINCLUDE_OPTION=-include $(EPOCROOT)EPOC32/INCLUDE/GCCE/GCCE.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk:200:SYMBIAN_UREL_CCFLAGS=$(REL_OPTIMISATION)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk:351:PLATFORM_DEFINES=-D__MARM_ARMV5__
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk:353:COMPILER_DEFINES=-D__GCCE__
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk:377:export  PREINCLUDE_OPTION
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk:380:export  SYMBIAN_UREL_CCFLAGS
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk:381:export  SYMBIAN_UDEB_CCFLAGS
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk:417:export  COMPILER_DEFINES
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk:420:export  PLATFORM_DEFINES
+
+=== END ===
