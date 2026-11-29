@@ -1,8 +1,61 @@
-=== VERIFICA IMPORT E32 NON COMPRESSO ===
-Sun Nov 29 17:14:27 CET 2026
+=== E32 NON COMPRESSO ===
+Sun Nov 29 17:18:19 CET 2026
+TOOL=/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32
+INPUT=/data/data/com.termux/files/home/symbian-test-static-import/euser_test_static.elf
+OUTPUT=/data/data/com.termux/files/home/symbian-test-static-import/euser_test_static_uncompressed.e32
+ELF2E32_EXIT=0
 
-=== GENERAZIONE NON COMPRESSA ===
-ELF2E32_EXIT=1
-elf2e32: invalid option -- n
+=== OUTPUT ===
+-rw-------. 1 u0_a747 u0_a747 1336 Nov 29 17:18 /data/data/com.termux/files/home/symbian-test-static-import/euser_test_static_uncompressed.e32
+/data/data/com.termux/files/home/symbian-test-static-import/euser_test_static_uncompressed.e32: Psion Series 5 executable
+2f3b3eafc9c4815c55c7fedab132fc6cdd5d5695f806e5f740ea795e446ae616  /data/data/com.termux/files/home/symbian-test-static-import/euser_test_static_uncompressed.e32
 
-=== FINE REPORT ===
+=== DUMP ELFTRAN ===
+E32ImageFile '/data/data/com.termux/files/home/symbian-test-static-import/euser_test_static_uncompressed.e32'
+V2.00(505)	Time Stamp: 00e33f20,89fe68c0
+EPOC Exe for ARMV5 CPU
+Flags:	1200002a
+Priority Foreground
+Image is not compressed
+Image FPU support : Soft VFP
+Pageability : Default
+Secure ID: 00000000
+Vendor ID: 00000000
+Capabilities: 00000000 00000000
+Exception Descriptor Offset:  00000000
+Module Version: 10.0
+Uids:		1000007a 100039ce e0000001 (6589e151)
+Header CRC:	7297855b
+File Size:	00000538
+Code Size:	00000458
+Data Size:	00000000
+Compression:	00000000
+Min Heap Size:	00001000
+Max Heap Size:	00100000
+Stack Size:	00002000
+Code link addr:	00008000
+Data link addr:	00400000
+Code reloc offset:	00000524
+Data reloc offset:	00000000
+
+
+=== HEADER RAW ===
+000000 7a 00 00 10 ce 39 00 10 01 00 00 e0 51 e1 89 65
+000010 45 50 4f 43 5b 85 97 72 00 00 0a 00 00 00 00 00
+000020 02 00 f9 01 c0 68 fe 89 20 3f e3 00 2a 00 00 12
+000030 58 04 00 00 00 00 00 00 00 10 00 00 00 00 10 00
+000040 00 20 00 00 00 00 00 00 00 00 00 00 00 80 00 00
+000050 00 00 40 00 01 00 00 00 00 00 00 00 00 00 00 00
+000060 58 04 00 00 9c 00 00 00 00 00 00 00 f4 04 00 00
+000070 24 05 00 00 00 00 00 00 5e 01 01 20 9c 04 00 00
+000080 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+000090 00 00 00 00 00 00 00 00 00 00 01 00 80 b5 6f 46
+0000a0 82 b0 38 1f fa 23 9b 00 19 1c 00 f0 07 f8 3b 1f
+0000b0 18 68 00 f0 32 e8 00 20 bd 46 80 bd 80 b5 6f 46
+0000c0 82 b0 3b 1f 18 60 3b 1c 08 3b 19 60 3b 1f 18 68
+0000d0 3b 1c 08 3b 1b 68 19 1c 00 f0 06 f8 3b 1f 1b 68
+0000e0 18 1c bd 46 80 bd c0 46 80 b5 6f 46 82 b0 3b 1f
+0000f0 18 60 3b 1c 08 3b 19 60 3b 1f 1a 68 3b 1c 08 3b
+000100
+
+=== FINE ===
