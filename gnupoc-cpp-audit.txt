@@ -1,0 +1,40 @@
+GNUPOC CPP AUDIT
+Data: Sun Nov 29 20:05:31 CET 2026
+
+=== PREPROCESSORI TARGET ===
+
+Directory: /data/data/com.termux/files/home/csl-gcc/bin
+-rwxr-xr-x. 1 u0_a747 u0_a747 329736 Nov 29 02:13 /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-cpp
+
+Directory: /data/data/com.termux/files/home/symbian-gcc/bin
+
+Directory: /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/gcc/bin
+
+=== RICERCA NELLA TOOLCHAIN ===
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-cpp
+/data/data/com.termux/files/home/csl-gcc/man/man1/arm-none-symbianelf-cpp.1
+
+=== COMANDI DISPONIBILI ===
+arm-none-symbianelf-cpp: NON_TROVATO
+arm-none-symbianelf-gcc: NON_TROVATO
+arm-none-symbianelf-g++: NON_TROVATO
+
+=== CHECKGCC ===
+1:#!/usr/bin/perl -w
+19:	my @Paths=split ':', $ENV{PATH};
+23:		if (-e $_.'arm-none-symbianelf-cpp') {
+24:			unless (/\/bin\/$/i) {
+28:					"with a name ending in /bin/, where the Cygnus tools\n",
+43:	my @Paths=split ';', $ENV{Path};
+54:			unless (/\\EPOC32\\TOOLS\\\Q$path\E$/i) {
+
+=== CONFIGURAZIONE PATH ===
+PATH=/data/data/com.termux/files/usr/bin
+DEST/bin presente: SI
+SDK gcc/bin presente: SI
+
+=== TEST MODULO MMP CON PATH TOOLCHAIN ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/mmp.pm syntax OK
+MMP_EXIT=0
+
+FINE AUDIT
