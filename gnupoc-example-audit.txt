@@ -1,0 +1,75 @@
+GNUPOC EXAMPLE AUDIT
+Data: Sun Nov 29 20:07:28 CET 2026
+
+=== HELLOWORLDBASIC: RICERCA ===
+
+=== FILE BLD.INF ===
+
+=== FILE MMP ===
+
+=== TOOL GNUPOC ===
+
+--- bldmake ---
+-rwxr-xr-x. 1 u0_a747 u0_a747 333 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake
+#!/bin/sh
+#
+# bldmake - bash interface for bldmake.pl, part of GnuPoc project
+#
+# (c) 2001 Alfred E. Heggestad
+#
+#    This program is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License version 2 as
+#    published by the Free Software Foundation.
+#
+
+perl -S bldmake.pl "$@"
+
+--- abld ---
+-rwxr-xr-x. 1 u0_a747 u0_a747 630 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld
+#!/bin/sh
+#
+# abld - shell frontend for abld.pl, part of GnuPoc project
+#
+# (c) 2001-2002 Alfred E. Heggestad
+#
+#    This program is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License version 2 as
+#    published by the Free Software Foundation.
+#
+
+#
+# note: small tweak to get symlinks working. 'pwd' returns the path as seen
+#       by `pwd` - but 'cwd' returns the real path, as used by the tool chain.
+#       this also works if no symlinks are used:
+#
+#       perl -S abld.pl `pwd`/ "$@"
+    
+perl -S abld.pl `perl -e 'use Cwd; my $cwd = cwd(); print "$cwd/"'` "$@"
+
+--- makmake ---
+-rwxr-xr-x. 1 u0_a747 u0_a747 337 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/makmake
+#!/bin/sh
+#
+# makmake - bash frontend for makmake.pl, part of GnuPoc project
+#
+# (c) 2001-2002 Alfred E. Heggestad
+#
+#    This program is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License version 2 as
+#    published by the Free Software Foundation.
+#
+
+perl -S makmake.pl "$@"
+
+=== MAKE ===
+/data/data/com.termux/files/usr/bin/make
+GNU Make 4.4.1
+Built for aarch64-unknown-linux-android
+
+=== TOOLCHAIN ===
+arm-none-symbianelf-as: PRESENTE
+arm-none-symbianelf-ld: PRESENTE
+arm-none-symbianelf-ar: PRESENTE
+arm-none-symbianelf-cpp: PRESENTE
+
+FINE AUDIT
