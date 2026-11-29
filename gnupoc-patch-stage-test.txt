@@ -1,0 +1,198 @@
+GnuPoc patch staged dry-run
+Data: Sun Nov 29 19:44:47 CET 2026
+SDK: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32
+
+========================================
+PATCH: TOOLS
+========================================
+FILE NON TROVATO: abld
+FILE NON TROVATO: aiftool
+FILE NON TROVATO: bldmake
+FILE NON TROVATO: bmconv
+FILE NON TROVATO: cjpeg
+FILE NON TROVATO: def2dll
+FILE NON TROVATO: elf2e32
+FILE NON TROVATO: elftran
+FILE NON TROVATO: epoc
+FILE NON TROVATO: eshell
+FILE NON TROVATO: extmake
+FILE NON TROVATO: genbldinf.pl
+FILE NON TROVATO: gendirective
+FILE NON TROVATO: genstubs
+FILE NON TROVATO: makekeys
+FILE NON TROVATO: makesis
+FILE NON TROVATO: makmake
+FILE NON TROVATO: mifconv
+FILE NON TROVATO: petran
+FILE NON TROVATO: pfsdump
+FILE NON TROVATO: rcomp
+FILE NON TROVATO: rtf2ptml
+FILE NON TROVATO: setupcomms
+FILE NON TROVATO: signsis
+FILE NON TROVATO: tranasm
+
+File copiati: 60
+File mancanti: 25
+Normalizzazione CRLF sulle sole copie temporanee...
+
+Esecuzione patch --dry-run...
+checking file abld
+checking file abld.pl
+checking file aiftool
+checking file armutl.pm
+checking file bldmake
+checking file bldmake.pl
+checking file bmconv
+checking file bpabiutl.pm
+checking file checkgcc.pm
+checking file cjpeg
+checking file cl_arm.pm
+checking file cl_bpabi.pm
+checking file cl_codewarrior.pm
+checking file cl_generic.pm
+checking file cl_tools.pm
+checking file cnvtool.pl
+checking file compilation_config/armv5_abiv2.mk
+Hunk #1 FAILED at 139 (different line endings).
+Hunk #2 FAILED at 179 (different line endings).
+Hunk #3 FAILED at 284 (different line endings).
+Hunk #4 FAILED at 341 (different line endings).
+Hunk #5 FAILED at 410 (different line endings).
+5 out of 5 hunks FAILED
+checking file compilation_config/gcce.mk
+Hunk #1 FAILED at 140 (different line endings).
+Hunk #2 FAILED at 180 (different line endings).
+2 out of 2 hunks FAILED
+checking file cshlpcmp.pl
+checking file cshlpcmp/perl/asptmlfl.pm
+checking file cshlpcmp/perl/cshlpfl.pm
+checking file cshlpcmp/perl/csptmlfl.pm
+checking file cshlpcmp/perl/custfile.pm
+checking file cshlpcmp/perl/parastyle.pm
+checking file cshlpcmp/perl/projfile.pm
+checking file cshlpcmp/perl/rtffile.pm
+checking file def2dll
+checking file def2dll.bat
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 20 (different line endings).
+Hunk #3 FAILED at 114 (different line endings).
+Hunk #4 FAILED at 167 (different line endings).
+Hunk #5 FAILED at 179 (different line endings).
+Hunk #6 FAILED at 196 (different line endings).
+Hunk #7 FAILED at 235 (different line endings).
+Hunk #8 FAILED at 245 (different line endings).
+8 out of 8 hunks FAILED
+checking file defutl.pm
+checking file e32env.pm
+checking file e32plat.pm
+checking file e32tpver.pm
+checking file e32variant.pm
+checking file efreeze.pl
+checking file elf2e32
+checking file elftran
+checking file epoc
+checking file epoc.pl
+checking file epocaif.pl
+checking file epocmbm.pl
+checking file epocrc.pl
+checking file eshell
+checking file eshell.pl
+checking file extmake
+checking file fixupsym.pl
+checking file fixviafile.pl
+checking file genbldinf.pl
+checking file gendirective
+checking file genstubs
+checking file genutl.pm
+checking file hpsym.pl
+checking file ide_cw.pm
+checking file lockit_info.pm
+checking file makdeps.pm
+checking file makedef.pl
+checking file makekeys
+checking file makesis
+checking file makhelp.pm
+checking file makmake
+checking file makmake.pl
+checking file maksym.pl
+checking file memtrace.pl
+checking file mifconv
+checking file mmp.pm
+checking file modload.pm
+checking file output.pm
+checking file pathutl.pm
+checking file perllib/args.pm
+checking file perllib/devtools.pm
+checking file perllib/params.pm
+checking file perllib/xml/dom.pm
+checking file petran
+checking file pfsdump
+checking file prepdef.pl
+checking file prepfile.pm
+checking file preprocessor.pm
+checking file rcomp
+checking file rtf2ptml
+checking file scanlog.pl
+checking file setupcomms
+checking file signsis
+checking file tranasm
+checking file tranasm.bat
+Hunk #1 FAILED at 1 (different line endings).
+Hunk #2 FAILED at 17 (different line endings).
+Hunk #3 FAILED at 108 (different line endings).
+Hunk #4 FAILED at 123 (different line endings).
+Hunk #5 FAILED at 1179 (different line endings).
+Hunk #6 FAILED at 1403 (different line endings).
+6 out of 6 hunks FAILED
+checking file trgtype.pm
+checking file winutl.pm
+DRY_RUN_EXIT=1
+
+========================================
+PATCH: INCLUDE
+========================================
+FILE NON TROVATO: AknQueryDialog.h
+FILE NON TROVATO: SenSoapMessage.h
+
+File copiati: 9
+File mancanti: 2
+Normalizzazione CRLF sulle sole copie temporanee...
+
+Esecuzione patch --dry-run...
+can't find file to patch at input line 5
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|diff --git a/AknQueryDialog.h b/AknQueryDialog.h
+|index 1f51131..b6fcc7c 100644
+|--- a/AknQueryDialog.h
+|+++ b/AknQueryDialog.h
+--------------------------
+No file to patch.  Skipping patch.
+1 out of 1 hunk ignored
+can't find file to patch at input line 18
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|diff --git a/SenSoapMessage.h b/SenSoapMessage.h
+|index 30f9d0d..e2492e3 100644
+|--- a/SenSoapMessage.h
+|+++ b/SenSoapMessage.h
+--------------------------
+No file to patch.  Skipping patch.
+1 out of 1 hunk ignored
+checking file asn1dec.h
+checking file attrlut.h
+checking file coecntrl.h
+checking file d32locd.h
+checking file eikmenup.h
+checking file gcce/gcce.h
+checking file imageconversion.h
+checking file miutmsg.h
+checking file mmf/common/mmfcontrollerpluginresolver.h
+DRY_RUN_EXIT=1
+
+========================================
+FINE TEST
+SDK originale non modificato.
+Directory temporanea: /data/data/com.termux/files/usr/tmp/gnupoc-patch-stage-test
