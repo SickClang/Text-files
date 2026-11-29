@@ -1,0 +1,24 @@
+=== SYMBIAN UNICODE ABI TEST ===
+Sun Nov 29 17:49:36 CET 2026
+
+=== COMPILE WITHOUT UNICODE ===
+NARROW_EXIT=0
+         U User::Panic(TDesC8 const&, int)
+         U TPtrC8::TPtrC8(unsigned char const*)
+         U __aeabi_unwind_cpp_pr1
+
+=== COMPILE WITH -D_UNICODE ===
+UNICODE_EXIT=0
+         U User::Panic(TDesC16 const&, int)
+         U TPtrC16::TPtrC16(unsigned short const*)
+         U __aeabi_unwind_cpp_pr1
+
+=== EXPECTED SDK IMPORT ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-650.o:0000000000000000 T User::Panic(TDesC16 const&, int)
+
+=== OBJECT FORMATS ===
+/data/data/com.termux/files/usr/tmp/unicode_abi_narrow.o:  ELF 32-bit LSB relocatable, ARM, EABI4 version 1 (SYSV), not stripped
+/data/data/com.termux/files/usr/tmp/unicode_abi_unicode.o: ELF 32-bit LSB relocatable, ARM, EABI4 version 1 (SYSV), not stripped
+
+=== END ===
+Sun Nov 29 17:49:37 CET 2026
