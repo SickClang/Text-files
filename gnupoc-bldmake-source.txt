@@ -1,0 +1,254 @@
+BLDMAKE SOURCE INSPECTION
+Sun Nov 29 20:55:34 CET 2026
+
+=== RIGHE 65-180 ===
+    65	sub ExportDirs ($);
+    66	
+    67	# THE MAIN PROGRAM SECTION
+    68	##########################
+    69	
+    70	{
+    71		Load_SetModulePath($PerlLibPath);
+    72		Plat_Init($PerlLibPath);
+    73	
+    74	#	process the commmand-line
+    75		unless (GetOptions(\%Options, 'v', "k|keepgoing", "notest")) {
+    76			exit 1;
+    77		}
+    78		unless (@ARGV>=1) {
+    79			&Usage();
+    80		}
+    81		my $Command=uc shift @ARGV;
+    82		unless ($Command=~/^(BLDFILES|CLEAN|INF|PLAT)$/o) {
+    83			&Usage();
+    84		}
+    85		my $CLPlat=uc shift @ARGV;
+    86	
+    87		unless ($CLPlat) {
+    88			$CLPlat='ALL';
+    89		}
+    90	
+    91		if ($Command eq 'INF') {
+    92			&ShowBldInfSyntax();
+    93			exit;
+    94		}
+    95	
+    96		if ($Command eq 'PLAT') {
+    97			my @PlatList = ($CLPlat);
+    98			my $PlatName;
+    99			if ($CLPlat eq "ALL") {
+   100				@PlatList = &Plat_List();
+   101				print(
+   102					"Supported Platforms:\n",
+   103					"  @PlatList\n\n"
+   104				);
+   105			}
+   106			print(
+   107				"Macros defined for bld.inf preprocessing of MMPFILE sections:\n"
+   108			);
+   109			foreach $PlatName (@PlatList) {
+   110				my %Plat;
+   111				eval { &Plat_GetL($PlatName, \%Plat); };
+   112				die $@ if $@;
+   113				print(
+   114					"\nPlatform $PlatName:\n",
+   115					"  @{$Plat{MmpMacros}}\n"
+   116				);
+   117			}
+   118			exit;
+   119		}
+   120	
+   121	
+   122	#	check that the bld.inf file exists
+   123	#	maybe BLDMAKE should allow a path to be specified leading to the bld.inf file
+   124		my $BldInfPath=&Path_WorkPath;
+   125		unless (-e "${BldInfPath}bld.inf") {
+   126			&FatalError("Can't find \"${BldInfPath}bld.inf\"");
+   127		}
+   128	
+   129		if (!-d $e32env::Data{EPOCPath}){
+   130			&FatalError("Directory \"$e32env::Data{EPOCPath}\" does not exist");
+   131		}
+   132	
+   133	#	decide the output directory
+   134		my $OutDir=&Path_Chop($e32env::Data{BldPath}).$BldInfPath;
+   135	
+   136	#	Work out the path for the IBY files
+   137		my $RomDir=&Path_Chop($e32env::Data{RomPath}).$BldInfPath;
+   138	
+   139	#	Work out the name for the bld.inf module
+   140		my @Dirs=&Path_Dirs($BldInfPath);
+   141		my $Module = pop @Dirs;
+   142		if (lc($Module) eq 'group') {
+   143			$Module = pop @Dirs;
+   144		}
+   145	
+   146		if ($Command eq 'CLEAN') {
+   147			unlink "${BldInfPath}ABLD.BAT";
+   148			$OutDir=~m-(.*)\\-o;
+   149			if (-d $1) { # remove backslash for test because some old versions of perl can't cope
+   150				opendir DIR, $1;
+   151				my @Files=grep s/^([^\.].*)$/$OutDir$1/, readdir DIR;
+   152				closedir DIR;
+   153				unlink @Files;
+   154			}
+   155			exit;
+   156		}
+   157	
+   158	#	parse bld.inf - to get the platforms and the export files
+   159		eval { &Load_ModuleL('prepfile'); };
+   160		&FatalError($@) if $@;
+   161	
+   162		my @RealPlats=();
+   163		my @Exports=();
+   164		my @TestExports=();
+   165		if ($Options{v}) {
+   166			print "Reading \"${BldInfPath}bld.inf\" for platforms and exports\n";
+   167		}
+   168		&ParseBldInf(\@RealPlats, \@Exports, \@TestExports, $BldInfPath, 
+   169			$e32env::Data{EPOCIncPath}, $e32env::Data{EPOCPath}, $e32env::Data{EPOCDataPath});
+   170	
+   171	#       Add Customizations
+   172		my @additions;
+   173		foreach my $plat (@RealPlats) {
+   174		        my @customizations = Plat_Customizations($plat);
+   175		        foreach my $custom (@customizations) {
+   176		                push @additions, $custom 
+   177				        unless grep /$custom/, @additions;
+   178			}
+   179	        }
+   180		unless ($CLPlat eq 'ALL') {
+
+=== RIFERIMENTI BLDFILES / GENERAZIONE ===
+82:	unless ($Command=~/^(BLDFILES|CLEAN|INF|PLAT)$/o) {
+107:			"Macros defined for bld.inf preprocessing of MMPFILE sections:\n"
+122:#	check that the bld.inf file exists
+123:#	maybe BLDMAKE should allow a path to be specified leading to the bld.inf file
+125:	unless (-e "${BldInfPath}bld.inf") {
+126:		&FatalError("Can't find \"${BldInfPath}bld.inf\"");
+139:#	Work out the name for the bld.inf module
+147:		unlink "${BldInfPath}ABLD.BAT";
+158:#	parse bld.inf - to get the platforms and the export files
+166:		print "Reading \"${BldInfPath}bld.inf\" for platforms and exports\n";
+242:			&FatalError("Platform $CLPlat not supported by \"${BldInfPath}bld.inf\"\n");
+252:#	parse the bld.inf file again for each platform supported by the project
+260:		print "Reading \"${BldInfPath}bld.inf\" for $CLPlat \n";
+266:				print "Reading \"${BldInfPath}bld.inf\" for $Plat\n";
+282:	if ($Command eq 'BLDFILES') {
+290:						print "WARNING: When building for ARMV5 platform Compiler RVCT2.2 or later is required.";
+303:		#     I removed the creation of the abld shell file
+308:#		create the makefile for exporting files
+314:#		create the makefile for exporting test files
+320:#		create the platform meta-makefiles
+348:			    "\n${BldInfPath}bld.inf WARNING(S):\n",
+373:		"BLDMAKE - Project building Utility (Build ",&E32tpver,")\n",
+378:		" BLDFILES - create build batch files\n",
+380:		" INF      - display basic bld.inf syntax\n",
+397:bld.inf - Syntax
+419:// {<destination>} defaults to bld.inf dir
+423:{MAKEFILE|NMAKEFILE} [<path>\<makefile>] {build_as_arm}
+424:// <qualifiers> are tidy, ignore, build_as_arm
+432:{MAKEFILE|NMAKEFILE} [<path>\<makefile>] {<qualifiers>}
+433:// <qualifiers> are {tidy} {ignore} {manual} {support} {build_as_arm}
+456:	eval { &Prepfile_ProcessL(\@Prj2D, "${BldInfPath}bld.inf",$variantMacroHRHFile); };
+478:	my $CurFile="${BldInfPath}bld.inf";
+548:# 				If tools platform is specified in bld.inf file then component is built for cwtools as well 
+658:			"\n${BldInfPath}bld.inf FATAL ERROR(S):\n",
+671:#	VS6 and VS2003 are not real platforms and hence are not included in a default build
+712:#	get the raw data from the bld.inf file
+714:	eval { &Prepfile_ProcessL(\@Prj2D, "${BldInfPath}bld.inf", $variantMacroHRHFile, @{$Plat{MmpMacros}}); };
+722:	my $CurFile="${BldInfPath}bld.inf";
+757:#			check for MAKEFILE statements for custom building
+758:			if (/^MAKEFILE$/oi) {
+759:				$Data{Makefile}=1;
+763:			if (/^NMAKEFILE$/oi) {
+764:				$Data{Makefile}=2;
+768:			if (/^GNUMAKEFILE$/oi) {
+769:				$Data{Makefile}=1;
+809:					if (/^BUILD_AS_ARM$/o) {
+810:					  $Data{BuildAsARM}="-arm";
+828:					if (/^BUILD_AS_ARM$/o) {
+829:					  $Data{BuildAsARM}="-arm";
+861:			"\n\"${BldInfPath}bld.inf\" FATAL ERROR(S):\n",
+981:#	create ABLD.BAT, which will call ABLD.PL
+987:		"REM Bldmake-generated batch file - ABLD.BAT\n",
+991:		"perl -S ABLD.PL \"${BldInfPath}\\\" %1 %2 %3 %4 %5 %6 %7 %8 %9\n",
+1004:	if ((-e "${BldInfPath}ABLD.BAT")  && !(-w "${BldInfPath}ABLD.BAT")) {
+1005:		warn "BLDMAKE WARNING: read-only ABLD.BAT will be overwritten\n";
+1006:		chmod 0222, "${BldInfPath}ABLD.BAT";
+1010:	&WriteOutFileL($BldInfPath."ABLD.BAT",1);
+1044:	my ($Makefile, $ExportsRef, $ExpDirsRef)=@_;
+1195:	&WriteOutFileL($Makefile);
+1398:# The BPABI top level makefiles should include the compiler configuration files
+1410:		"#   this makefile is for GNU make\n",
+1429:	foreach $Command (qw(CLEAN CLEANMAKEFILE CLEANALL FINAL FREEZE LIBRARY MAKEFILE RESOURCE SAVESPACE TARGET LISTING WHATMAKEFILE)) {
+1571:		unless ($$Ref{Makefile}) {
+1572:			my $MakefilePath=join('', &Path_Chop($E32MakePath), $BldInfPath, $$Ref{Base}, "/", lc $RealPlat, "/");
+1573:			my $RealMakefile="-f \"$MakefilePath$$Ref{Base}." . lc $RealPlat . "\"";
+1574:			my $MakefileBase="$MakefilePath$$Ref{Base}";		
+1579:				$RealMakefile = "$MakefileBase$PlatHash{Ext}";
+1582:				"MAKEFILE$$Ref{Base}_FILES= \\\n",
+1583:					"\t\"$MakefileBase$PlatHash{Ext}\"",
+1588:					" \\\n\t\"$MakefileBase.DSW\"",
+1589:					" \\\n\t\"$MakefileBase.SUP.MAKE\""
+1594:					" \\\n\t\"$MakefileBase.pref\""		# BUG: actually uses $BaseTrg, not mmp file name
+1599:					" \\\n\t\"$MakefileBase.uid.cpp\""	# BUG: actually uses $BaseTrg, not mmp file name
+1604:  			$bld_flags="\$(ABLD_FLAGS)" if ($Plat eq 'ARMV5');
+1607:			my $build_as_arm_arg="";
+1608:			$build_as_arm_arg = $$Ref{BuildAsARM} if ($$Ref{BuildAsARM});
+1614:				"MAKEFILE$$Ref{Base} :\n",
+1615:				    "\tperl -S makmake.pl \$(NO_DEPENDENCIES) -D $$Ref{Path}$$Ref{Base} $Plat $build_as_arm_arg $bld_flags\n",
+1617:				"CLEANMAKEFILE$$Ref{Base} :\n",
+1618:				    "\t-\$(ERASE) \$(MAKEFILE$$Ref{Base}_FILES)\n",
+1620:				"WHATMAKEFILE$$Ref{Base} :\n",
+1621:				    "\t\@echo \$(MAKEFILE$$Ref{Base}_FILES)\n",
+1624:				    "\t$CallMake $RealMakefile \$(CFG)\n",
+1627:				    "\t$CallMake $RealMakefile \$(CFG) CLEANBUILD\$(CFG)\n",
+1630:				    "\t$CallMake $RealMakefile MAKEWORK\$(CFG) LISTING\$(CFG)\$(SOURCE)\n",
+1639:					"\tperl -S ermdir.pl $MakefilePath\n",
+1646:					    "\t$CallMake $RealMakefile $Command\$(CFG)\n",
+1653:					    "\t$CallMake $RealMakefile $Command\n",
+1660:					    "\t$CallMake $RealMakefile $Command \$(REMOVEMACRO)\n",
+1667:					    "\t\@$CallMake -s $RealMakefile WHAT\$(CFG)\n",
+1674:					    "\t$CallMake $RealMakefile CLEANRELEASE CLEANLIBRARY\n",
+1680:				    "\t\@$CallMake $RealMakefile ROMFILE >> $OutRomFile\n",
+1686:#		calls to custom makefiles
+1690:			my $MakefileCall;
+1691:			if ($$Ref{Makefile}==2) {
+1692:				$MakefileCall="cd $ChopRefPath;$CallNmake";
+1698:#				$MakefileCall="EPOCROOT=$epocroot wine $CallGNUmake -C $winChopRefPath";
+1699:				$MakefileCall="EPOCROOT=$epocroot extmake \$(VERBOSE) \$(KEEPGOING) -C $winChopRefPath MAKE=extmake";
+1701:			my $makefile = "$$Ref{Base}$$Ref{Ext}";
+1705:			$makefile =~ s/\//\\\\/g;
+
+=== FUNZIONI E MODULI ===
+14:use FindBin;		# for FindBin::Bin
+15:use Getopt::Long;
+26:sub ExportDirs ($);
+28:use lib $PerlLibPath;
+29:use e32env;
+30:use e32plat;
+31:use modload;
+32:use output;
+33:use pathutl;
+34:use e32variant;
+35:use armutl;
+36:use bpabiutl;
+65:sub ExportDirs ($);
+366:sub Usage () {
+393:sub ShowBldInfSyntax () {
+443:sub WarnOrDie ($$) {
+452:sub ParseBldInf ($$$$$) {
+688:sub ExportDirs ($) {
+704:sub ParseBldInfPlat ($$$$) {
+869:sub FatalError (@) {
+875:sub CreatePlatformPm ($$$$$$) {
+978:sub CreatePerlBat ($) {
+1014:sub GetArchiveExportList($) {
+1043:sub CreateExportMak ($$$) {
+1198:sub CreatePlatExports ($$) {
+1372:sub CreatePlatMak ($$$$$$$$$) {
+1796:sub CreatePlatBatches ($$$) {
+1831:sub WriteOutFileL ($$) { # takes batch file and boolean read-only flag
+
+FINE
