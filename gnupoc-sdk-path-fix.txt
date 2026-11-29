@@ -1,0 +1,44 @@
+GNUPOC SDK PATH FIX
+Data: Sun Nov 29 20:01:49 CET 2026
+
+=== CONTROLLO PRELIMINARE ===
+SDK root: /data/data/com.termux/files/home/symbian-sdks/S60_30
+Epoc32 maiuscolo: SI
+epoc32 minuscolo: NO
+
+Rinomino Epoc32 in epoc32...
+MV_EXIT=0
+
+=== FRONTEND E PERMESSI ===
+-rwxr-xr-x. 1 u0_a747 u0_a747 630 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld
+-rwxr-xr-x. 1 u0_a747 u0_a747 333 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake
+-rwxr-xr-x. 1 u0_a747 u0_a747 337 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/makmake
+-rwxr-xr-x. 1 u0_a747 u0_a747 411 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/elf2e32
+-rwxr-xr-x. 1 u0_a747 u0_a747 706 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/makesis
+-rwxr-xr-x. 1 u0_a747 u0_a747 706 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/signsis
+
+=== EPOCROOT ===
+EPOCROOT=/data/data/com.termux/files/home/symbian-sdks/S60_30/
+
+=== SINTASSI PERL ===
+--- e32env.pm ---
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32env.pm syntax OK
+EXIT=0
+--- cl_bpabi.pm ---
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cl_bpabi.pm syntax OK
+EXIT=0
+
+=== PREPROCESSORE C ===
+cpp: /data/data/com.termux/files/usr/bin/cpp
+clang: /data/data/com.termux/files/usr/bin/clang
+clang-cpp: /data/data/com.termux/files/usr/bin/clang-cpp
+gcc: /data/data/com.termux/files/usr/bin/gcc
+
+=== VERIFICA PERCORSI SDK ===
+tools: PRESENTE
+include: PRESENTE
+build: ASSENTE
+release: PRESENTE
+
+FINE OPERAZIONE
+Backup originale non modificato.
