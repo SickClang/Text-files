@@ -1,0 +1,120 @@
+==================================================
+SYMBIAN MULTI-DLL STATIC IMPORT TEST
+Sun Nov 29 17:25:47 CET 2026
+==================================================
+
+=== VERIFICA INPUT ===
+OK: /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-g++
+OK: /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld
+OK: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h
+OK: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/f32file.h
+OK: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/termux-gcce/gcce.h
+OK: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib
+OK: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/efsrv.lib
+OK: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/drtaeabi.dso
+
+=== SORGENTE ===
+#include <e32std.h>
+#include <f32file.h>
+
+extern "C" TInt E32Main()
+{
+    RFs fs;
+    TInt result = fs.Connect();
+
+    if (result == KErrNone)
+        fs.Close();
+
+    User::After(1000);
+    return result;
+}
+
+void TestUserPanic()
+{
+    User::Panic(_L("MultiImport"), KErrGeneral);
+}
+
+=== COMPILAZIONE C++ ===
+COMPILE_EXIT=0
+
+=== OGGETTO ===
+/data/data/com.termux/files/home/symbian-test-multi-import/multi_import_test.o: ELF 32-bit LSB relocatable, ARM, EABI4 version 1 (SYSV), not stripped
+
+=== SIMBOLI NON DEFINITI ===
+         U _ZN11RHandleBase5CloseEv
+         U _ZN3RFs7ConnectEi
+         U _ZN4User5AfterE27TTimeIntervalMicroSeconds32
+         U _ZN4User5PanicERK6TDesC8i
+         U _ZN6TPtrC8C1EPKh
+         U __aeabi_unwind_cpp_pr0
+
+=== LINKING CON EUSER + EFSRV ===
+LINK_EXIT=0
+
+=== ELF GENERATO ===
+/data/data/com.termux/files/home/symbian-test-multi-import/multi_import_test.elf: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, not stripped
+-rwx------. 1 u0_a747 u0_a747 20200 Nov 29 17:25 /data/data/com.termux/files/home/symbian-test-multi-import/multi_import_test.elf
+ca1b443e593979a64a47699f4a602178a807cbc93ca3761667ed082169fafb31  /data/data/com.termux/files/home/symbian-test-multi-import/multi_import_test.elf
+
+=== MARKER DLL ===
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>408
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>78
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+#<DLL>efsrv{000a0000}[100039e4].dll#<\DLL>44
+IMPORT #<DLL>euser{000a0000}[100039e5].dll#<\DLL>408
+IMPORT #<DLL>euser{000a0000}[100039e5].dll#<\DLL>78
+IMPORT #<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+IMPORT #<DLL>efsrv{000a0000}[100039e4].dll#<\DLL>44
+#<DLL>efsrv{000a0000}[100039e4].dll#<\DLL>44
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>78
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>408
+
+=== RELOCATION ===
+
+Relocation section '.rel.dyn' at offset 0x1070 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00008078  00000417 R_ARM_RELATIVE         00008170   .rodata
+
+Relocation section '.rel.plt' at offset 0x1078 contains 5 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00008148  00000f15 R_ARM_GLOB_DAT         0000813c   _ZN3RFs7ConnectEi
+00008150  00001415 R_ARM_GLOB_DAT         00008134   _ZN4User5AfterE27TTimeIntervalMicroSeconds32
+00008158  00001615 R_ARM_GLOB_DAT         00008124   _ZN6TPtrC8C1EPKh
+00008160  00001b15 R_ARM_GLOB_DAT         00000000   _ZN4User5PanicERK6TDesC8i
+00008168  00002015 R_ARM_GLOB_DAT         0000812c   _ZN11RHandleBase5CloseEv
+
+Relocation section '.relStubCode' at offset 0x10a0 contains 4 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00008128  00001e02 R_ARM_ABS32            00000000   #<DLL>euser{000a0000}[100039e5].dll#<\DLL>408
+00008130  00001102 R_ARM_ABS32            00000000   #<DLL>euser{000a0000}[100039e5].dll#<\DLL>78
+00008138  00000c02 R_ARM_ABS32            00000000   #<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+00008140  00000b02 R_ARM_ABS32            00000000   #<DLL>efsrv{000a0000}[100039e4].dll#<\DLL>44
+
+=== SIMBOLI RILEVANTI ===
+     8: 00008055    40 FUNC    LOCAL  HIDDEN    2 _Z13TestUserPanicv@@multi_import_test
+     9: 00008001    82 FUNC    LOCAL  HIDDEN    2 E32Main@@multi_import_test
+    11: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND #<DLL>efsrv{000a0000}[100039e4].dll#<\DLL>44
+    12: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND #<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+    15: 0000813c     0 FUNC    GLOBAL DEFAULT    3 _ZN3RFs7ConnectEi@@multi_import_test
+    17: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND #<DLL>euser{000a0000}[100039e5].dll#<\DLL>78
+    20: 00008134     0 FUNC    GLOBAL DEFAULT    3 _ZN4User5AfterE27TTimeIntervalMicroSeconds32@@multi_import_test
+    27: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND _ZN4User5PanicERK6TDesC8i
+    30: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND #<DLL>euser{000a0000}[100039e5].dll#<\DLL>408
+    34: 00000000     4 NOTYPE  GLOBAL DEFAULT  UND __aeabi_unwind_cpp_pr0@drtaeabi{000a0000}.dll (4)
+   203: 0000842c     4 OBJECT  LOCAL  DEFAULT    5 KExceptionUserInterrupt
+   415: 00008055    40 FUNC    LOCAL  HIDDEN    2 _Z13TestUserPanicv
+   416: 00008001    82 FUNC    LOCAL  HIDDEN    2 E32Main
+   418: 000080d1    28 FUNC    LOCAL  HIDDEN    2 _ZN3RFsC1Ev
+   423: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND #<DLL>efsrv{000a0000}[100039e4].dll#<\DLL>44
+   424: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND #<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+   427: 0000813c     0 FUNC    GLOBAL DEFAULT    3 _ZN3RFs7ConnectEi
+   429: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND #<DLL>euser{000a0000}[100039e5].dll#<\DLL>78
+   432: 00008134     0 FUNC    GLOBAL DEFAULT    3 _ZN4User5AfterE27TTimeIntervalMicroSeconds32
+   439: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND _ZN4User5PanicERK6TDesC8i
+   442: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND #<DLL>euser{000a0000}[100039e5].dll#<\DLL>408
+   446: 00000000     4 NOTYPE  GLOBAL DEFAULT  UND __aeabi_unwind_cpp_pr0@@drtaeabi{000a0000}.dll
+
+==================================================
+FINE TEST
+==================================================
