@@ -1,8 +1,47 @@
-================================================
-TEST CONVERSIONE ELF -> E32
-Sun Nov 29 16:59:15 CET 2026
-================================================
-elf2e32 non trovato in ~/gnupoc/bin
-ERRORE: eseguibile elf2e32 non trovato
+=== CONVERSIONE ELF -> E32 ===
+Sun Nov 29 17:03:44 CET 2026
+TOOL=/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 24, built by NDK r30 (16248370), with debug_info, not stripped
 
-=== FINE REPORT ===
+=== HELP ===
+elf2e32: unrecognized option `--help'
+
+=== CONVERSIONE ===
+ELF2E32_EXIT=0
+
+=== OUTPUT ===
+-rw-------. 1 u0_a747 u0_a747 617 Nov 29 17:03 /data/data/com.termux/files/home/symbian-test-static-import/euser_test_static.e32
+/data/data/com.termux/files/home/symbian-test-static-import/euser_test_static.e32: Psion Series 5 executable
+e5fa46839a1913a926f8adcd885a5bbf8c350fc315903b6d5fa82111285d4c66  /data/data/com.termux/files/home/symbian-test-static-import/euser_test_static.e32
+
+=== ELFTRAN ===
+E32ImageFile '/data/data/com.termux/files/home/symbian-test-static-import/euser_test_static.e32'
+V2.00(505)	Time Stamp: 00e33f20,55d6f800
+EPOC Exe for ARMV5 CPU
+Flags:	1200002a
+Priority Foreground
+Image is compressed using the DEFLATE algorithm
+Uncompressed size 00000538
+Image FPU support : Soft VFP
+Pageability : Default
+Secure ID: 00000000
+Vendor ID: 00000000
+Capabilities: 00000000 00000000
+Exception Descriptor Offset:  00000000
+Module Version: 10.0
+Uids:		1000007a 100039ce e0000001 (6589e151)
+Header CRC:	eb94742f
+File Size:	00000538
+Code Size:	00000458
+Data Size:	00000000
+Compression:	101f7afc
+Min Heap Size:	00001000
+Max Heap Size:	00100000
+Stack Size:	00002000
+Code link addr:	00008000
+Data link addr:	00400000
+Code reloc offset:	00000524
+Data reloc offset:	00000000
+
+
+=== FINE ===
