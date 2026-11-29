@@ -1,0 +1,290 @@
+=== BPABI MACRO PROOF ===
+Sun Nov 29 18:07:51 CET 2026
+
+=== CL_BPABI: GENERAZIONE CCDEFS E FLAGS ===
+   120	
+   121	my $Makecmd;
+   122	
+   123	sub PMStartBldList($) {
+   124		($Makecmd) = @_;
+   125		my $ABI=&main::ABI;
+   126		my $BaseTrg=&main::BaseTrg;
+   127		my $BasicTrgType=&main::BasicTrgType;
+   128		my @BldList=&main::BldList;
+   129		my @ChopRTWSysIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::SysIncPaths));
+   130		my @ChopRTWUserIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::UserIncPaths));
+   131		my $DefFile=&main::DefFile;
+   132		my $EPOCPath=&main::EPOCPath;
+   133		my $LinkAs=&main::LinkAs;
+   134		my $LibPath=&main::LibPath.'LIB\\';
+   135		my @MacroList=&main::MacroList();
+   136		push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__";
+   137		
+   138		my $myStatLinkPath;
+   139		$myStatLinkPath = "$E32env::Data{LinkPath}";
+   140		$myStatLinkPath .= "ARMV5";
+   141		&main::SetStatLinkPath($myStatLinkPath);
+   142	
+   143		my $VariantFile=&ChangeSlash(&main::VariantFile);
+   144	
+   145		my $Plat=&main::Plat;
+   350			$OtherOpts .= " \$(COMPILER_THUMB_DEFINES) ";
+   351		}
+   352	
+   353		$OtherOpts .= " \$(COMPILER_INTERWORK_DEFINES) ";
+   354	
+   355		if($OtherOptionFlag eq 1)
+   356		{
+   357			&main::Output(
+   358				"OTHEROPTIONS=$OtherOpts",
+   359				"\n",
+   360				"CCFLAGS += \$(OTHEROPTIONS)",
+   361				"\n"
+   362			);
+   363		}
+   364	
+   365		&main::Output(
+   366			"CCDEFS = \$(COMPILER_DEFINES) "
+   367		);
+   368		
+   369		PrintList("\" -D\$_\"", @MacroList);
+   370	
+   371		&main::Output(
+   372			" \$(PLATFORM_DEFINES) "
+   373		);
+   374	
+   375		&main::Output(
+   376			
+   377		);
+   378	
+   379		if($kernelOption==1)
+   380		{
+   381			&main::Output(
+   382				"-D__KERNEL_MODE__ "
+   383			);
+   384		}
+   385		
+   386		if($VariantFile){
+   387		    &main::Output(" -D__PRODUCT_INCLUDE__=\\\"${VariantFile}\\\"");
+   388		}
+   389	
+   390		&main::Output(
+   391			" \$(USERDEFS)\n",
+   392			"\n"
+   393		);
+   394	
+   395		foreach (@BldList) {
+   396			&main::Output(
+   397				"CC$_ = ","\$(CC) "
+   398			);
+   399			if (/DEB$/o) {
+   400				&main::Output(
+   401					" \$(SYMBIAN_UDEB_CCFLAGS) "
+   402				);
+   403			}
+   404			else {
+   405				&main::Output(
+   406					" \$(SYMBIAN_UREL_CCFLAGS) "
+   407				);
+   408	
+   409			}
+   410	
+   411			&main::Output(
+   412				"\$(RUNTIME_SYMBOL_VISIBILITY_OPTION) "
+   413			);
+   414			
+   415			&main::Output(
+   416				'$(CCFLAGS) '
+   417			);
+   418	
+   419			my @ml = &main::MacroList($_);
+   420			PrintList("\" -D\$_\"", @ml);
+   421	
+   422			&main::Output(
+   423				" \$(CCDEFS)\n"
+   424			);
+   425		}
+
+=== CL_BPABI: TUTTI I RICHIAMI MACROLIST ===
+131-	my $DefFile=&main::DefFile;
+132-	my $EPOCPath=&main::EPOCPath;
+133-	my $LinkAs=&main::LinkAs;
+134-	my $LibPath=&main::LibPath.'LIB\\';
+135:	my @MacroList=&main::MacroList();
+136:	push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__";
+137-	
+138-	my $myStatLinkPath;
+139-	$myStatLinkPath = "$E32env::Data{LinkPath}";
+140-	$myStatLinkPath .= "ARMV5";
+--
+365-	&main::Output(
+366-		"CCDEFS = \$(COMPILER_DEFINES) "
+367-	);
+368-	
+369:	PrintList("\" -D\$_\"", @MacroList);
+370-
+371-	&main::Output(
+372-		" \$(PLATFORM_DEFINES) "
+373-	);
+--
+415-		&main::Output(
+416-			'$(CCFLAGS) '
+417-		);
+418-
+419:		my @ml = &main::MacroList($_);
+420-		PrintList("\" -D\$_\"", @ml);
+421-
+422-		&main::Output(
+423-			" \$(CCDEFS)\n"
+
+=== MAKMAKE: CICLO DELLE CONFIGURAZIONI ===
+   250	
+   251	# Set up library paths getting the backend module to help if it wants to
+   252	{
+   253		&InitLinkPaths();
+   254	}
+   255	
+   256	{
+   257	
+   258		# LOOPING SECTION
+   259		#----------------
+   260		# Load the output module
+   261		eval { &Load_ModuleL('OUTPUT'); };
+   262		die $@ if $@;
+   263	
+   264	 
+   265		# Believe include first on the system list. 
+   266	    my $VariantFile=&main::VariantFile();
+   267	
+   268	    if($VariantFile){
+   269	        my $VariantFilePath = Path_Split('Path',$VariantFile);
+   270	        chop( $VariantFilePath );
+   271	
+   272	        push ( @SysIncPaths, $VariantFilePath );
+   273	    }
+   274	
+   275	
+   276		&PMStartBldList($Plat{MakeCmd}) if defined &PMStartBldList;
+   277		my $LoopBld;
+   278		foreach $LoopBld (@{$Plat{Blds}}) {
+   279			$CurBld=$LoopBld;
+   280			&PMBld if defined &PMBld;
+   281		}
+   282		undef $CurBld;
+   283		undef $LoopBld;
+   284		&PMEndBldList if defined &PMEndBldList;
+   285	
+
+=== MAKMAKE: IMPLEMENTAZIONE MACROLIST ===
+1034-#regression hack end
+1035-	}
+1036-	$Path;
+1037-}
+1038-
+1039:sub MacroList ($) {
+1040-	if ($_[0]) {
+1041-	return @{$BldMacros{$_[0]}};
+1042-	}
+1043-	return @{$Plat{Macros}} unless $CurBld;
+1044-	(@{$Plat{Macros}},@{$BldMacros{$CurBld}});
+1045-}
+1046-
+1047-# returns the file containing Variant specific Macros
+1048-sub VariantFile($)
+1049-{
+1050-    return $variantMacroHRHFile;
+1051-}
+1052-sub MakeFilePath () {
+1053-	&Path_Split('Path',$MAKEFILE);
+1054-}
+1055-sub MmpFile () {
+1056-	$MMPFILE;
+1057-}
+1058-sub PerlLibPath () {
+1059-	$PerlLibPath;
+1060-}
+1061-sub Plat () {
+1062-	$Plat{Real};
+1063-}
+1064-sub PlatABI () {
+1065-	$Plat{"ABI"};
+1066-}
+1067-sub PlatCompiler () {
+1068-	$Plat{"Compiler"};
+1069-}
+1070-sub PlatName () {
+1071-	$Plat{Name};
+
+=== E32PLAT: MACRO UDEB E UREL ===
+    35	
+    36	sub Plat_SetVerbose () {
+    37		$Mode{Verbose}=1;
+    38	}
+    39	
+    40	my %BldLists=(
+    41		EPOC32=>['UREL','UDEB'],
+    42		WINS=>['UDEB','UREL'],
+    43		TOOLS=>['DEB','REL']
+    44	);
+    45	
+    46	my %BldMacros=(
+    47		DEB=>['_DEBUG'],
+    48		REL=>['NDEBUG'],
+    49		UDEB=>['_DEBUG','_UNICODE'],
+    50		UREL=>['NDEBUG','_UNICODE']
+    51	);
+    52	#Added SERIES60 macros
+    53	my @EpocMacros=('__SYMBIAN32__','__SERIES60_30__','__SERIES60_3X__');
+    54	
+    55	my @BPABIPlats = &BPABIutl_Plat_List;
+
+=== BPABI: GENERAZIONE COMANDI COMPILATORE ===
+361-			"\n"
+362-		);
+363-	}
+364-
+365-	&main::Output(
+366:		"CCDEFS = \$(COMPILER_DEFINES) "
+367-	);
+368-	
+369-	PrintList("\" -D\$_\"", @MacroList);
+370-
+371-	&main::Output(
+--
+396-		&main::Output(
+397-			"CC$_ = ","\$(CC) "
+398-		);
+399-		if (/DEB$/o) {
+400-			&main::Output(
+401:				" \$(SYMBIAN_UDEB_CCFLAGS) "
+402-			);
+403-		}
+404-		else {
+405-			&main::Output(
+406:				" \$(SYMBIAN_UREL_CCFLAGS) "
+407-			);
+408-
+409-		}
+410-
+411-		&main::Output(
+--
+418-
+419-		my @ml = &main::MacroList($_);
+420-		PrintList("\" -D\$_\"", @ml);
+421-
+422-		&main::Output(
+423:			" \$(CCDEFS)\n"
+424-		);
+425-	}
+426-
+427-	&main::Output(
+428-		"\n",
+
+=== GCCE CONFIG: DEFINIZIONI ===
+55:SYMBIAN_UDEB_CCFLAGS= $(DEBUG_OPTION) $(DEBUG_FORMAT) $(DEBUG_OPTIMISATION)
+183:PREINCLUDE_OPTION=-include $(EPOCROOT)EPOC32/INCLUDE/GCCE/GCCE.h
+200:SYMBIAN_UREL_CCFLAGS=$(REL_OPTIMISATION)
+351:PLATFORM_DEFINES=-D__MARM_ARMV5__
+353:COMPILER_DEFINES=-D__GCCE__
+
+=== END ===
