@@ -1,0 +1,473 @@
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-36-#include <stdio.h>
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-37-#include <stdint.h>
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-38-#include <string.h>
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-39-#include <vector>
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-40-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-41-struct E32ImageHeader;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-42-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-43-void fixImportRelocation(uint32_t offset, FILE* out, uint32_t value);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-44-void fixImportRelocation(uint32_t offset, FILE* out, const char* symbol, const char* lib, std::vector<const char*> libpath);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-45-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h:46:uint32_t fixRelocation(uint32_t offset, FILE* out, uint32_t value);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-47-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-48-#include <vector>
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-49-#include <algorithm>
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-50-#include <map>
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-51-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-52-using std::vector;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-53-using std::map;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-54-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-55-class ImportList {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-56-public:
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-57-	class Library {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-58-	public:
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-59-		Library(const char* name) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-60-			this->name = strdup(name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-61-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-62-		~Library() {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-63-			free(name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-64-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-65-		void list(FILE* out) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-66-			printf("%s:\n", name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-67-			for (unsigned int i = 0; i < addresses.size(); i++) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-68-				fseek(out, addresses[i] + 0x9c, SEEK_SET);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-69-				uint8_t buf[4];
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-70-				fread(buf, 1, sizeof(buf), out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-71-				uint32_t value = buf[0] | (buf[1] << 8) | (buf[2] << 16) | (buf[3] << 24);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-72-				uint32_t offset = value >> 16;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-73-				value &= 0xffff;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-74-//				printf("\t%d\n", addresses[i]);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-75-				printf("\t%d", value);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-76-				if (offset)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-77-					printf(" offset by %d\n", offset);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-78-				else
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-79-					printf("\n");
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-80-			}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-81-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-82-		char* name;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-83-		vector<uint32_t> addresses;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-84-		uint32_t offset;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-85-		static bool compare(const Library* lib1, const Library* lib2) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-86-			return strcmp(lib1->name, lib2->name) < 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-87-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-88-	};
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-89-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-90-	~ImportList() {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-91-		for (unsigned int i = 0; i < libraries.size(); i++)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-92-			delete libraries[i];
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-93-		libraries.clear();
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-94-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-95-	Library* findLibrary(const char* name) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-96-		for (unsigned int i = 0; i < libraries.size(); i++) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-97-			if (!strcmp(libraries[i]->name, name))
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-98-				return libraries[i];
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-99-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-100-		Library* lib = new Library(name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-101-		libraries.push_back(lib);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-102-		return lib;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-103-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-104-	void addImport(const char* libname, uint32_t addr) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-105-		Library* lib = findLibrary(libname);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-106-		lib->addresses.push_back(addr);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-107-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-108-	void listImports(FILE* out) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-109-		for (unsigned int i = 0; i < libraries.size(); i++)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-110-			libraries[i]->list(out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-111-	}
+--
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-126-		Relocation(uint16_t off, uint32_t val) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-127-			offset = off;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-128-			value = val;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-129-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-130-		uint16_t offset;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-131-		uint32_t value;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-132-		bool operator<(const Relocation& reloc) const {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-133-			return offset < reloc.offset;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-134-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-135-	};
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h:136:	void addRelocation(uint32_t offset, uint32_t value) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-137-//		relocations.push_back(Relocation(offset, value));
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-138-		uint32_t prefix = offset & 0xfffff000;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-139-		sublists[prefix].push_back(Relocation(offset & 0xfff, value));
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-140-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-141-	uint32_t sublistSize(uint32_t prefix, uint32_t* padding = NULL) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-142-		const vector<Relocation>& relocations = sublists[prefix];
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-143-		uint32_t relocSize = 8 + 2*relocations.size();
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-144-		uint32_t relocPadding = (relocSize & 3) ? (4 - (relocSize & 3)) : 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-145-		relocSize += relocPadding;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-146-		if (padding)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-147-			*padding = relocPadding;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-148-		return relocSize;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-149-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-150-	void writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-151-	void write(FILE* out, E32ImageHeader* header);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-152-	int count() {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-153-		uint32_t num = 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-154-		for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-155-			num += it->second.size();
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-156-		return num;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-157-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-158-private:
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-159-//	vector<Relocation> relocations;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-160-	map<uint32_t, vector<Relocation> > sublists;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-161-};
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-162-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-163-class ExportList {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-164-public:
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-165-	class Export {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-166-	public:
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-167-		Export(const char* name, uint32_t value, bool code = true, int size = 0) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-168-			this->name = NULL;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-169-			if (name)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-170-				this->name = strdup(name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-171-			address = value;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-172-			this->code = code;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-173-			this->size = size;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-174-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-175-		void setName(const char* name) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-176-			free(this->name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-177-			this->name = NULL;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-178-			if (name)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-179-				this->name = strdup(name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-180-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-181-		~Export() {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-182-			free(name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-183-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-184-		char* name;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-185-		uint32_t address;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-186-		bool code;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-187-		int size;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-188-		static bool compare(const Export* exp1, const Export* exp2) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-189-			if (!exp1->name && !exp2->name)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-190-				return 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-191-			if (!exp1->name)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-192-				return -1;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-193-			if (!exp2->name)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-194-				return 1;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-195-			return strcmp(exp1->name, exp2->name) < 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-196-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-197-	};
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-198-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-199-	ExportList() {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-200-		presetOrdinals = 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.h-201-	}
+--
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-93-		Elf32_Half verIndex = ver[index];
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-94-		if (sym >= symArray && sym < endSym) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-95-			const char* name = elf_strptr(elf, sections->dynsymHeader->sh_link, symArray[index].st_name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-96-			if (sym->st_shndx) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-97-				Elf32_Addr value = sym->st_value;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-98-//				if (!strcmp(name, "Image$$ER_RO$$Base"))
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-99-//					value |= 1;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-100-				if (rel->r_offset >= header->codeBase && rel->r_offset < header->codeBase + header->codeSize) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-101-//					if (type == R_ARM_ABS32 || type == R_ARM_GLOB_DAT)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-102-					if (type != R_ARM_RELATIVE)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp:103:						fixRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, value);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp:104:					relocationList.addRelocation(rel->r_offset - header->codeBase, sym->st_value);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-105-				} else if (rel->r_offset >= header->dataBase && rel->r_offset < header->dataBase + header->dataSize + header->bssSize) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-106-//					if (type == R_ARM_ABS32)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-107-					if (type != R_ARM_RELATIVE)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp:108:						fixRelocation(rel->r_offset - header->dataBase + header->dataOffset, out, value);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp:109:					dataRelocationList.addRelocation(rel->r_offset - header->dataBase, sym->st_value);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-110-				} else {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-111-					printf("unhandled relocation of symbol %s\n", name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-112-				}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-113-			} else {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-114-				const char* dsoname = getDsoName(elf, sections->verneedHeader->sh_link, verneed, sections->verneedNum, verIndex);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-115-				const char* dllname = getDllName(elf, sections->verneedHeader->sh_link, verneed, sections->verneedNum, verIndex);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-116-				if (type != R_ARM_NONE) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-117-					if (rel->r_offset >= header->codeBase && rel->r_offset < header->codeBase + header->codeSize) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-118-						fixImportRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, name, dsoname, libpath);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-119-						importList.addImport(dllname, rel->r_offset - header->codeBase);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-120-					} else if (rel->r_offset >= header->dataBase && rel->r_offset < header->dataBase + header->dataSize + header->bssSize) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-121-						printf("Error: '%s' Import relocation does not refer to code segment.\n", name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-122-						fixImportRelocation(rel->r_offset - header->dataBase + header->dataOffset, out, name, dsoname, libpath);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-123-						importList.addImport(dllname, rel->r_offset - header->dataBase);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-124-					} else {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-125-						printf("unhandled import relocation of symbol %s\n", name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-126-					}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-127-				}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-128-			}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-129-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-130-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-131-}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-132-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-133-void findExports(Elf* elf, ExportList* exportList) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-134-	Elf_Scn* section;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-135-	Elf32_Shdr* shdr;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-136-	if (!findSection(elf, SHT_DYNSYM, &section, &shdr))
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-137-		return;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-138-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-139-	Elf_Data* data = NULL;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-140-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-141-	if ((data = elf_getdata(section, data)) == 0 || data->d_size == 0) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-142-		fprintf(stderr, "Symbol table has no data");
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-143-		return;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-144-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-145-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-146-	Elf32_Sym* sym = (Elf32_Sym*) data->d_buf;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-147-	Elf32_Sym* end = (Elf32_Sym*) ((uint8_t*)data->d_buf + data->d_size);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-148-	int sum = 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-149-	for (; sym < end; sym++) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-150-		const char* name = elf_strptr(elf, shdr->sh_link, sym->st_name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-151-		if (!name) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-152-			fprintf(stderr, "%s\n", elf_errmsg(elf_errno()));
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-153-			continue;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-154-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-155-		uint8_t bind = ELF32_ST_BIND(sym->st_info);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-156-		uint8_t type = ELF32_ST_TYPE(sym->st_info);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-157-		if (bind == STB_GLOBAL && (type == STT_FUNC || type == STT_OBJECT) && sym->st_value) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-158-			if (!strncmp(name, "_ZTS", 4))
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-159-				continue;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-160-			exportList->addExport(name, sym->st_value, type == STT_FUNC, sym->st_size);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-161-//			printf("%s: %x %d %x %x %x\n", name, sym->st_value, sym->st_size, sym->st_info, sym->st_other, sym->st_shndx);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-162-			sum++;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-163-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-164-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-165-//	printf("%d symbols\n", sum);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-166-}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-167-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-168-void parseSysDef(char* str, ExportList* exportList) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-169-	char* ptr = str;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-170-	char* token = NULL;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-171-	while ((token = strtok(ptr, ";")) != NULL) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-172-		ptr = NULL;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-173-		char* name = token;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp-174-		char* delim = strchr(name, ',');
+--
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-214-		if (sym->st_value) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-215-			// Does not occur?
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-216-		} else {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-217-			Elf32_Word value;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-218-			char* dllname = parseNameValue(name, &value);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-219-			if (rel->r_offset >= header->codeBase && rel->r_offset < header->codeBase + header->codeSize) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-220-				if (type == R_ARM_ABS32) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-221-					fixImportRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, value);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-222-					importList.addImport(dllname, rel->r_offset - header->codeBase);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-223-				} else if (type == R_ARM_RABS22) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp:224:					value = fixRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, 0);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp:225:					relocationList.addRelocation(rel->r_offset - header->codeBase, value);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-226-				} else {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-227-				}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-228-			} else if (rel->r_offset >= header->dataBase && rel->r_offset < header->dataBase + header->dataSize + header->bssSize) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp:229:				value = fixRelocation(rel->r_offset - header->dataBase + header->dataOffset, out, 0);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp:230:				dataRelocationList.addRelocation(rel->r_offset - header->dataBase, value);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-231-			}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-232-			free(dllname);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-233-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-234-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-235-	freeElfData(data);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-236-	freeElfData(symtabData);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-237-	freeElfData(strtabData);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-238-	freeElfData(relData);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-239-}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-240-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-241-int parseOptions(char** argv, int argc, E32ImageHeader* header, E32ImageHeaderComp* headerComp, E32ImageHeaderV* headerV, int* dlldata, const char** elfinput, const char** output, int* dumpFlags, bool* headersModified) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-242-	for (int i = 1; i < argc; i++) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-243-		if (!strcmp(argv[i], "-sid")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-244-			headerV->secureId = strtoul(argv[i + 1], NULL, 0);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-245-			i++;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-246-		} else if (!strcmp(argv[i], "-uid1")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-247-			header->uid1 = strtoul(argv[i + 1], NULL, 0);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-248-			i++;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-249-		} else if (!strcmp(argv[i], "-uid2")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-250-			header->uid2 = strtoul(argv[i + 1], NULL, 0);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-251-			i++;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-252-		} else if (!strcmp(argv[i], "-uid3")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-253-			header->uid3 = strtoul(argv[i + 1], NULL, 0);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-254-			i++;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-255-		} else if (!strcmp(argv[i], "-vid")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-256-			headerV->vendorId = strtoul(argv[i + 1], NULL, 0);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-257-			i++;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-258-		} else if (!strcmp(argv[i], "-capability")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-259-			getCapabilities(argv[i + 1], headerV->caps);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-260-			i++;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-261-		} else if (!strcmp(argv[i], "-fpu")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-262-			if (!strcmp(argv[i + 1], "softvfp")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-263-				header->flags = (header->flags & ~KImageHWFloatMask);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-264-			} else if (!strcmp(argv[i + 1], "vfpv2")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-265-				header->flags = (header->flags & ~KImageHWFloatMask) | KImageHWFloat_VFPv2;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-266-			} else {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-267-				fprintf(stderr, "Unknown argument for parameter fpu: %s\n", argv[i + 1]);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-268-				return 1;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-269-			}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-270-			i++;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-271-		} else if (!strcmp(argv[i], "-heap")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-272-			if (i + 2 < argc) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-273-				header->heapSizeMin = strtoul(argv[i + 1], NULL, 0);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-274-				header->heapSizeMax = strtoul(argv[i + 2], NULL, 0);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-275-				i += 2;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-276-			} else {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-277-				fprintf(stderr, "Not enough arguments for -heap\n");
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-278-				return 1;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-279-			}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-280-		} else if (!strcmp(argv[i], "-stack")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-281-			header->stackSize = strtoul(argv[i + 1], NULL, 0);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-282-			i++;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-283-		} else if (!strcmp(argv[i], "-nocompress")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-284-			header->compressionType = 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-285-		} else if (!strcmp(argv[i], "-compress")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-286-			header->compressionType = KUidCompressionDeflate;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-287-		} else if (!strcmp(argv[i], "-nocall") || !strcmp(argv[i], "-nocallentrypoint")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-288-			header->flags |= KImageNoCallEntryPoint;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-289-		} else if (!strcmp(argv[i], "-call") || !strcmp(argv[i], "-callentrypoint")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-290-			header->flags &= ~KImageNoCallEntryPoint;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-291-		} else if (!strcmp(argv[i], "-fixed")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-292-		} else if (!strcmp(argv[i], "-allowdlldata")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-293-			*dlldata = 1;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-294-		} else if (!strcmp(argv[i], "-version")) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp-295-			int major = 10, minor = 0;
+--
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-134-}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-135-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-136-void fixImportRelocation(uint32_t offset, FILE* out, const char* symbol, const char* lib, std::vector<const char*> libpath) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-137-	for (std::vector<const char*>::iterator it = libpath.begin(); it != libpath.end(); it++) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-138-		if (fixImportRelocation(offset, out, symbol, lib, *it))
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-139-			return;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-140-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-141-	printf("file not found %s\n", lib);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-142-}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-143-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp:144:uint32_t fixRelocation(uint32_t offset, FILE* out, uint32_t value) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-145-	fseek(out, offset, SEEK_SET);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-146-	uint8_t origBuf[4];
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-147-	fread(origBuf, 1, sizeof(origBuf), out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-148-	uint32_t orig = origBuf[0] | (origBuf[1]<<8) | (origBuf[2]<<16) | (origBuf[3]<<24);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-149-	value += orig;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-150-	fseek(out, offset, SEEK_SET);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-151-	writeUint32(value, out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-152-	return value;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-153-}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-154-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-155-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-156-void ImportList::write(FILE* out, bool doSort, bool padsize) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-157-	if (doSort)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-158-		sort(libraries.begin(), libraries.end(), Library::compare);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-159-	uint32_t size = 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-160-	size += 4;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-161-	for (unsigned int i = 0; i < libraries.size(); i++) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-162-		size += 8;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-163-		size += libraries[i]->addresses.size()*4;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-164-//		printf("%d imports for lib %s\n", libraries[i]->addresses.size(), libraries[i]->name);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-165-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-166-	for (unsigned int i = 0; i < libraries.size(); i++) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-167-		libraries[i]->offset = size;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-168-		size += strlen(libraries[i]->name) + 1;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-169-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-170-	uint32_t padding = (size & 3) ? (4 - (size & 3)) : 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-171-	if (padsize)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-172-		size += padding;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-173-	writeUint32(size, out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-174-	for (unsigned int i = 0; i < libraries.size(); i++) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-175-		writeUint32(libraries[i]->offset, out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-176-		writeUint32(libraries[i]->addresses.size(), out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-177-		for (unsigned int j = 0; j < libraries[i]->addresses.size(); j++)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-178-			writeUint32(libraries[i]->addresses[j], out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-179-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-180-	for (unsigned int i = 0; i < libraries.size(); i++)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-181-		fwrite(libraries[i]->name, 1, strlen(libraries[i]->name)+1, out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-182-	for (unsigned int i = 0; i < padding; i++)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-183-		writeUint8(0, out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-184-}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-185-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-186-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-187-void RelocationList::writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-188-	vector<Relocation>& relocations = sublists[prefix];
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-189-	sort(relocations.begin(), relocations.end());
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-190-	uint32_t relocPadding;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-191-	uint32_t relocSize = sublistSize(prefix, &relocPadding);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-192-	writeUint32(prefix, out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-193-	writeUint32(relocSize, out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-194-	for (unsigned int i = 0; i < relocations.size(); i++) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-195-		uint16_t reloc = relocations[i].offset;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-196-		uint32_t addr = relocations[i].value;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-197-		if (addr >= header->codeBase && addr <= header->codeBase + header->codeSize) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-198-			reloc |= KTextRelocType;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-199-		} else if (addr >= header->dataBase && addr <= header->dataBase + header->dataSize + header->bssSize) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-200-			reloc |= KDataRelocType;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-201-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-202-		writeUint16(reloc, out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-203-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-204-	for (unsigned int i = 0; i < relocPadding; i++)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-205-		writeUint8(0, out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-206-}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-207-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-208-void RelocationList::write(FILE* out, E32ImageHeader* header) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-209-	uint32_t size = 0;
+--
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-245-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-246-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-247-	return missing;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-248-}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-249-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-250-void ExportList::write(FILE* out, E32ImageHeader* header, RelocationList* relocations) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-251-	writeUint32(exports.size(), out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-252-	for (unsigned int i = 0; i < exports.size(); i++) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-253-		uint32_t addr = ftell(out) - header->codeOffset;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-254-		writeUint32(exports[i]->address, out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp:255:		relocations->addRelocation(addr, exports[i]->address);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-256-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-257-}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-258-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-259-void ExportList::writeDef(const char* filename) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-260-	FILE* out = fopen(filename, "w");
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-261-	fprintf(out, "EXPORTS\r\n");
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-262-	for (unsigned int i = 0; i < exports.size(); i++) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-263-		if (i == presetOrdinals)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-264-			fprintf(out, "; NEW:\r\n");
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-265-		if (exports[i]->address == 0)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-266-			fprintf(out, "; MISSING:");
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-267-		if (epocVersion <= EPOC_VERSION_9_1) { // S60 3.0 style
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-268-			fprintf(out, "\t%s @ %d NONAME ; %s\r\n", exports[i]->name, i+1, exports[i]->code ? "CODE" : "DATA");
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-269-		} else { // S60 3.1 and onwards
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-270-			if (exports[i]->code)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-271-				fprintf(out, "\t%s @ %d NONAME\r\n", exports[i]->name, i+1);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-272-			else
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-273-				fprintf(out, "\t%s @ %d NONAME DATA %d\r\n", exports[i]->name, i+1, exports[i]->size);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-274-		}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-275-	}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-276-	fprintf(out, "\r\n");
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-277-	fclose(out);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-278-}
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-279-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-280-
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-281-void ExportList::writeDso(const char* filename, const char* soname) {
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-282-	const char* sep = strrchr(filename, '/');
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-283-	const char* basename = filename;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-284-	if (sep)
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-285-		basename = sep + 1;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-286-	int fd = open(filename, O_RDWR | O_TRUNC | O_CREAT, 0666);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-287-	Elf* elf = elf_begin(fd, ELF_C_WRITE, NULL);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-288-	Elf32_Ehdr* ehdr = elf32_newehdr(elf);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-289-	uint8_t ident[] = { ELFMAG0, ELFMAG1, ELFMAG2, ELFMAG3, ELFCLASS32, ELFDATA2LSB, EV_CURRENT, ELFOSABI_NONE, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-290-	memcpy(ehdr->e_ident, ident, sizeof(ident));
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-291-	ehdr->e_type = ET_DYN;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-292-	ehdr->e_machine = EM_ARM;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-293-	ehdr->e_version = EV_CURRENT;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-294-	ehdr->e_entry = 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-295-	ehdr->e_flags = EF_ARM_INTERWORK | 0x4000000;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-296-	Elf32_Phdr* phdr = elf32_newphdr(elf, 2);
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-297-	Elf32_Phdr* phdrOrig = phdr;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-298-/*
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-299-	phdr->p_type = PT_LOAD;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-300-	phdr->p_offset = 0x19c;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-301-	phdr->p_vaddr = 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-302-	phdr->p_paddr = 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-303-	phdr->p_filesz = 0x6c;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-304-	phdr->p_memsz = 0x6c;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-305-	phdr->p_flags = PF_X;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-306-	phdr->p_align = 0x4;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-307-	phdr++;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-308-	phdr->p_type = PT_DYNAMIC;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-309-	phdr->p_offset = 0x208;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-310-	phdr->p_vaddr = 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-311-	phdr->p_paddr = 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-312-	phdr->p_filesz = 0x50;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-313-	phdr->p_memsz = 0;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-314-	phdr->p_flags = PF_R;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-315-	phdr->p_align = 0x4;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-316-*/
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-317-	OrdinalArray ordinalArray;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-318-	DynArray dynArray;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-319-	HashArray hashArray;
+/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/reloc.cpp-320-	VerdefArray verdefArray;
