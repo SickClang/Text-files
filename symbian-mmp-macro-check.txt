@@ -1,0 +1,163 @@
+=== MMP MACRO HANDLING ===
+Sun Nov 29 17:52:53 CET 2026
+
+=== MACROLIST IMPLEMENTATION ===
+
+=== MACRO PARSING AND STORAGE ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:251:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:252:	push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:362:	PrintList("\" -D\$_\"", @MacroList);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:369:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:394:		my @ml = &main::MacroList($_);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:135:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:136:	push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:366:		"CCDEFS = \$(COMPILER_DEFINES) "
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:369:	PrintList("\" -D\$_\"", @MacroList);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:391:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:419:		my @ml = &main::MacroList($_);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:129:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:130:	push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:225:	foreach(@MacroList) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:231:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:258:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:42:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:94:	foreach(@MacroList) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:103:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:115:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:125:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:273:	foreach(@MacroList) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:279:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:306:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:55:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:108:	foreach(@MacroList) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:114:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:136:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_tools.pm:65:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_tools.pm:169:	foreach(@MacroList) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_tools.pm:175:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_tools.pm:196:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:140:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:141:	push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:263:	foreach(@MacroList) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:269:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:307:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:91:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:92:	push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:202:	foreach(@MacroList) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:213:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:275:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm:64:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm:131:	foreach(@MacroList) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm:137:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm:172:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:11:@EXPORT = qw(Variant_GetMacroList Variant_GetMacroHRHFile);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:86:sub Variant_GetMacroList{
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1543:			my @hrhMacros = &Variant_GetMacroList;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1554:	my @MacroList;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1556:	@MacroList = &main::MacroList();			
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1558:	push @MacroList, "__${Plat}__" if ($Plat ne $ABI);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1559:	push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__" if ($Plat eq "WINSCW");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1560:	push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__" if (($Plat eq "ARMV5") || ($Plat eq "ARMV5_ABIV2") || ($Plat eq "GCCE") || $IsPlatCustomization);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1570:	#	push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1571:		push @MacroList, '__PRODUCT_INCLUDE__=\\"'.&main::Path_Split('File',$VariantFile).'\\"' if $VariantFile;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1574:	foreach (@MacroList)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:3145:		foreach (@MacroList)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_vc6.pm:309:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_vc6.pm:310:	push @MacroList, "__SUPPORT_CPP_EXCEPTIONS__";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_vc6.pm:500:	foreach (@MacroList) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makhelp.pm:107:MACRO                  [user-defined_macros]
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/mmp.pm:925:		if (/^MACRO$/o) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/prepfile.pm:40:# a filehandle.  Any other arguments are assumed to be MACROS and are defined for preprocessing.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:244:		my @macros = &Variant_GetMacroList;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/date/manip.pm:5668:  #$$hash{" -"}= "\xaf";   #   MACRON   (narrow bar)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/e32variant.pm:10:our @EXPORT = qw(Variant_GetMacroList Variant_GetMacroHRHFile);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/e32variant.pm:33:sub Variant_GetMacroList {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/exportinfo.pm:218:    my $macros = join(' ', map('-D'.$_, Variant_GetMacroList()));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sourceinfo.pm:26:    my @macros = Symbian::E32Variant::Variant_GetMacroList();
+
+=== GCCE FLAG GENERATION ===
+	$IncPath =~ s/\\/\//g;
+	return "-include $IncPath\/GCCE\/GCCE.h";
+}
+
+sub GetToolChainPrefixFile {
+	my $IncPath = &main::Path_Chop(&main::EPOCIncPath);
+	return "$IncPath\/GCCE\/GCCE.h";
+}
+
+sub SelectLangOptions {
+	my ($Ext) = @_;
+	$preinclude = &GetToolChainPreInclude;
+	if ($Ext=~/^.cpp$/) {
+		return " -x c++ $preinclude ";
+	}
+	if ($Ext=~/^.cia$/) {
+		return " -x c++ -S -Wa,-adln ";
+	}
+	if ($Ext=~/^.c$/) {
+		return " -x c $preinclude ";
+	}
+	return '';
+}
+
+sub ArchiveObjectOption {
+# Alas! Couldn't find a way to say the object within the archive
+		"\n",
+		"\n"
+	);
+
+	&main::Output(
+		"GCCFLAGS=$PlatOpt{Gcc} \\\n",
+		"\t\t-pipe -c -nostdinc -Wall -Wno-ctor-dtor-privacy -Wno-unknown-pragmas $WarningLevel\n",
+		"\n"
+	);
+
+	&main::Output(
+		"GCCDEFS ="
+	);
+	foreach(@MacroList) {
+		&main::Output(
+			" -D$_"
+		);
+	}
+	&main::Output(
+		" \$(USERDEFS)\n",
+		"\n"
+	);
+
+	foreach (@BldList) {
+		&main::Output(
+			"GCC$_ = ${GccPrefix}gcc"
+		);
+		if (/REL$/o) {
+			&main::Output(
+				      ' -s -fomit-frame-pointer ',
+				      $PlatOpt{Optimize}
+			);
+		}
+		elsif (/DEB$/o) {
+			&main::Output(
+				' -g'
+			);
+			unless (&main::SrcDbg) {
+			    &main::Output(
+			    	' ', $PlatOpt{Optimize}
+			    );
+			}
+		}
+		&main::Output(
+			' $(GCCFLAGS)'
+		);
+		foreach (&main::MacroList($_)) {
+			&main::Output(
+				" -D$_"
+			);
+		}
+		&main::Output(
+			" \$(GCCDEFS)\n"
+		);
+	}
+	&main::Output(
+
+=== END ===
+Sun Nov 29 17:52:53 CET 2026
