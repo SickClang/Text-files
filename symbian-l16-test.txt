@@ -1,0 +1,23 @@
+=== SYMBIAN L16 TEST ===
+Sun Nov 29 17:44:28 CET 2026
+
+=== COMPILE ===
+/data/data/com.termux/files/usr/tmp/l16_test.cpp: In function `void TestPanicUnicode()':
+/data/data/com.termux/files/usr/tmp/l16_test.cpp:10: error: no matching function for call to `User::Panic(TPtrC16, const TInt&)'
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h:4437: note: candidates are: static void User::Panic(const TDesC&, TInt)
+COMPILE_EXIT=1
+
+=== UNDEFINED DEMANGLED SYMBOLS ===
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-nm: '/data/data/com.termux/files/usr/tmp/l16_test.o': No such file
+
+=== UNDEFINED RAW SYMBOLS ===
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-nm: '/data/data/com.termux/files/usr/tmp/l16_test.o': No such file
+
+=== EXPECTED EUSER SYMBOL ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-650.o:0000000000000000 T User::Panic(TDesC16 const&, int)
+
+=== OBJECT FORMAT ===
+/data/data/com.termux/files/usr/tmp/l16_test.o: cannot open `/data/data/com.termux/files/usr/tmp/l16_test.o' (No such file or directory)
+
+=== END ===
+Sun Nov 29 17:44:28 CET 2026
