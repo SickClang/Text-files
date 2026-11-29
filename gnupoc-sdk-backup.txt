@@ -1,0 +1,24 @@
+BACKUP SDK GnuPoc
+Data: Sun Nov 29 19:49:02 CET 2026
+SDK: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32
+
+Dimensioni originali:
+112M	/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools
+18M	/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include
+
+Spazio disponibile:
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-75 106G  99G  6.2G  95% /data/user/0
+
+Creazione archivio...
+ARCHIVIO_CREATO=SI
+Percorso: /data/data/com.termux/files/home/gnupoc-sdk-backups/gnupoc-tools-include-20261129-194902.tar.gz
+Dimensione:
+-rw-------. 1 u0_a747 u0_a747 91M Nov 29 19:49 /data/data/com.termux/files/home/gnupoc-sdk-backups/gnupoc-tools-include-20261129-194902.tar.gz
+
+Verifica integrità archivio:
+ARCHIVIO_LEGGIBILE=SI
+Elementi archiviati: 2452
+
+SHA256:
+82c10e8cea381203dd29b76fd1c3658dbc7f05182c9559004cdcc966d61d3e51  /data/data/com.termux/files/home/gnupoc-sdk-backups/gnupoc-tools-include-20261129-194902.tar.gz
