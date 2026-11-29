@@ -1,0 +1,36 @@
+GNUPOC EXAMPLES INSTALL
+Data: Sun Nov 29 20:35:56 CET 2026
+
+=== PRELIMINARI ===
+SDK: /data/data/com.termux/files/home/symbian-sdks/S60_30
+Archivio: /data/data/com.termux/files/home/downloads/S60-SDK-0616-3.0-mr.3.749.zip
+Script GnuPoc: /data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/sdks
+Preliminari OK.
+
+=== ESTRAZIONE Examples.zip ===
+Estrazione archivio interno: 0
+Estrazione esempi: 0
+
+=== NORMALIZZAZIONE S60EX ===
+FIXINCLUDE_S60EX=0
+FIXEXAMPLES_S60EX=0
+LOWERCASE_S60EX=0
+
+=== NORMALIZZAZIONE EXAMPLES ===
+FIXINCLUDE_EXAMPLES=0
+FIXEXAMPLES_EXAMPLES=0
+LOWERCASE_EXAMPLES=0
+
+=== HELLOWORLDBASIC ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/bld.inf
+/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/helloworldbasic.mmp
+
+=== VERIFICA FILE ===
+PRESENTE: /data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/bld.inf
+PRESENTE: /data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/helloworldbasic.mmp
+
+=== DIMENSIONI ===
+41M	/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex
+2.9M	/data/data/com.termux/files/home/symbian-sdks/S60_30/examples
+
+FINE OPERAZIONE
