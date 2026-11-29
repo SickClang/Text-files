@@ -1,0 +1,481 @@
+=== PATHUTL AND GCCE CONFIGURATION CHECK ===
+Sun Nov 29 19:12:55 CET 2026
+
+=== PATHUTL.PM ===
+nl: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/Pathutl.pm: No such file or directory
+
+=== MODLOAD.PM ===
+nl: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/Modload.pm: No such file or directory
+
+=== E32PLAT.PM PLATFORM DISCOVERY ===
+grep: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/E32Plat.pm: No such file or directory
+
+=== GCCE CONFIGURATION ===
+     1	# GCCE.mk
+     2	#
+     3	# Copyright (c) 1997-2005 Symbian Software Ltd.  All rights reserved.
+     4	#
+     5	
+     6	# This file provides the definition of variables that are used by the component specific makefile
+     7	# This is for the BPABI (Base Platform ABI) platform using the GCCE compiler.
+     8	
+     9	#---------------
+    10	# Path Settings
+    11	#---------------
+    12	
+    13	# Compiler Installation Location
+    14	CC_INSTALL_PATH=
+    15	
+    16	#----------------------------------
+    17	# Programs used from the ToolChain
+    18	#----------------------------------
+    19	
+    20	# C++ Compiler
+    21	CC=arm-none-symbianelf-g++
+    22	
+    23	# Linker
+    24	LD=arm-none-symbianelf-ld
+    25	
+    26	# Assembler
+    27	ASM=arm-none-symbianelf-as
+    28	
+    29	# Archiver
+    30	AR=arm-none-symbianelf-ar
+    31	ARCHIVER=$(AR)
+    32	
+    33	# Translator to translate the GCC inline assembler code
+    34	TRANASM=tranasm
+    35	
+    36	
+    37	#------------------
+    38	# Compiler Options
+    39	#------------------
+    40	
+    41	#-------------------
+    42	# Debug Mode Options
+    43	#-------------------
+    44	
+    45	# Optimization Level in DEBUG mode
+    46	DEBUG_OPTIMISATION=
+    47	
+    48	# Option to produce debug information
+    49	DEBUG_OPTION=-g
+    50	
+    51	# Option to ensure that the debug format is of DWARF3 format
+    52	DEBUG_FORMAT=
+    53	
+    54	# Specific compiler options for a UDEB build
+    55	SYMBIAN_UDEB_CCFLAGS= $(DEBUG_OPTION) $(DEBUG_FORMAT) $(DEBUG_OPTIMISATION)
+    56	
+    57	#-------------------------
+    58	# Target Processor Options 
+    59	#-------------------------
+    60	
+    61	# Option to select the appropriate target processor
+    62	TARGET_ARCH_OPTION=-march=armv5t
+    63	
+    64	# Option to generate the approproate ARM instruction set.
+    65	ARM_INSTRUCTION_SET=
+    66	
+    67	# Option to generate the approproate thumb instruction set.
+    68	THUMB_INSTRUCTION_SET=
+    69	
+    70	# Compiler define for thumb instruction set
+    71	COMPILER_THUMB_DEFINES=
+    72	
+    73	# Compiler define for interwork
+    74	COMPILER_INTERWORK_DEFINES=
+    75	
+    76	# Option to specify the floating point conformance. 
+    77	FPMODE_OPTION=
+    78	
+    79	# Compiler option to select softvfp mode
+    80	SOFTVFPMODE_OPTION=-msoft-float
+    81	
+    82	# Compiler option to select hardware floating point unit
+    83	VFP2MODE_OPTION=
+    84	
+    85	# Option to force all enumerations to be stored in as integers. 
+    86	ENUM_OPTION=
+    87	
+    88	#---------------------------------
+    89	# Options controlling C++ Features
+    90	#---------------------------------
+    91	
+    92	# Option for handling Virtual functions and Virtual Tables
+    93	EXPORT_VTBL_OPTION=
+    94	
+    95	# Disables unused virtual function elimination (VFE) in C++ mode. --vfe is the default
+    96	VFE_OPTION= 
+    97	
+    98	# Option to turn on exception handling
+    99	EXCEPTIONS=-fexceptions
+   100	
+   101	#-------------------------------------------------------------------------
+   102	# Options controlling the ARM Architecture Procedure Call Standard (AAPCS)
+   103	#-------------------------------------------------------------------------
+   104	
+   105	# This Option is for ARM Architecture Procedure Call Standard with the 
+   106	# qualifier to support calls between the ARM and Thumb instruction sets.
+   107	AAPCS_OPTION=-mapcs
+   108	
+   109	#-----------------------------------------------------------
+   110	# Options controlling generation of Compiler Warnings/Errors 
+   111	#-----------------------------------------------------------
+   112	
+   113	# Option to control the Compiler warnings
+   114	CC_WARNINGS_CONTROL_OPTION=-Wall -Wno-ctor-dtor-privacy -Wno-unknown-pragmas
+   115	
+   116	# Option to suppress the Compiler errors
+   117	CC_ERRORS_CONTROL_OPTION=
+   118	
+   119	# Option to modify the Compiler warnings and errors for Symbian OS
+   120	SYMBIAN_CC_MESSAGE_OPTION=$(CC_WARNINGS_CONTROL_OPTION) $(CC_ERRORS_CONTROL_OPTION)
+   121	
+   122	#-----------------
+   123	# Optional Options
+   124	#-----------------
+   125	
+   126	# Compiler option to avoid the generation of the intermediate files. (Optional)
+   127	TEMP_FILES_OPTION=-pipe
+   128	
+   129	# Library Option
+   130	OWN_LIBRARY_OPTION=
+   131	
+   132	# Option to generate the Object File
+   133	COMPILE_ONLY_OPTION=-c
+   134	
+   135	# Other additional Options to be passed to the compiler
+   136	EXTRA_CC_OPTION=
+   137	
+   138	#---------------------
+   139	# Preprocessor Options
+   140	#---------------------
+   141	
+   142	# Prefix Header File passed to the preprocessor
+   143	PREFIXFILE=$(EPOCROOT)EPOC32\INCLUDE\GCCE\GCCE.h
+   144	
+   145	# For .cpp Source files
+   146	CPP_LANG_OPTION=-x c++
+   147	
+   148	# For .c Source files
+   149	C_LANG_OPTION=-x c
+   150	
+   151	# For .cia Source files
+   152	CIA_LANG_OPTION=-x c++ -S -Wa,-adln
+   153	
+   154	#-------------------
+   155	# Assembler Options
+   156	#-------------------
+   157	
+   158	# Option to generate the Assembler instructions
+   159	ASSEMBLER_LISTING_OPTION=-S
+   160	
+   161	#------------------
+   162	# Translator Options
+   163	#------------------
+   164	
+   165	# Flags to be passed to the translator
+   166	TRANASM_FLAGS=-n -s 
+   167	
+   168	# Output option used to pass the output file name
+   169	TRANASM_OUTPUT_OPTION=-o=
+   170	
+   171	# Input option used to pass the input file name
+   172	TRANASM_INPUT_OPTION=
+   173	
+   174	#---------------------------
+   175	# Include Options and Files
+   176	#---------------------------
+   177	
+   178	# Option to specify the location of the header files
+   179	INCLUDE_OPTION=-I
+   180	
+   181	# Preinclude file for that compiler that contains all the compiler specific definitions
+   182	# required by the Symbian OS source code.
+   183	PREINCLUDE_OPTION=-include $(EPOCROOT)EPOC32/INCLUDE/GCCE/GCCE.h
+   184	
+   185	# Option to control the search for the header files. For example, if we do not want to do a search in the
+   186	# standard include directory of C++, then can restrict it by providing the appropriate option.
+   187	HEADER_FILES_CONTROL_OPTION=-nostdinc
+   188	
+   189	# Path to pick the header files from the Compiler installation directory
+   190	COMPILER_INCLUDE_PATH=$(CC_INSTALL_PATH)\lib\gcc\arm-none-symbianelf\3.4.3\include
+   191	
+   192	#---------------------
+   193	# Release Mode Options
+   194	#---------------------
+   195	
+   196	# Optimization Level in RELEASE mode
+   197	REL_OPTIMISATION=
+   198	
+   199	# Specific compiler options for a UREL build
+   200	SYMBIAN_UREL_CCFLAGS=$(REL_OPTIMISATION)
+   201	
+   202	#---------------------------------
+   203	# Symbol Attribute Setting Options
+   204	#---------------------------------
+   205	
+   206	# Option to set the visibility of runtime symbols as DEFAULT (instead of HIDDEN)
+   207	RUNTIME_SYMBOL_VISIBILITY_OPTION=
+   208	
+   209	# Option to specify the output of the toolchain
+   210	OUTPUT_OPTION=-o
+   211	
+   212	# Common compiler options for compiling programs targeted at Symbian OS
+   213	CCFLAGS=$(SYMBIAN_CC_MESSAGE_OPTION) $(EXCEPTIONS) $(TARGET_ARCH_OPTION) $(ENUM_OPTION) $(OWN_LIBRARY_OPTION) $(FPMODE_OPTION) $(EXPORT_VTBL_OPTION) $(VFE_OPTION) $(AAPCS_OPTION) $(TEMP_FILES_OPTION) $(HEADER_FILES_CONTROL_OPTION) $(COMPILE_ONLY_OPTION) $(EXTRA_CC_OPTION)
+   214	
+   215	#------------------
+   216	# Linker Options
+   217	#------------------
+   218	
+   219	#--------------------------------------------------------------
+   220	# Options to generate executables conforming to BPABI standards
+   221	#--------------------------------------------------------------
+   222	
+   223	# Option to generate an executable conforming to the Base Platform ABI for the ARM Architecture
+   224	BPABI_OPTION=
+   225	
+   226	# The `R_ARM_TARGET1' relocation is typically used for entries in the `.init_array' section. It is
+   227	# interpreted as either `R_ARM_REL32' or `R_ARM_ABS32', depending on the target. The following option
+   228	# override the default export relocations.
+   229	TARGET_RELOCATION_OPTION=--target1-abs
+   230	
+   231	#-------------------------------------
+   232	# Options to specify the output format
+   233	#-------------------------------------
+   234	
+   235	# Option to create a relocatable ELF image. A relocatable image has a dynamic segment that contains 
+   236	# relocations that can be used to relocate the image post link-time.
+   237	RELOCATABLE_IMAGE_OPTION=
+   238	
+   239	# Option to create an ELF shared object.
+   240	SHARED_OBJECT_OPTION=-shared
+
+=== ARMV5 ABI V2 CONFIGURATION ===
+     1	# ARMV5_ABIV2.mk
+     2	#
+     3	# Copyright (c) 1997-2005 Symbian Software Ltd.  All rights reserved.
+     4	#
+     5	
+     6	# This file provides the definition of variables that are used by the component specific makefile
+     7	# This is for the BPABI (Base Platform ABI) platform using the RVCT 2.2 compiler.
+     8	
+     9	#---------------
+    10	# Path Settings
+    11	#---------------
+    12	
+    13	# Compiler Installation Location
+    14	CC_INSTALL_PATH=
+    15	
+    16	#----------------------------------
+    17	# Programs used from the ToolChain
+    18	#----------------------------------
+    19	
+    20	# C++ Compiler
+    21	CC=armcc
+    22	
+    23	# Linker
+    24	LD=armlink
+    25	
+    26	# Assembler
+    27	ASM=armasm
+    28	
+    29	# Archiver
+    30	AR=armar
+    31	
+    32	# Translator to translate the GCC inline assembler code
+    33	TRANASM=tranasm
+    34	
+    35	
+    36	#------------------
+    37	# Compiler Options
+    38	#------------------
+    39	
+    40	#-------------------
+    41	# Debug Mode Options
+    42	#-------------------
+    43	
+    44	# Optimization Level in DEBUG mode
+    45	DEBUG_OPTIMISATION=-O0
+    46	
+    47	# Option to produce debug information
+    48	DEBUG_OPTION=-g
+    49	
+    50	# Option to ensure that the debug format is of DWARF3 format
+    51	DEBUG_FORMAT=--dwarf3
+    52	
+    53	# Specific compiler options for a UDEB build
+    54	SYMBIAN_UDEB_CCFLAGS=$(DEBUG_OPTION) $(DEBUG_FORMAT) $(DEBUG_OPTIMISATION)
+    55	
+    56	#-------------------------
+    57	# Target Processor Options 
+    58	#-------------------------
+    59	
+    60	# Option to select the appropriate target processor
+    61	TARGET_ARCH_OPTION=--cpu 5T 
+    62	
+    63	# Option to generate the approproate ARM instruction set.
+    64	ARM_INSTRUCTION_SET=--arm
+    65	
+    66	# Option to generate the approproate thumb instruction set.
+    67	THUMB_INSTRUCTION_SET=--thumb
+    68	
+    69	# Compiler define for thumb instruction set
+    70	COMPILER_THUMB_DEFINES=-D__MARM_THUMB__
+    71	
+    72	# Compiler define for interwork
+    73	COMPILER_INTERWORK_DEFINES=-D__MARM_INTERWORK__
+    74	
+    75	# Option to specify the floating point conformance. 
+    76	FPMODE_OPTION=--fpmode ieee_no_fenv
+    77	
+    78	# Compiler option to select softvfp mode
+    79	SOFTVFPMODE_OPTION=--fpu softvfp
+    80	
+    81	# Compiler option to select hardware floating point unit
+    82	VFP2MODE_OPTION=--fpu vfpv2
+    83	
+    84	# Option to force all enumerations to be stored in as integers. 
+    85	ENUM_OPTION=--enum_is_int
+    86	
+    87	#---------------------------------
+    88	# Options controlling C++ Features
+    89	#---------------------------------
+    90	
+    91	# Option for handling Virtual functions and Virtual Tables
+    92	EXPORT_VTBL_OPTION=--export_all_vtbl
+    93	
+    94	# Disables unused virtual function elimination (VFE) in C++ mode. --vfe is the default
+    95	VFE_OPTION=--no_vfe
+    96	
+    97	# Option to turn on exception handling
+    98	EXCEPTIONS=--exceptions --exceptions_unwind
+    99	
+   100	#-------------------------------------------------------------------------
+   101	# Options controlling the ARM Architecture Procedure Call Standard (AAPCS)
+   102	#-------------------------------------------------------------------------
+   103	
+   104	# This Option is for ARM Architecture Procedure Call Standard with the 
+   105	# qualifier to support calls between the ARM and Thumb instruction sets.
+   106	AAPCS_OPTION=--apcs /inter
+   107	
+   108	#-----------------------------------------------------------
+   109	# Options controlling generation of Compiler Warnings/Errors 
+   110	#-----------------------------------------------------------
+   111	
+   112	# Option to control the Compiler warnings
+   113	CC_WARNINGS_CONTROL_OPTION=--diag_suppress 161,611,654,997,1152,1300,1464,1488,6318
+   114	
+   115	# Option to suppress the Compiler errors
+   116	CC_ERRORS_CONTROL_OPTION=--diag_error 1267
+   117	
+   118	# Option to modify the Compiler warnings and errors for Symbian OS
+   119	SYMBIAN_CC_MESSAGE_OPTION=$(CC_WARNINGS_CONTROL_OPTION) $(CC_ERRORS_CONTROL_OPTION)
+   120	
+   121	#-----------------
+   122	# Optional Options
+   123	#-----------------
+   124	
+   125	# Compiler option to avoid the generation of the intermediate files. (Optional)
+   126	TEMP_FILES_OPTION=
+   127	
+   128	# Library Option
+   129	OWN_LIBRARY_OPTION=-Ono_known_library
+   130	
+   131	# Option to generate the Object File
+   132	COMPILE_ONLY_OPTION=-c
+   133	
+   134	# Other additional Options to be passed to the compiler
+   135	EXTRA_CC_OPTION=
+   136	
+   137	#---------------------
+   138	# Preprocessor Options
+   139	#---------------------
+   140	
+   141	# Prefix Header File passed to the preprocessor
+   142	PREFIXFILE=$(EPOCROOT)EPOC32\INCLUDE\RVCT2_2\RVCT2_2.h
+   143	
+   144	# For .cpp Source files
+   145	CPP_LANG_OPTION=--cpp
+   146	
+   147	# For .c Source files
+   148	C_LANG_OPTION=--cpp
+   149	
+   150	# For .cia Source files
+   151	CIA_LANG_OPTION=--cpp
+   152	
+   153	#-------------------
+   154	# Assembler Options
+   155	#-------------------
+   156	
+   157	# Option to generate the Assembler instructions
+   158	ASSEMBLER_LISTING_OPTION=-S
+   159	
+   160	#------------------
+   161	# Translator Options
+   162	#------------------
+   163	
+   164	# Flags to be passed to the translator
+   165	TRANASM_FLAGS=-n -s 
+   166	
+   167	# Output option used to pass the output file name
+   168	TRANASM_OUTPUT_OPTION=-o=
+   169	
+   170	# Input option used to pass the input file name
+   171	TRANASM_INPUT_OPTION=
+   172	
+   173	#---------------------------
+   174	# Include Options and Files
+   175	#---------------------------
+   176	
+   177	# Option to specify the location of the header files
+   178	INCLUDE_OPTION=-J
+   179	
+   180	# Preinclude file for that compiler that contains all the compiler specific definitions
+   181	# required by the Symbian OS source code.
+   182	PREINCLUDE_OPTION=--preinclude $(EPOCROOT)EPOC32\INCLUDE\RVCT2_2\RVCT2_2.h
+   183	
+   184	# Option to control the search for the header files. For example, if we do not want to do a search in the
+   185	# standard include directory of C++, then can restrict it by providing the appropriate option.
+   186	HEADER_FILES_CONTROL_OPTION=
+   187	
+   188	# Path to pick the header files from the Compiler installation directory
+   189	COMPILER_INCLUDE_PATH=
+   190	
+   191	#---------------------
+   192	# Release Mode Options
+   193	#---------------------
+   194	
+   195	# Optimization Level in RELEASE mode
+   196	REL_OPTIMISATION=-O2
+   197	
+   198	# Specific compiler options for a UREL build
+   199	SYMBIAN_UREL_CCFLAGS=$(REL_OPTIMISATION)
+   200	
+
+=== CONFIGURATION FILES ===
+total 56
+drwx------.  2 u0_a747 u0_a747  3488 Nov 29 04:10 .
+drwx------. 20 u0_a747 u0_a747 20480 Nov 29 04:10 ..
+-rw-------.  1 u0_a747 u0_a747 13190 Nov 29 04:10 armv5_abiv2.mk
+-rw-------.  1 u0_a747 u0_a747   479 Nov 29 04:10 extractvars.make
+-rw-------.  1 u0_a747 u0_a747 13128 Nov 29 04:10 gcce.mk
+
+=== CASE-SENSITIVE PATH TEST ===
+EXISTS: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools
+MISSING: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/TOOLS
+EXISTS: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include
+MISSING: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/INCLUDE
+EXISTS: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release
+MISSING: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/RELEASE
+
+=== TERMUX SHELL SET TEST ===
+SET_EXIT=0
+
+=== PERL VERSION ===
+
+This is perl 5, version 44, subversion 0 (v5.44.0) built for aarch64-android
+
+
+=== END ===
