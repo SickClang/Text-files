@@ -1,0 +1,179 @@
+=== MMP UNICODE PARSER ===
+Sun Nov 29 17:54:19 CET 2026
+
+=== MMP MACRO PARSER ===
+		}
+		if (/^LINKAS$/o) {
+			if ($LinkAs) {
+				push @MmpWarn, "$CurFile($LineNum) : Attempt to redefine LINKAS\n";
+				next LINE;
+			}
+			if ($LinkAs=shift @$Line) {
+				next LINE;
+			}
+			push @MmpWarn, "$CurFile($LineNum) : No name specified for keyword LINKAS\n";
+			next LINE;
+		}
+		if (/^EXPORTLIBRARY$/o) {
+			if ($NoExportLibrary) {
+				push @MmpDie, "$CurFile($LineNum) : Can't specify both EXPORTLIBRARY and NOEXPORTLIBRARY\n";
+				next LINE;
+			}
+			if ($ExportLibrary) {
+				push @MmpWarn, "$CurFile($LineNum) : Attempt to redefine EXPORTLIBRARY\n";
+				next LINE;
+			}
+			if ($ExportLibrary=&Path_Split('Base',shift @$Line)) {
+				next LINE;
+			}
+			push @MmpWarn, "$CurFile($LineNum) : No name specified for keyword EXPORTLIBRARY\n";
+			next LINE;
+		}
+		if (/^NOEXPORTLIBRARY$/o) {
+			if ($ExportLibrary) {
+				push @MmpDie, "$CurFile($LineNum) : Can't specify both EXPORTLIBRARY and NOEXPORTLIBRARY\n";
+				next LINE;
+			}
+			$NoExportLibrary = 1;
+			next LINE;
+		}
+		if (/^MACRO$/o) {
+			if (@$Line) {
+				my $Candidate;
+				foreach $Candidate (@$Line) {
+					if ($CheckMacro{$Candidate}) {
+						push @MmpWarn, "$CurFile($LineNum) : Duplicate Macro \"$Candidate\" at line $CheckMacro{$Candidate}\n";
+						next; 
+					}
+					push @Macros, $Candidate;
+					$CheckMacro{$Candidate}="$CurFile($LineNum)";
+				}
+				next LINE;
+			}
+			next LINE; 
+		}
+		if (/^NOSTRICTDEF$/o) {
+			if ($NoStrictDef) {
+				push @MmpWarn, "$CurFile($LineNum) : NOSTRICTDEF already set\n";
+				next LINE;
+			}
+			if (@$Line) {
+				push @MmpWarn, "$CurFile($LineNum) : Keyword NOSTRICTDEF takes no arguments\n";
+			}
+			$NoStrictDef=1;
+			next LINE;
+		}
+		if (/^RAMTARGET$/o) {
+			if ($CheckRamTargets) {
+				push @MmpWarn, "$CurFile($LineNum) : RAM targets already specified at line $CheckRamTargets\n";
+				next LINE;
+			}
+
+=== MACRO STORAGE ROUTINES ===
+
+=== GCCE MODULE HEADER ===
+# CL_GCCE.PM
+#
+# Copyright (c) 1997-2005 Symbian Ltd.  All rights reserved.
+#
+
+package Cl_gcce;
+
+my %PlatToolChainHashTbl=(
+	'TOOLPREFIX'=>'arm-none-symbianelf-',
+	'COMPILER_REL'=>'arm-none-symbianelf-g++ ',
+	'COMPILER_DBG'=>'arm-none-symbianelf-g++ -g ',
+	'ENTRY'=>'--entry ',
+	'OPTIMIZE'=>'-O',
+	'INC'=>'-I ',
+	'MAP'=>'-Map ',
+	'LINKER'=>'ld ',
+	'ARCHIVER'=>' arm-none-symbianelf-ar ',
+	'DLL'=>' -shared --default-symver ',
+	'SONAME'=>'-soname ',
+	'DEBUG'=>' ',
+	'ARCHIVE_CR'=>'cr',
+	'STATIC_LIB_OPTION'=>' ',
+	'ASM' => 'arm-none-symbianelf-as ',
+	'SUPPORTS_VFPV2' => 0
+);
+
+require Exporter;
+@ISA=qw(Exporter);
+@EXPORT=qw(
+	InitToolChain
+	ComputeToolChainCompilerOpts
+	ComputeToolChainLinkerOpts
+	GetToolChainOption
+	GetLibList
+	GetRTLibList
+	IsTargetRT
+	GetToolChainAsmFileList
+	GetToolChainIncDir
+	GetToolChainPreInclude
+	GetToolChainPrefixFile
+	GetToolChainHelp_Mmp
+	SelectLangOptions
+	ArchiveObjectOption
+	EntryPointOption
+);
+
+sub GetToolChainOption($){
+
+	my $key = $_[0];
+
+	if (defined $PlatToolChainHashTbl{$key})
+	{
+		if(uc $key eq "MAP")
+		{
+			if(IsMapOptAvail() eq 0)
+			{
+				return '';
+			}
+		}
+		return $PlatToolChainHashTbl{$key};
+	}
+	else
+	{
+		print "cl_gcce.pm : $key is not defined in tool options \n";
+		return 0;
+	}
+
+}
+
+
+sub ComputeToolChainCompilerOpts{
+
+# 	my $CompilerOption = $PlatToolChainHashTbl{TOOLPREFIX} . $PlatToolChainHashTbl{COMPILER_REL};
+#	my $CompilerOption .= '-march=armv5';
+
+	my $CompilerOption = ' -march=armv5t -mthumb-interwork -mapcs';
+
+	$CompilerOption .= " -msoft-float -fexceptions -pipe -nostdinc -Wall -Wno-ctor-dtor-privacy -Wno-unknown-pragmas";
+
+#	my $WarningLevel=&main::CompilerOption("GCC");
+#	$CompilerOption .= $WarningLevel;
+	my $COption=&main::CompilerOption("GCCE");
+	if ($COption){
+		$CompilerOption .= " $COption  ";
+	} 
+	return $CompilerOption;
+
+}
+
+sub ComputeToolChainLinkerOpts{
+
+	my $Linker = $PlatToolChainHashTbl{TOOLPREFIX} . $PlatToolChainHashTbl{LINKER};
+	$Linker .= GetLibPath("-print-file-name=libsupc++.a");
+	$Linker .= GetLibPath("-print-libgcc-file-name");
+	$Linker .= " --target1-abs";
+	$Linker .= " --no-undefined -nostdlib";
+	$Linker .= " -Ttext 0x8000 -Tdata  0x400000 ";
+	return $Linker;
+
+}
+
+=== GCCE MODULE MACRO REFERENCES ===
+
+=== END ===
+Sun Nov 29 17:54:19 CET 2026
