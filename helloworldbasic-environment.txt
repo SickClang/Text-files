@@ -1,0 +1,465 @@
+=== HELLOWORLDBASIC ENVIRONMENT ===
+Sun Nov 29 19:05:15 CET 2026
+
+=== CORRECT SOURCE PATH CHECK ===
+EXPECTED: /data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/src/HelloWorldBasic.cpp
+EXACT: NO
+CASE MATCH: ['helloworldbasic.cpp']
+
+EXPECTED: /data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/src/HelloWorldBasicApplication.cpp
+EXACT: NO
+CASE MATCH: ['helloworldbasicapplication.cpp']
+
+EXPECTED: /data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/src/HelloWorldBasicAppView.cpp
+EXACT: NO
+CASE MATCH: ['helloworldbasicappview.cpp']
+
+EXPECTED: /data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/src/HelloWorldBasicAppUi.cpp
+EXACT: NO
+CASE MATCH: ['helloworldbasicappui.cpp']
+
+EXPECTED: /data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/src/HelloWorldBasicDocument.cpp
+EXACT: NO
+CASE MATCH: ['helloworldbasicdocument.cpp']
+
+
+=== SYMBIAN TOOL EXECUTABLES ===
+--- bldmake ---
+--- abld ---
+--- makmake ---
+--- rcomp ---
+--- bmconv ---
+
+=== GNUPoc WRAPPER AND TOOL DIRECTORIES ===
+drwx------.  2 u0_a747 u0_a747  3488 Nov 29 02:13 /data/data/com.termux/files/home/csl-gcc/bin
+drwx------.  2 u0_a747 u0_a747  3488 Nov 27 23:40 /data/data/com.termux/files/home/gnupoc
+drwx------.  2 u0_a747 u0_a747  3488 Nov 27 23:38 /data/data/com.termux/files/home/symbian-gcc/bin
+drwx------. 20 u0_a747 u0_a747 20480 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools
+total 16
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 abld -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 bldmake -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 bmconv -> wrapper.sh
+-rwx------. 1 u0_a747 u0_a747  70 Nov 27 23:32 cshlpcmp
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 elf2e32 -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 elftran -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 epoc -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 eshell -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 gendirective -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 genstubs -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 getexports -> wrapper.sh
+-rwx------. 1 u0_a747 u0_a747 539 Nov 27 23:32 gnupoc-common.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 makekeys -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 makesis -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 makmake -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 mifconv -> wrapper.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 rcomp -> wrapper.sh
+-rwx------. 1 u0_a747 u0_a747 145 Nov 27 23:32 sign.sh
+lrwxrwxrwx. 1 u0_a747 u0_a747  18 Nov 27 23:32 signsis -> wrapper.sh
+-rwx------. 1 u0_a747 u0_a747 332 Nov 27 23:32 wrapper.sh
+
+=== BLDMAKE SOURCE: OPTIONS AND COMMAND ===
+    55		#determine the presence of ARVCT compiler
+    56		push @DefaultPlats, 'ARMV5';
+    57	}
+    58	
+    59	# Need to add WINS and X86 if MSDEV compiler is present
+    60	# Use MSDevDir to determine the presence of the compiler
+    61	push @BaseDefaultPlats, 'WINS', 'X86' if (exists($ENV{'MSDevDir'}));
+    62	
+    63	my $variantMacroHRHFile = Variant_GetMacroHRHFile();
+    64	sub ExportDirs ($);
+    65	
+    66	# THE MAIN PROGRAM SECTION
+    67	##########################
+    68	
+    69	{
+    70		Load_SetModulePath($PerlLibPath);
+    71		Plat_Init($PerlLibPath);
+    72	
+    73	#	process the commmand-line
+    74		unless (GetOptions(\%Options, 'v', "k|keepgoing", "notest")) {
+    75			exit 1;
+    76		}
+    77		unless (@ARGV>=1) {
+    78			&Usage();
+    79		}
+    80		my $Command=uc shift @ARGV;
+    81		unless ($Command=~/^(BLDFILES|CLEAN|INF|PLAT)$/o) {
+    82			&Usage();
+    83		}
+    84		my $CLPlat=uc shift @ARGV;
+    85	
+    86		unless ($CLPlat) {
+    87			$CLPlat='ALL';
+    88		}
+    89	
+    90		if ($Command eq 'INF') {
+    91			&ShowBldInfSyntax();
+    92			exit;
+    93		}
+    94	
+    95		if ($Command eq 'PLAT') {
+    96			my @PlatList = ($CLPlat);
+    97			my $PlatName;
+    98			if ($CLPlat eq "ALL") {
+    99				@PlatList = &Plat_List();
+   100				print(
+   101					"Supported Platforms:\n",
+   102					"  @PlatList\n\n"
+   103				);
+   104			}
+   105			print(
+   106				"Macros defined for BLD.INF preprocessing of MMPFILE sections:\n"
+   107			);
+   108			foreach $PlatName (@PlatList) {
+   109				my %Plat;
+   110				eval { &Plat_GetL($PlatName, \%Plat); };
+   111				die $@ if $@;
+   112				print(
+   113					"\nPlatform $PlatName:\n",
+   114					"  @{$Plat{MmpMacros}}\n"
+   115				);
+   200	#	Create a hash to contain the 'real' names of the platforms, i.e. WINS rather than VC6
+   201		my @Plats=@RealPlats;
+   202		my %Real;
+   203		foreach (@RealPlats) { # hack to get VC6 batch files
+   204			$Real{$_}=$_;
+   205			my $AssocIDE;
+   206			my @AssocIDEs;
+   207	
+   208	#		Get the IDEs associated with a real platform. A real plat like,
+   209	#		WINSCW may have multiple associated IDEs like VC6 .NET2003 or CW IDE.
+   210			&Plat_AssocIDE($_, \@AssocIDEs);
+   211			next unless @AssocIDEs;
+   212			
+   213			push @Plats, @AssocIDEs;
+   214			foreach $AssocIDE (@AssocIDEs)
+   215			{
+   216				$Real{$AssocIDE}=$Real{$_};
+   217			}
+   218			
+   219		}
+   220		if ($Options{v}) {
+   221			print "Platforms: \"@Plats\"\n";
+   222		}
+   223	
+   224	#	check that the platform specified on the command-line is acceptable
+   225	#	and sort out a list of platforms to process
+   226		my @DoRealPlats=@RealPlats;
+   227		my @DoPlats=@Plats;
+   228	
+   229		unless (@Plats) { 
+   230	#	include the optional platform list if no platform is specified
+   231			my $OptionalPlat;
+   232			foreach $OptionalPlat (@OptionalPlats) {
+   233				unless (grep /^$OptionalPlat$/i, @DoPlats) {
+   234					push @DoPlats, $OptionalPlat;
+   235				}
+   236			}
+   237		}
+   238	
+   239		unless ($CLPlat eq 'ALL') {
+   240			unless (grep /^$CLPlat$/, @Plats) {
+   241				&FatalError("Platform $CLPlat not supported by \"${BldInfPath}BLD.INF\"\n");
+   242			}
+   243			@DoPlats=($CLPlat);
+   244			@DoRealPlats=$Real{$CLPlat};
+   245		}
+   246				
+   247	#	sort out the export directories we might need to make
+   248		my @ExportDirs=ExportDirs(\@Exports);
+   249		my @TestExportDirs=ExportDirs(\@TestExports);
+   250	
+   251	#	parse the BLD.INF file again for each platform supported by the project
+   252	#	storing the information in a big data structure
+   253		my %AllPlatData;
+   254		my %AllPlatTestData;
+   255		my $Plat;
+   256		
+   257		
+   258		if ($Options{v} and $CLPlat ne 'ALL'){
+   259			print "Reading \"${BldInfPath}BLD.INF\" for $CLPlat \n";
+   260		}
+   261	
+   262		foreach $Plat (@RealPlats) {
+   263			if ($Options{v}) {
+   264				if ($CLPlat eq 'ALL') {
+   265					print "Reading \"${BldInfPath}BLD.INF\" for $Plat\n";
+   266				}
+   267			}
+   268			my (@PlatData, @PlatTestData);
+   269			if ($CLPlat eq 'ALL') {
+   270				&ParseBldInfPlat(\@PlatData, \@PlatTestData, $Plat, $BldInfPath);
+   271			}
+   272			else {
+   273				&ParseBldInfPlat(\@PlatData, \@PlatTestData, $CLPlat, $BldInfPath);
+   274			}
+   275			$AllPlatData{$Plat}=\@PlatData;
+   276			$AllPlatTestData{$Plat}=\@PlatTestData;
+   277		}
+   278	
+   279		undef $Plat;
+   280		undef $CLPlat;
+   281		if ($Command eq 'BLDFILES') {
+   282	
+   283			# if compiling for ARMV5 then make sure version of RVCT
+   284			# installed is correct.
+   285			foreach my $plat (@DoPlats) {
+   286				my $realplat = $Real{$plat};
+   287				if ($realplat=~/^ARMV5$/) {
+   288					unless ($ArvctVersion >= 2.2) {
+   289							print "WARNING: When building for ARMV5 platform Compiler RVCT2.2 or later is required.";
+   290					}
+   291				}
+   292			}
+   293	
+   294	#		create the perl file, PLATFORM.PM, listing the platforms
+   295			if ($Options{v}) {
+   296				print "Creating \"${OutDir}PLATFORM.PM\"\n";
+   297			}
+   298			&CreatePlatformPm($OutDir, \@Plats, \@RealPlats, \%Real, \%AllPlatData, \%AllPlatTestData);
+   299	
+   300	#		create the .BAT files required to call ABLD.PL
+   301			if ($Options{v}) {
+   302				print "Creating \"${BldInfPath}ABLD.BAT\"\n";
+   303			}
+   304			&CreatePerlBat($BldInfPath);
+   305	
+   355	#------------------------------------------------------------#
+   356	##############################################################
+   357	
+   358	
+   359	# SUBROUTINE SECTION
+   360	####################
+   361	
+   362	sub Usage () {
+   363	
+   364		eval { &Load_ModuleL('E32TPVER'); };
+   365		&FatalError($@) if $@;
+   366	
+   367		print
+   368			"\n",
+   369			"BLDMAKE - Project building Utility (Build ",&E32tpver,")\n",
+   370			"\n",
+   371			"BLDMAKE {options} [<command>] [<platform>]\n",
+   372			"\n",
+   373			"<command>: (case insensitive)\n",
+   374			" BLDFILES - create build batch files\n",
+   375			" CLEAN    - remove all files bldmake creates\n",
+   376			" INF      - display basic BLD.INF syntax\n",
+   377			" PLAT     - display platform macros\n",
+   378			"\n",
+   379			"<platform>: (case insensitive)\n",
+   380			"  if not specified, defaults to \"ALL\"\n",
+   381			"\n",
+   382			"Options: (case insensitive)\n",
+   383			" -v   ->  verbose mode\n",
+   384			" -k   ->  keep going even if files are missing\n"
+   385		;
+
+=== ABLD SOURCE: MAKEFILE COMMAND ===
+    80		},
+    81		LISTING=>{
+    82			build=>1,
+    83			program=>1,
+    84			function=>'Creates assembler listing file for corresponding source file',
+    85			source=>1,	
+    86		},
+    87		MAKEFILE=>{
+    88			program=>1,
+    89			function=>'Creates makefiles or IDE workspaces',
+    90			what=>1,
+    91			savespace=>1,
+    92			instructionset=>1,
+    93	        },
+    94		REALLYCLEAN=>{
+    95			build=>1,
+    96			program=>1,
+    97			function=>'As CLEAN, but also removes exported files and makefiles',
+    98			what=>1,
+    99			subcommands=>['CLEANEXPORT', 'CLEAN', 'CLEANALL'],
+   100		},
+   101		RESOURCE=>{
+   102			build=>1,
+   103			program=>1,
+   104			function=>'Creates resource files, bitmaps and AIFs',
+   105		},
+   106	#	ROMFILE=>{
+   107	#		function=>'Under development - syntax not finalised',
+   108	#		noverbose=>1,
+   109	#		nokeepgoing=>1,
+   110	#		hidden=>1,
+   460					@Commands=grep !/^MAKEFILE$/o, @{$CommandHash{subcommands}};
+   461				}
+   462			}
+   463		}
+   464	#	implement savespace if necessary
+   465		if ($Options{savespace}) {
+   466			foreach $Command (@Commands) {
+   467				if ($Command eq 'TARGET') {
+   468					$Command='SAVESPACE';
+   469				}
+   470			}
+   471		}
+   472	
+   473	#	set up makefile call flags and macros from the options
+   474		my $KeepgoingFlag='';
+   475		my $KeepgoingMacro='';
+   476	        my $NoDependencyMacro='';
+   477		my $VerboseMacro=' VERBOSE=-s';
+   478		if ($Options{keepgoing}) {
+   479			$KeepgoingFlag=' -k';
+   480			$KeepgoingMacro=' KEEPGOING=-k';
+   481		}
+   482		if ($Options{verbose}) {
+   483			$VerboseMacro='';
+   484		}
+   485		my $RemoveMacro='';
+   486		if ($Options{remove}) {
+   487			$RemoveMacro=' EFREEZE_ALLOW_REMOVE=1';
+   488		}
+   489		if ( ($Options{savespace}) and ($Options{keepgoing}) ){
+   490			$NoDependencyMacro=' NO_DEPENDENCIES=-nd';
+   491		}
+   492	
+   493	    my $AbldFlagsMacro="";
+   494	    $AbldFlagsMacro=" ABLD_FLAGS=\"-iarm\""   if (uc $Options{instructionset} eq "ARM"); 
+   495	    $AbldFlagsMacro=" ABLD_FLAGS=\"-ithumb\"" if (uc $Options{instructionset} eq "THUMB");
+   496	
+   497	#	set up a list of make calls
+   498		my @Calls;
+   499	
+   500	#	handle the exports related calls first
+   501		if (($Command)=grep /^(.*EXPORT)$/o, @Commands) { # EXPORT, CLEANEXPORT
+   502			unless (-e "${PrjBldDir}EXPORT$Test.make") {
+   503				die "ABLD ERROR: \"${PrjBldDir}EXPORT$Test.make\" not yet created\n";
+   504			}
+   505			unless ($Options{what} or $Options{check}) {
+   506				push @Calls, "make -r $KeepgoingFlag -f \"${PrjBldDir}EXPORT$Test.make\" $Command$VerboseMacro$KeepgoingMacro";
+   507			}
+   508			else {
+   509				push @Calls, "make -r -f \"${PrjBldDir}EXPORT$Test.make\" WHAT";
+   510			}
+   511			@Commands=grep !/EXPORT$/o, @Commands;
+   512		}
+   513	
+   514	#	then do the rest of the calls
+   515	
+   516		COMMAND: foreach $Command (@Commands) {
+   517	
+   518			my $Plat;
+   519			PLATFORM: foreach $Plat (@Plats) {
+   520	
+   521	#			set up a list of builds to carry out commands for if appropriate
+   522				my @Blds=($Bld);
+   523				if (${$Commands{$Command}}{build}) {
+   524					if ($Bld eq 'ALL') {
+   525						unless ($Plat=~/TOOLS$/o) { # hack for platforms TOOLS and VC6TOOLS
+   526							@Blds=('UDEB', 'UREL');
+   527						}
+   528						else {
+   529							@Blds=('DEB', 'REL');
+   530						}
+   531					}
+   532					else {
+   533	#					check the build is suitable for the platform - TOOLS and VC6TOOLS are annoyingly atypical
+   534						unless (($Plat!~/TOOLS$/o and $Bld=~/^(UDEB|UREL)$/o) or ($Plat=~/TOOLS$/o and $Bld=~/^(DEB|REL)$/o)) {
+   535							next;
+   536						}
+   537					}
+   538				}
+   539				else {
+   540					@Blds=('IRRELEVANT');
+   541				}
+   542	
+   543				my $LoopBld;
+   544				foreach $LoopBld (@Blds) {
+   545					my $CFG='';
+   546					if ($LoopBld ne 'IRRELEVANT') {
+   547						$CFG=" CFG=$LoopBld";
+   548					}
+   549					unless ($Options{what} or $Options{check}) {
+   550						if ($Program) { # skip programs if they're not supported for a platform
+   551							unless ($Test) {
+   552								unless (grep /^$Program$/, @{$Platform::Programs{$Plat}}) {
+   553									next PLATFORM;
+   554								}
+   555							}
+   556							else {
+   557								unless (grep /^$Program$/, @{$Platform::TestPrograms{$Plat}}) {
+   558									next PLATFORM;
+   559								}
+   560							}
+   561						}
+   562	   					my $AbldFlagsMacroTmp="";
+   563						if ($Command eq "MAKEFILE")
+   564						{	# Only want ABLD_FLAGS for Makefile
+   565	                        $AbldFlagsMacroTmp=$AbldFlagsMacro;
+   566						}
+   567	
+   568	                    push @Calls, "make -r $KeepgoingFlag -f \"$PrjBldDir$Plat$Test.make\" $Command$Program$CFG$Source$VerboseMacro$KeepgoingMacro$RemoveMacro$NoDependencyMacro$AbldFlagsMacroTmp";
+   569						next;
+   570					}
+   571					unless (${$Commands{$Command}}{what}) {
+   572						next COMMAND;
+   573					}
+   574					if ($Program) { # skip programs if they're not supported for a platform
+   575						unless ($Test) {
+   576							unless (grep /^$Program$/, @{$Platform::Programs{$Plat}}) {
+   577								next PLATFORM;
+   578							}
+   579						}
+   580						else {
+   581							unless (grep /^$Program$/, @{$Platform::TestPrograms{$Plat}}) {
+   582								next PLATFORM;
+   583							}
+   584						}
+   585					}
+   586					my $Makefile='';
+   587					if ($Command=~/MAKEFILE$/o) {
+   588						$Makefile='MAKEFILE';
+   589					}
+   590					push @Calls, "make -r -f \"$PrjBldDir$Plat$Test.make\" WHAT$Makefile$Program $CFG";
+   591				}
+   592			}
+   593		}
+   594	
+   595	
+   596	#	make the required calls
+   597	
+   598		my $Call;
+   599		unless ($Options{what} or $Options{check}) {
+   600			foreach $Call (@Calls) {
+   601				print "  $Call\n";
+   602				open PIPE, "$Call |";
+   603				while (<PIPE>) {
+   604					print;
+   605				}
+   606				close PIPE;
+   607			}
+   608		}
+   609		else {
+   610			my %WhatCheck; # check for duplicates
+
+=== GCCE CONFIG PATHS ===
+14:CC_INSTALL_PATH=
+21:CC=arm-none-symbianelf-g++
+24:LD=arm-none-symbianelf-ld
+30:AR=arm-none-symbianelf-ar
+31:ARCHIVER=$(AR)
+65:ARM_INSTRUCTION_SET=
+114:CC_WARNINGS_CONTROL_OPTION=-Wall -Wno-ctor-dtor-privacy -Wno-unknown-pragmas
+117:CC_ERRORS_CONTROL_OPTION=
+183:PREINCLUDE_OPTION=-include $(EPOCROOT)EPOC32/INCLUDE/GCCE/GCCE.h
+213:CCFLAGS=$(SYMBIAN_CC_MESSAGE_OPTION) $(EXCEPTIONS) $(TARGET_ARCH_OPTION) $(ENUM_OPTION) $(OWN_LIBRARY_OPTION) $(FPMODE_OPTION) $(EXPORT_VTBL_OPTION) $(VFE_OPTION) $(AAPCS_OPTION) $(TEMP_FILES_OPTION) $(HEADER_FILES_CONTROL_OPTION) $(COMPILE_ONLY_OPTION) $(EXTRA_CC_OPTION)
+263:LD_WARNINGS_CONTROL_OPTION=
+266:LD_ERRORS_CONTROL_OPTION=
+344:ARCHIVER_CREATE_OPTION=cr
+351:PLATFORM_DEFINES=-D__MARM_ARMV5__
+353:COMPILER_DEFINES=-D__GCCE__
+
+=== CURRENT ENVIRONMENT ===
+PATH=/data/data/com.termux/files/usr/bin
+TMPDIR=/data/data/com.termux/files/usr/tmp
+
+=== END ===
