@@ -1,0 +1,140 @@
+GNUPOC BLDMAKE AUDIT
+Data: Sun Nov 29 20:48:34 CET 2026
+
+=== FILE NEL GROUP ===
+Icons_scalable_dc.mk (1092 bytes)
+bld.inf (626 bytes)
+helloworldbasic.mmp (1496 bytes)
+
+=== CONTENUTO BLD.INF ===
+/*
+* ==============================================================================
+*  name        : bld.inf
+*  part of     : helloworldbasic
+*  interface   : 
+*  description : 
+*  version     : 
+*
+*  copyright (c) 2005-2006 nokia corporation.
+*  this material, including documentation and any related 
+*  computer programs, is protected by copyright controlled by 
+*  nokia corporation.
+* ==============================================================================
+*/
+
+prj_platforms
+
+prj_exports
+..\inc\hello.txt ..\winscw\c\private\a000017f\hello.txt
+
+prj_mmpfiles
+
+gnumakefile icons_scalable_dc.mk
+
+helloworldbasic.mmp
+
+
+=== FILE GENERATI DA BLDMAKE ===
+
+=== DIRECTORY EPOC32/BUILD ===
+
+=== BLDMAKE.PL RIGHE 70-105 ===
+{
+	Load_SetModulePath($PerlLibPath);
+	Plat_Init($PerlLibPath);
+
+#	process the commmand-line
+	unless (GetOptions(\%Options, 'v', "k|keepgoing", "notest")) {
+		exit 1;
+	}
+	unless (@ARGV>=1) {
+		&Usage();
+	}
+	my $Command=uc shift @ARGV;
+	unless ($Command=~/^(BLDFILES|CLEAN|INF|PLAT)$/o) {
+		&Usage();
+	}
+	my $CLPlat=uc shift @ARGV;
+
+	unless ($CLPlat) {
+		$CLPlat='ALL';
+	}
+
+	if ($Command eq 'INF') {
+		&ShowBldInfSyntax();
+		exit;
+	}
+
+	if ($Command eq 'PLAT') {
+		my @PlatList = ($CLPlat);
+		my $PlatName;
+		if ($CLPlat eq "ALL") {
+			@PlatList = &Plat_List();
+			print(
+				"Supported Platforms:\n",
+				"  @PlatList\n\n"
+			);
+		}
+
+=== EVARIANT.PM RIGHE 30-80 ===
+#if epocroot is not set figure it out
+if(!$epocroot){
+    $epocroot = $PerlBinPath . "/../../" ; #infer epocroot
+    $toolspath = $PerlBinPath;
+}else{
+    $toolspath = $epocroot . "epoc32/tools/";
+}
+
+$epocroot=~s/^(.:)//io;    # remove drive letter
+$epocroot=&Path_Strip($epocroot); # collapse
+
+my $cfgFile =  $toolspath . "variant/variant.cfg"; # default location
+$cfgFile =~ /^(.:)/i; # match the drive
+my $MacroHRHLocation_Drive = lc($1); # save the drive 
+
+sub Variant_GetMacroHRHFile{
+    my $file;
+    if(-e $cfgFile){
+	open(FILE, $cfgFile) || die "\nCould not open: " . $cfgFile ."\n";
+	while (<FILE>) {
+	    # strip comments
+	    s/^([^#]*)#.*$/$1/o;
+	    s/\r$//;
+	    # skip blank lines
+	    if (/^\s*$/o) {
+		next;
+	    }
+	    # get the hrh file
+	    if($_ =~ /\.hrh/xi){
+		$file = lc $_; # gnupoc has all files in lowercase
+		$file =~ s/\\/\//g;
+		last;
+	    }
+	}
+	close FILE;
+	die "\nERROR: No variant file specified in $cfgFile!\n" unless $file;
+	$file =~ s/\s+//g;
+	$file=~s/^(.:)//io;    # remove drive letter
+	my $paths_drive = lc($1);
+
+	$file = Path_MakeEAbs($epocroot."epoc32/", $epocroot, $file); # assume relative to EPOCROOT
+
+	if($paths_drive){
+	    die "\nERROR: Variant file specified in $cfgFile is not on the same drive as /epoc32/\n" 
+		unless ($paths_drive eq $MacroHRHLocation_Drive);
+	}
+	if(!(-e $file)) {
+	    die "\nERROR: $cfgFile specifies $file which doesn't exist!\n";
+	}
+    }
+    return $file;
+
+=== FILE BLDMAKE GENERATI IN SDK ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld
+
+=== VERSIONE PERL ===
+
+This is perl 5, version 44, subversion 0 (v5.44.0) built for aarch64-android
+
+
+FINE AUDIT
