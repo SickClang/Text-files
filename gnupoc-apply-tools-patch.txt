@@ -1,0 +1,111 @@
+APPLICAZIONE PATCH GNUPOC TOOLS
+Data: Sun Nov 29 19:57:24 CET 2026
+
+Backup verificato: /data/data/com.termux/files/home/gnupoc-sdk-backups/gnupoc-tools-include-20261129-194902.tar.gz
+SHA256 backup:
+82c10e8cea381203dd29b76fd1c3658dbc7f05182c9559004cdcc966d61d3e51  /data/data/com.termux/files/home/gnupoc-sdk-backups/gnupoc-tools-include-20261129-194902.tar.gz
+
+NORMALIZZAZIONE DEI FILE ESISTENTI
+File normalizzati: 60
+Errori normalizzazione: 0
+
+APPLICAZIONE PATCH
+patching file abld
+patching file abld.pl
+patching file aiftool
+patching file armutl.pm
+patching file bldmake
+patching file bldmake.pl
+patching file bmconv
+patching file bpabiutl.pm
+patching file checkgcc.pm
+patching file cjpeg
+patching file cl_arm.pm
+patching file cl_bpabi.pm
+patching file cl_codewarrior.pm
+patching file cl_generic.pm
+patching file cl_tools.pm
+patching file cnvtool.pl
+patching file compilation_config/armv5_abiv2.mk
+patching file compilation_config/gcce.mk
+patching file cshlpcmp.pl
+patching file cshlpcmp/perl/asptmlfl.pm
+patching file cshlpcmp/perl/cshlpfl.pm
+patching file cshlpcmp/perl/csptmlfl.pm
+patching file cshlpcmp/perl/custfile.pm
+patching file cshlpcmp/perl/parastyle.pm
+patching file cshlpcmp/perl/projfile.pm
+patching file cshlpcmp/perl/rtffile.pm
+patching file def2dll
+patching file def2dll.bat
+patching file defutl.pm
+patching file e32env.pm
+patching file e32plat.pm
+patching file e32tpver.pm
+patching file e32variant.pm
+patching file efreeze.pl
+patching file elf2e32
+patching file elftran
+patching file epoc
+patching file epoc.pl
+patching file epocaif.pl
+patching file epocmbm.pl
+patching file epocrc.pl
+patching file eshell
+patching file eshell.pl
+patching file extmake
+patching file fixupsym.pl
+patching file fixviafile.pl
+patching file genbldinf.pl
+patching file gendirective
+patching file genstubs
+patching file genutl.pm
+patching file hpsym.pl
+patching file ide_cw.pm
+patching file lockit_info.pm
+patching file makdeps.pm
+patching file makedef.pl
+patching file makekeys
+patching file makesis
+patching file makhelp.pm
+patching file makmake
+patching file makmake.pl
+patching file maksym.pl
+patching file memtrace.pl
+patching file mifconv
+patching file mmp.pm
+patching file modload.pm
+patching file output.pm
+patching file pathutl.pm
+patching file perllib/args.pm
+patching file perllib/devtools.pm
+patching file perllib/params.pm
+patching file perllib/xml/dom.pm
+patching file petran
+patching file pfsdump
+patching file prepdef.pl
+patching file prepfile.pm
+patching file preprocessor.pm
+patching file rcomp
+patching file rtf2ptml
+patching file scanlog.pl
+patching file setupcomms
+patching file signsis
+patching file tranasm
+patching file tranasm.bat
+patching file trgtype.pm
+patching file winutl.pm
+
+PATCH_EXIT=0
+HUNKS_FAILED=0
+FILE_REJECT=0
+NUOVI FILE PRESENTI:
+abld: PRESENTE
+bldmake: PRESENTE
+makmake: PRESENTE
+elf2e32: PRESENTE
+makesis: PRESENTE
+signsis: PRESENTE
+
+FINE OPERAZIONE
+Backup originale conservato.
