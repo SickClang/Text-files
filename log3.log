@@ -1,0 +1,482 @@
+make[1]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/libiberty'
+make[2]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/libiberty/testsuite'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/libiberty/testsuite'
+make[1]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/libiberty'
+make[1]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/intl'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/intl'
+make[1]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc'
+make \
+  CFLAGS="-g -O2 -W -Wall -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes -pedantic -Wno-long-long  " \
+  CONFIG_H="config.h  auto-host.h /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/../include/ansidecl.h" \
+  MAKEOVERRIDES= \
+  -f libgcc.mk all
+make[2]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc'
+for d in libgcc softfp libgcc/softfp; do \
+  if [ -d $d ]; then true; else /bin/sh /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/mkinstalldirs $d; fi; \
+done
+if [ -f stmp-dirs ]; then true; else touch stmp-dirs; fi
+make[2]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc'
+echo timestamp > stmp-multilib
+make[1]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc'
+Checking multilib configuration...
+/bin/sh /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/mkinstalldirs arm-none-symbianelf/libstdc++-v3 ; \
+rm -f arm-none-symbianelf/libstdc++-v3/Makefile || : ; \
+cp multilib.out arm-none-symbianelf/libstdc++-v3/multilib.out
+mkdir -p -- arm-none-symbianelf/libstdc++-v3
+Configuring in arm-none-symbianelf/libstdc++-v3
+configure: creating cache ./config.cache
+checking build system type... aarch64-unknown-linux-android
+checking host system type... arm-none-symbianelf
+checking target system type... arm-none-symbianelf
+checking for a BSD-compatible install... /data/data/com.termux/files/usr/bin/install -c
+checking whether build environment is sane... yes
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking for arm-none-symbianelf-strip... no
+checking for strip... strip
+checking for arm-none-symbianelf-gcc...  /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include
+checking for C compiler default output file name... a.out
+checking whether the C compiler works... yes
+checking whether we are cross compiling... yes
+checking for suffix of executables... 
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether  /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include accepts -g... yes
+checking for  /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include option to accept ANSI C... none needed
+checking for arm-none-symbianelf-g++...  /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include
+checking whether we are using the GNU C++ compiler... yes
+checking whether  /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include accepts -g... yes
+checking for GCC version number... 3.4.3
+checking whether ln -s works... yes
+checking for arm-none-symbianelf-as... /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as
+checking for arm-none-symbianelf-ar... /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar
+checking for arm-none-symbianelf-ranlib... /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib
+checking whether to enable maintainer-specific portions of Makefiles... no
+configure: CPU config directory is cpu/arm
+configure: OS config directory is os/generic
+checking for ld used by GCC... /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld
+checking if the linker (/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld) is GNU ld... yes
+checking for /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld option to reload object files... -r
+checking for BSD-compatible nm... /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm
+checking how to recognise dependant libraries... unknown
+checking for arm-none-symbianelf-ranlib... (cached) /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib
+checking for arm-none-symbianelf-strip... strip
+updating cache ./config.cache
+loading cache ./config.cache within ltconfig
+checking for objdir... .libs
+checking for /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc option to produce PIC... -fPIC -DPIC
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc PIC flag -fPIC -DPIC works... yes
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc static flag -static works... yes
+finding the maximum length of command line arguments... 49153
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc supports -c -o file.o... yes
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc supports -fno-rtti -fno-exceptions ... no
+checking whether the linker (/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld) supports shared libraries... yes
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking dynamic linker characteristics... no
+checking command to parse /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm output... ok
+checking if libtool supports shared libraries... no
+checking whether to build shared libraries... no
+checking whether to build static libraries... yes
+creating libtool
+updating cache ./config.cache
+configure: loading cache ./config.cache
+checking how to run the C++ preprocessor...  /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include -E
+loading cache ./config.cache within ltconfig
+checking host system type... arm-none-symbianelf
+checking build system type... aarch64-unknown-linux-android
+checking for objdir... .libs
+checking for /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc option to produce PIC... -fPIC -DPIC
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc PIC flag -fPIC -DPIC works... yes
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc static flag -static works... no
+finding the maximum length of command line arguments... (cached) 49153
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc supports -c -o file.o... (cached) yes
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc supports -fno-rtti -fno-exceptions ... yes
+checking whether the linker (/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld) supports shared libraries... no
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking dynamic linker characteristics... no
+checking command to parse /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm output... failed
+checking if libtool supports shared libraries... no
+checking whether to build shared libraries... no
+checking whether to build static libraries... yes
+appending configuration tag "CXX" to libtool
+configure: Only freestanding libraries will be built
+checking for exception model to use... call frame
+checking for enabled PCH... no
+checking for underlying I/O to use... stdio
+checking how to run the C preprocessor...  /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include -E
+checking for egrep... grep -E
+checking for ANSI C header files... no
+checking for sys/types.h... no
+checking for sys/stat.h... no
+checking for stdlib.h... no
+checking for string.h... no
+checking for memory.h... no
+checking for strings.h... no
+checking for inttypes.h... no
+checking for stdint.h... no
+checking for unistd.h... no
+checking for C locale to use... generic
+checking for std::allocator base class to use... new
+configure: "C" header strategy set to c_std
+checking for ISO C99 support in <math.h>... no
+checking for ISO C99 support in <stdio.h>... no
+checking for lldiv_t declaration... no
+checking for ISO C99 support in <stdlib.h>... no
+checking for additional ISO C99 support in <wchar.h>... no
+checking for enabled ISO C99 support... no
+checking for thread model used by GCC... single
+configure: Debug build flags set to -g3 -O0
+checking for additional debug build... no
+checking for extra compiler flags for building... 
+configure: versioning on shared library symbols is no
+updating cache ./config.cache
+checking for gxx-include-dir... no
+checking for --enable-version-specific-runtime-libs... no
+checking for install location... ${prefix}/include/c++/3.4.3
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating include/Makefile
+config.status: creating libmath/Makefile
+config.status: creating libsupc++/Makefile
+config.status: creating src/Makefile
+config.status: creating po/Makefile
+config.status: creating testsuite/Makefile
+config.status: creating scripts/check_survey
+config.status: creating scripts/testsuite_flags
+config.status: creating config.h
+config.status: executing default-1 commands
+Adding multilib support to Makefile in /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3
+multidirs=softfp
+with_multisubdir=
+Running configure in multilib subdirs softfp
+pwd: /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3
+Running configure in multilib subdir softfp
+pwd: /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf
+configure: creating cache ./config.cache
+checking build system type... aarch64-unknown-linux-android
+checking host system type... arm-none-symbianelf
+checking target system type... arm-none-symbianelf
+checking for a BSD-compatible install... /data/data/com.termux/files/usr/bin/install -c
+checking whether build environment is sane... yes
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking for arm-none-symbianelf-strip... no
+checking for strip... strip
+checking for arm-none-symbianelf-gcc... /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include  -mfloat-abi=softfp
+checking for C compiler default output file name... a.out
+checking whether the C compiler works... yes
+checking whether we are cross compiling... yes
+checking for suffix of executables... 
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include  -mfloat-abi=softfp accepts -g... yes
+checking for /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include  -mfloat-abi=softfp option to accept ANSI C... none needed
+checking for arm-none-symbianelf-g++... /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include  -mfloat-abi=softfp
+checking whether we are using the GNU C++ compiler... yes
+checking whether /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include  -mfloat-abi=softfp accepts -g... yes
+checking for GCC version number... 3.4.3
+checking whether ln -s works... yes
+checking for arm-none-symbianelf-as... /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as
+checking for arm-none-symbianelf-ar... /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar
+checking for arm-none-symbianelf-ranlib... /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib
+checking whether to enable maintainer-specific portions of Makefiles... no
+configure: CPU config directory is cpu/arm
+configure: OS config directory is os/generic
+checking for ld used by GCC... /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld
+checking if the linker (/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld) is GNU ld... yes
+checking for /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld option to reload object files... -r
+checking for BSD-compatible nm... /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm
+checking how to recognise dependant libraries... unknown
+checking for arm-none-symbianelf-ranlib... (cached) /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib
+checking for arm-none-symbianelf-strip... strip
+updating cache ./config.cache
+loading cache ./config.cache within ltconfig
+checking for objdir... .libs
+checking for /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc option to produce PIC... -fPIC -DPIC
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc PIC flag -fPIC -DPIC works... yes
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc static flag -static works... yes
+finding the maximum length of command line arguments... 49153
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc supports -c -o file.o... yes
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc supports -fno-rtti -fno-exceptions ... no
+checking whether the linker (/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld) supports shared libraries... yes
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking dynamic linker characteristics... no
+checking command to parse /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm output... ok
+checking if libtool supports shared libraries... no
+checking whether to build shared libraries... no
+checking whether to build static libraries... yes
+creating libtool
+updating cache ./config.cache
+configure: loading cache ./config.cache
+checking how to run the C++ preprocessor... /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include  -mfloat-abi=softfp -E
+loading cache ./config.cache within ltconfig
+checking host system type... arm-none-symbianelf
+checking build system type... aarch64-unknown-linux-android
+checking for objdir... .libs
+checking for /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc option to produce PIC... -fPIC -DPIC
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc PIC flag -fPIC -DPIC works... yes
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc static flag -static works... no
+finding the maximum length of command line arguments... (cached) 49153
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc supports -c -o file.o... (cached) yes
+checking if /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc supports -fno-rtti -fno-exceptions ... yes
+checking whether the linker (/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld) supports shared libraries... no
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking dynamic linker characteristics... no
+checking command to parse /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm output... failed
+checking if libtool supports shared libraries... no
+checking whether to build shared libraries... no
+checking whether to build static libraries... yes
+appending configuration tag "CXX" to libtool
+configure: Only freestanding libraries will be built
+checking for exception model to use... call frame
+checking for enabled PCH... no
+checking for underlying I/O to use... stdio
+checking how to run the C preprocessor... /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include  -mfloat-abi=softfp -E
+checking for egrep... grep -E
+checking for ANSI C header files... no
+checking for sys/types.h... no
+checking for sys/stat.h... no
+checking for stdlib.h... no
+checking for string.h... no
+checking for memory.h... no
+checking for strings.h... no
+checking for inttypes.h... no
+checking for stdint.h... no
+checking for unistd.h... no
+checking for C locale to use... generic
+checking for std::allocator base class to use... new
+configure: "C" header strategy set to c_std
+checking for ISO C99 support in <math.h>... no
+checking for ISO C99 support in <stdio.h>... no
+checking for lldiv_t declaration... no
+checking for ISO C99 support in <stdlib.h>... no
+checking for additional ISO C99 support in <wchar.h>... no
+checking for enabled ISO C99 support... no
+checking for thread model used by GCC... single
+configure: Debug build flags set to -g3 -O0
+checking for additional debug build... no
+checking for extra compiler flags for building... 
+configure: versioning on shared library symbols is no
+updating cache ./config.cache
+checking for gxx-include-dir... no
+checking for --enable-version-specific-runtime-libs... no
+checking for install location... ${prefix}/include/c++/3.4.3
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating include/Makefile
+config.status: creating libmath/Makefile
+config.status: creating libsupc++/Makefile
+config.status: creating src/Makefile
+config.status: creating po/Makefile
+config.status: creating testsuite/Makefile
+config.status: creating scripts/check_survey
+config.status: creating scripts/testsuite_flags
+config.status: creating config.h
+config.status: executing default-1 commands
+Adding multilib support to Makefile in /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3
+with_multisubdir=softfp
+config.status: executing default commands
+make[1]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/include'
+sed -e '/^#/s/\([ABCDEFGHIJKLMNOPQRSTUVWXYZ_][ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*\)/_GLIBCXX_\1/g' \
+    -e 's/_GLIBCXX_SUPPORTS_WEAK/__GXX_WEAK__/g' \
+    -e 's,^#include "\(.*\)",#include <bits/\1>,g' \
+    < /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc/gthr.h > arm-none-symbianelf/bits/gthr.h
+sed -e 's/\(UNUSED\)/_GLIBCXX_\1/g' \
+    -e 's/\(GCC[ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*_H\)/_GLIBCXX_\1/g' \
+    < /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc/gthr-single.h > arm-none-symbianelf/bits/gthr-single.h
+sed -e 's/\(UNUSED\)/_GLIBCXX_\1/g' \
+    -e 's/\(GCC[ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*_H\)/_GLIBCXX_\1/g' \
+    -e 's/SUPPORTS_WEAK/__GXX_WEAK__/g' \
+    -e 's/\([ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*USE_WEAK\)/_GLIBCXX_\1/g' \
+    < /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc/gthr-posix.h > arm-none-symbianelf/bits/gthr-posix.h
+sed -e 's/\(UNUSED\)/_GLIBCXX_\1/g' \
+    -e 's/\(GCC[ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*_H\)/_GLIBCXX_\1/g' \
+    -e 's/SUPPORTS_WEAK/__GXX_WEAK__/g' \
+    -e 's/\([ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*USE_WEAK\)/_GLIBCXX_\1/g' \
+    -e 's,^#include "\(.*\)",#include <bits/\1>,g' \
+    < /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc/gthr-single.h > arm-none-symbianelf/bits/gthr-default.h
+make[1]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/include'
+config.status: executing default commands
+make[1]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/include'
+sed -e '/^#/s/\([ABCDEFGHIJKLMNOPQRSTUVWXYZ_][ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*\)/_GLIBCXX_\1/g' \
+    -e 's/_GLIBCXX_SUPPORTS_WEAK/__GXX_WEAK__/g' \
+    -e 's,^#include "\(.*\)",#include <bits/\1>,g' \
+    < /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc/gthr.h > arm-none-symbianelf/bits/gthr.h
+sed -e 's/\(UNUSED\)/_GLIBCXX_\1/g' \
+    -e 's/\(GCC[ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*_H\)/_GLIBCXX_\1/g' \
+    < /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc/gthr-single.h > arm-none-symbianelf/bits/gthr-single.h
+sed -e 's/\(UNUSED\)/_GLIBCXX_\1/g' \
+    -e 's/\(GCC[ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*_H\)/_GLIBCXX_\1/g' \
+    -e 's/SUPPORTS_WEAK/__GXX_WEAK__/g' \
+    -e 's/\([ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*USE_WEAK\)/_GLIBCXX_\1/g' \
+    < /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc/gthr-posix.h > arm-none-symbianelf/bits/gthr-posix.h
+sed -e 's/\(UNUSED\)/_GLIBCXX_\1/g' \
+    -e 's/\(GCC[ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*_H\)/_GLIBCXX_\1/g' \
+    -e 's/SUPPORTS_WEAK/__GXX_WEAK__/g' \
+    -e 's/\([ABCDEFGHIJKLMNOPQRSTUVWXYZ_]*USE_WEAK\)/_GLIBCXX_\1/g' \
+    -e 's,^#include "\(.*\)",#include <bits/\1>,g' \
+    < /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc/gthr-single.h > arm-none-symbianelf/bits/gthr-default.h
+make[1]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/include'
+make[1]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3'
+make "AR_FLAGS=rc" "CC_FOR_BUILD=clang -std=gnu89" "CC_FOR_TARGET=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include" "CFLAGS=-O2 -g -O2" "CXXFLAGS=-g -O2" "CFLAGS_FOR_BUILD=" "CFLAGS_FOR_TARGET=-O2 -g -O2" "INSTALL=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_DATA=/data/data/com.termux/files/usr/bin/install -c -m 644" "INSTALL_PROGRAM=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_SCRIPT=/data/data/com.termux/files/usr/bin/install -c" "LDFLAGS=" "LIBCFLAGS=-O2 -g -O2" "LIBCFLAGS_FOR_TARGET=-O2 -g -O2" "MAKE=make" "MAKEINFO=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/missing makeinfo --split-size=5000000 " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/bin/sh" "RUNTESTFLAGS=" "exec_prefix=/data/data/com.termux/files/home/csl-gcc" "infodir=/data/data/com.termux/files/home/csl-gcc/info" "libdir=/data/data/com.termux/files/home/csl-gcc/lib" "includedir=/data/data/com.termux/files/home/csl-gcc/include" "prefix=/data/data/com.termux/files/home/csl-gcc" "tooldir=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf" "gxx_include_dir=/data/data/com.termux/files/home/csl-gcc/include/c++/3.4.3" "AR=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar" "AS=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as" "LD=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld" "LIBCFLAGS=-O2 -g -O2" "PICFLAG=" "RANLIB=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib" "NM=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "NM_FOR_BUILD=" "NM_FOR_TARGET=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "DESTDIR=" "WERROR=" all-recursive
+make[2]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3'
+: make ; exec make "AR_FLAGS=rc" "CC_FOR_BUILD=clang -std=gnu89" "CC_FOR_TARGET=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include" "CFLAGS=-O2 -g -O2" "CXXFLAGS=-g -O2" "CFLAGS_FOR_BUILD=" "CFLAGS_FOR_TARGET=-O2 -g -O2" "INSTALL=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_DATA=/data/data/com.termux/files/usr/bin/install -c -m 644" "INSTALL_PROGRAM=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_SCRIPT=/data/data/com.termux/files/usr/bin/install -c" "LDFLAGS=" "LIBCFLAGS=-O2 -g -O2" "LIBCFLAGS_FOR_TARGET=-O2 -g -O2" "MAKE=make" "MAKEINFO=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/missing makeinfo --split-size=5000000  " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/bin/sh" "RUNTESTFLAGS=" "exec_prefix=/data/data/com.termux/files/home/csl-gcc" "infodir=/data/data/com.termux/files/home/csl-gcc/info" "libdir=/data/data/com.termux/files/home/csl-gcc/lib" "includedir=/data/data/com.termux/files/home/csl-gcc/include" "prefix=/data/data/com.termux/files/home/csl-gcc" "tooldir=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf" "gxx_include_dir=/data/data/com.termux/files/home/csl-gcc/include/c++/3.4.3" "AR=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar" "AS=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as" "LD=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld" "LIBCFLAGS=-O2 -g -O2" "PICFLAG=" "RANLIB=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib" "NM=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "NM_FOR_BUILD=" "NM_FOR_TARGET=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "DESTDIR=" "WERROR=" DO=all multi-do
+make[3]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3'
+if [ -z "softfp" ]; then \
+  true; \
+else \
+  rootpre=`${PWDCMD-pwd}`/; export rootpre; \
+  srcrootpre=`cd /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3; ${PWDCMD-pwd}`/; export srcrootpre; \
+  lib=`echo ${rootpre} | sed -e 's,^.*/\([^/][^/]*\)/$,\1,'`; \
+  compiler="/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include"; \
+  for i in `${compiler} --print-multi-lib 2>/dev/null`; do \
+    dir=`echo $i | sed -e 's/;.*$//'`; \
+    if [ "${dir}" = "." ]; then \
+      true; \
+    else \
+      if [ -d ../${dir}/${lib} ]; then \
+	flags=`echo $i | sed -e 's/^[^;]*;//' -e 's/@/ -/g'`; \
+	if (cd ../${dir}/${lib}; make "AR_FLAGS=rc" "CC_FOR_BUILD=clang -std=gnu89" "CC_FOR_TARGET=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include" "CFLAGS=-O2 -g -O2" "CXXFLAGS=-g -O2" "CFLAGS_FOR_BUILD=" "CFLAGS_FOR_TARGET=-O2 -g -O2" "INSTALL=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_DATA=/data/data/com.termux/files/usr/bin/install -c -m 644" "INSTALL_PROGRAM=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_SCRIPT=/data/data/com.termux/files/usr/bin/install -c" "LDFLAGS=" "LIBCFLAGS=-O2 -g -O2" "LIBCFLAGS_FOR_TARGET=-O2 -g -O2" "MAKE=make" "MAKEINFO=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/missing makeinfo --split-size=5000000   " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/bin/sh" "RUNTESTFLAGS=" "exec_prefix=/data/data/com.termux/files/home/csl-gcc" "infodir=/data/data/com.termux/files/home/csl-gcc/info" "libdir=/data/data/com.termux/files/home/csl-gcc/lib" "includedir=/data/data/com.termux/files/home/csl-gcc/include" "prefix=/data/data/com.termux/files/home/csl-gcc" "tooldir=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf" "gxx_include_dir=/data/data/com.termux/files/home/csl-gcc/include/c++/3.4.3" "AR=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar" "AS=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as" "LD=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld" "LIBCFLAGS=-O2 -g -O2" "PICFLAG=" "RANLIB=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib" "NM=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "NM_FOR_BUILD=" "NM_FOR_TARGET=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "DESTDIR=" "WERROR=" \
+			CFLAGS="-O2 -g -O2 ${flags}" \
+			prefix="/data/data/com.termux/files/home/csl-gcc" \
+			exec_prefix="/data/data/com.termux/files/home/csl-gcc" \
+			GCJFLAGS=" ${flags}" \
+			CXXFLAGS="-g -O2 ${flags}" \
+			LIBCFLAGS="-O2 -g -O2 ${flags}" \
+			LIBCXXFLAGS="-g -O2 -fno-implicit-templates ${flags}" \
+			LDFLAGS=" ${flags}" \
+			MULTIFLAGS="${flags}" \
+			DESTDIR="" \
+			INSTALL="/data/data/com.termux/files/usr/bin/install -c" \
+			INSTALL_DATA="/data/data/com.termux/files/usr/bin/install -c -m 644" \
+			INSTALL_PROGRAM="/data/data/com.termux/files/usr/bin/install -c" \
+			INSTALL_SCRIPT="/data/data/com.termux/files/usr/bin/install -c" \
+			all); then \
+	  true; \
+	else \
+	  exit 1; \
+	fi; \
+      else true; \
+      fi; \
+    fi; \
+  done; \
+fi
+make[4]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+make "AR_FLAGS=rc" "CC_FOR_BUILD=clang -std=gnu89" "CC_FOR_TARGET=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include" "CFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "CXXFLAGS=-g -O2  -mfloat-abi=softfp" "CFLAGS_FOR_BUILD=" "CFLAGS_FOR_TARGET=-O2 -g -O2" "INSTALL=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_DATA=/data/data/com.termux/files/usr/bin/install -c -m 644" "INSTALL_PROGRAM=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_SCRIPT=/data/data/com.termux/files/usr/bin/install -c" "LDFLAGS=-mfloat-abi=softfp" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "LIBCFLAGS_FOR_TARGET=-O2 -g -O2" "MAKE=make" "MAKEINFO=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/missing makeinfo --split-size=5000000    " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/bin/sh" "RUNTESTFLAGS=" "exec_prefix=/data/data/com.termux/files/home/csl-gcc" "infodir=/data/data/com.termux/files/home/csl-gcc/info" "libdir=/data/data/com.termux/files/home/csl-gcc/lib" "includedir=/data/data/com.termux/files/home/csl-gcc/include" "prefix=/data/data/com.termux/files/home/csl-gcc" "tooldir=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf" "gxx_include_dir=/data/data/com.termux/files/home/csl-gcc/include/c++/3.4.3" "AR=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar" "AS=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as" "LD=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "PICFLAG=" "RANLIB=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib" "NM=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "NM_FOR_BUILD=" "NM_FOR_TARGET=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "DESTDIR=" "WERROR=" all-recursive
+make[5]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+: make ; exec true "AR_FLAGS=rc" "CC_FOR_BUILD=clang -std=gnu89" "CC_FOR_TARGET=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include" "CFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "CXXFLAGS=-g -O2  -mfloat-abi=softfp" "CFLAGS_FOR_BUILD=" "CFLAGS_FOR_TARGET=-O2 -g -O2" "INSTALL=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_DATA=/data/data/com.termux/files/usr/bin/install -c -m 644" "INSTALL_PROGRAM=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_SCRIPT=/data/data/com.termux/files/usr/bin/install -c" "LDFLAGS=-mfloat-abi=softfp" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "LIBCFLAGS_FOR_TARGET=-O2 -g -O2" "MAKE=make" "MAKEINFO=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/missing makeinfo --split-size=5000000     " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/bin/sh" "RUNTESTFLAGS=" "exec_prefix=/data/data/com.termux/files/home/csl-gcc" "infodir=/data/data/com.termux/files/home/csl-gcc/info" "libdir=/data/data/com.termux/files/home/csl-gcc/lib" "includedir=/data/data/com.termux/files/home/csl-gcc/include" "prefix=/data/data/com.termux/files/home/csl-gcc" "tooldir=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf" "gxx_include_dir=/data/data/com.termux/files/home/csl-gcc/include/c++/3.4.3" "AR=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar" "AS=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as" "LD=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "PICFLAG=" "RANLIB=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib" "NM=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "NM_FOR_BUILD=" "NM_FOR_TARGET=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "DESTDIR=" "WERROR=" DO=all multi-do
+Making all in include
+make[6]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/include'
+make[6]: Nothing to be done for 'all'.
+make[6]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/include'
+Making all in libsupc++
+make[6]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/libsupc++'
+/bin/sh ../libtool --tag CXX --tag disable-shared --mode=compile /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include  -mfloat-abi=softfp -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/include/arm-none-symbianelf -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/include -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/libsupc++ -O2 -g -O2 -g -O2  -mfloat-abi=softfp -fno-implicit-templates  -Wall -W -Wwrite-strings -Wcast-qual  -fdiagnostics-show-location=once    -c -o eh_personality.lo /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/libsupc++/eh_personality.cc
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include -mfloat-abi=softfp -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/include/arm-none-symbianelf -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/include -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/libsupc++ -O2 -g -O2 -g -O2 -mfloat-abi=softfp -fno-implicit-templates -Wall -W -Wwrite-strings -Wcast-qual -fdiagnostics-show-location=once -c /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/libsupc++/eh_personality.cc -o eh_personality.o
+/bin/sh ../libtool --tag CXX --tag disable-shared --mode=link /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include  -mfloat-abi=softfp   -fno-implicit-templates  -Wall -W -Wwrite-strings -Wcast-qual  -fdiagnostics-show-location=once    -mfloat-abi=softfp -o libsupc++convenience.la   eh_personality.lo   
+mkdir .libs
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar cru .libs/libsupc++convenience.a  eh_personality.o
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib .libs/libsupc++convenience.a
+creating libsupc++convenience.la
+(cd .libs && rm -f libsupc++convenience.la && ln -s ../libsupc++convenience.la libsupc++convenience.la)
+/bin/sh ../libtool --tag CXX --tag disable-shared --mode=link /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include  -mfloat-abi=softfp   -fno-implicit-templates  -Wall -W -Wwrite-strings -Wcast-qual  -fdiagnostics-show-location=once    -mfloat-abi=softfp -o libsupc++.la -rpath /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/softfp  eh_personality.lo   
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar cru .libs/libsupc++.a  eh_personality.o
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib .libs/libsupc++.a
+creating libsupc++.la
+(cd .libs && rm -f libsupc++.la && ln -s ../libsupc++.la libsupc++.la)
+make[6]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/libsupc++'
+make[6]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+: make ; exec true "AR_FLAGS=rc" "CC_FOR_BUILD=clang -std=gnu89" "CC_FOR_TARGET=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include" "CFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "CXXFLAGS=-g -O2  -mfloat-abi=softfp" "CFLAGS_FOR_BUILD=" "CFLAGS_FOR_TARGET=-O2 -g -O2" "INSTALL=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_DATA=/data/data/com.termux/files/usr/bin/install -c -m 644" "INSTALL_PROGRAM=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_SCRIPT=/data/data/com.termux/files/usr/bin/install -c" "LDFLAGS=-mfloat-abi=softfp" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "LIBCFLAGS_FOR_TARGET=-O2 -g -O2" "MAKE=make" "MAKEINFO=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/missing makeinfo --split-size=5000000      " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/bin/sh" "RUNTESTFLAGS=" "exec_prefix=/data/data/com.termux/files/home/csl-gcc" "infodir=/data/data/com.termux/files/home/csl-gcc/info" "libdir=/data/data/com.termux/files/home/csl-gcc/lib" "includedir=/data/data/com.termux/files/home/csl-gcc/include" "prefix=/data/data/com.termux/files/home/csl-gcc" "tooldir=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf" "gxx_include_dir=/data/data/com.termux/files/home/csl-gcc/include/c++/3.4.3" "AR=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar" "AS=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as" "LD=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "PICFLAG=" "RANLIB=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib" "NM=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "NM_FOR_BUILD=" "NM_FOR_TARGET=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "DESTDIR=" "WERROR=" DO=all multi-do
+make[6]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+make[5]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+make[4]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+make[3]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3'
+Making all in include
+make[3]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/include'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/include'
+Making all in libsupc++
+make[3]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/libsupc++'
+/bin/sh ../libtool --tag CXX --tag disable-shared --mode=compile /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/include/arm-none-symbianelf -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/include -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/libsupc++ -O2 -g -O2 -g -O2 -fno-implicit-templates  -Wall -W -Wwrite-strings -Wcast-qual  -fdiagnostics-show-location=once    -c -o eh_personality.lo /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/libsupc++/eh_personality.cc
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/../gcc -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/include/arm-none-symbianelf -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/include -I/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/libsupc++ -O2 -g -O2 -g -O2 -fno-implicit-templates -Wall -W -Wwrite-strings -Wcast-qual -fdiagnostics-show-location=once -c /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3/libsupc++/eh_personality.cc -o eh_personality.o
+/bin/sh ../libtool --tag CXX --tag disable-shared --mode=link /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include   -fno-implicit-templates  -Wall -W -Wwrite-strings -Wcast-qual  -fdiagnostics-show-location=once     -o libsupc++convenience.la   eh_personality.lo   
+mkdir .libs
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar cru .libs/libsupc++convenience.a  eh_personality.o
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib .libs/libsupc++convenience.a
+creating libsupc++convenience.la
+(cd .libs && rm -f libsupc++convenience.la && ln -s ../libsupc++convenience.la libsupc++convenience.la)
+/bin/sh ../libtool --tag CXX --tag disable-shared --mode=link /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -shared-libgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -nostdinc++ -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src -L/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/src/.libs -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include   -fno-implicit-templates  -Wall -W -Wwrite-strings -Wcast-qual  -fdiagnostics-show-location=once     -o libsupc++.la -rpath /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib  eh_personality.lo   
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar cru .libs/libsupc++.a  eh_personality.o
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib .libs/libsupc++.a
+creating libsupc++.la
+(cd .libs && rm -f libsupc++.la && ln -s ../libsupc++.la libsupc++.la)
+make[3]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3/libsupc++'
+make[3]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3'
+: make ; exec make "AR_FLAGS=rc" "CC_FOR_BUILD=clang -std=gnu89" "CC_FOR_TARGET=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include" "CFLAGS=-O2 -g -O2" "CXXFLAGS=-g -O2" "CFLAGS_FOR_BUILD=" "CFLAGS_FOR_TARGET=-O2 -g -O2" "INSTALL=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_DATA=/data/data/com.termux/files/usr/bin/install -c -m 644" "INSTALL_PROGRAM=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_SCRIPT=/data/data/com.termux/files/usr/bin/install -c" "LDFLAGS=" "LIBCFLAGS=-O2 -g -O2" "LIBCFLAGS_FOR_TARGET=-O2 -g -O2" "MAKE=make" "MAKEINFO=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/missing makeinfo --split-size=5000000   " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/bin/sh" "RUNTESTFLAGS=" "exec_prefix=/data/data/com.termux/files/home/csl-gcc" "infodir=/data/data/com.termux/files/home/csl-gcc/info" "libdir=/data/data/com.termux/files/home/csl-gcc/lib" "includedir=/data/data/com.termux/files/home/csl-gcc/include" "prefix=/data/data/com.termux/files/home/csl-gcc" "tooldir=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf" "gxx_include_dir=/data/data/com.termux/files/home/csl-gcc/include/c++/3.4.3" "AR=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar" "AS=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as" "LD=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld" "LIBCFLAGS=-O2 -g -O2" "PICFLAG=" "RANLIB=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib" "NM=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "NM_FOR_BUILD=" "NM_FOR_TARGET=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "DESTDIR=" "WERROR=" DO=all multi-do
+make[4]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3'
+if [ -z "softfp" ]; then \
+  true; \
+else \
+  rootpre=`${PWDCMD-pwd}`/; export rootpre; \
+  srcrootpre=`cd /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/libstdc++-v3; ${PWDCMD-pwd}`/; export srcrootpre; \
+  lib=`echo ${rootpre} | sed -e 's,^.*/\([^/][^/]*\)/$,\1,'`; \
+  compiler="/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include"; \
+  for i in `${compiler} --print-multi-lib 2>/dev/null`; do \
+    dir=`echo $i | sed -e 's/;.*$//'`; \
+    if [ "${dir}" = "." ]; then \
+      true; \
+    else \
+      if [ -d ../${dir}/${lib} ]; then \
+	flags=`echo $i | sed -e 's/^[^;]*;//' -e 's/@/ -/g'`; \
+	if (cd ../${dir}/${lib}; make "AR_FLAGS=rc" "CC_FOR_BUILD=clang -std=gnu89" "CC_FOR_TARGET=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include" "CFLAGS=-O2 -g -O2" "CXXFLAGS=-g -O2" "CFLAGS_FOR_BUILD=" "CFLAGS_FOR_TARGET=-O2 -g -O2" "INSTALL=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_DATA=/data/data/com.termux/files/usr/bin/install -c -m 644" "INSTALL_PROGRAM=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_SCRIPT=/data/data/com.termux/files/usr/bin/install -c" "LDFLAGS=" "LIBCFLAGS=-O2 -g -O2" "LIBCFLAGS_FOR_TARGET=-O2 -g -O2" "MAKE=make" "MAKEINFO=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/missing makeinfo --split-size=5000000    " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/bin/sh" "RUNTESTFLAGS=" "exec_prefix=/data/data/com.termux/files/home/csl-gcc" "infodir=/data/data/com.termux/files/home/csl-gcc/info" "libdir=/data/data/com.termux/files/home/csl-gcc/lib" "includedir=/data/data/com.termux/files/home/csl-gcc/include" "prefix=/data/data/com.termux/files/home/csl-gcc" "tooldir=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf" "gxx_include_dir=/data/data/com.termux/files/home/csl-gcc/include/c++/3.4.3" "AR=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar" "AS=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as" "LD=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld" "LIBCFLAGS=-O2 -g -O2" "PICFLAG=" "RANLIB=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib" "NM=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "NM_FOR_BUILD=" "NM_FOR_TARGET=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "DESTDIR=" "WERROR=" \
+			CFLAGS="-O2 -g -O2 ${flags}" \
+			prefix="/data/data/com.termux/files/home/csl-gcc" \
+			exec_prefix="/data/data/com.termux/files/home/csl-gcc" \
+			GCJFLAGS=" ${flags}" \
+			CXXFLAGS="-g -O2 ${flags}" \
+			LIBCFLAGS="-O2 -g -O2 ${flags}" \
+			LIBCXXFLAGS="-g -O2 -fno-implicit-templates ${flags}" \
+			LDFLAGS=" ${flags}" \
+			MULTIFLAGS="${flags}" \
+			DESTDIR="" \
+			INSTALL="/data/data/com.termux/files/usr/bin/install -c" \
+			INSTALL_DATA="/data/data/com.termux/files/usr/bin/install -c -m 644" \
+			INSTALL_PROGRAM="/data/data/com.termux/files/usr/bin/install -c" \
+			INSTALL_SCRIPT="/data/data/com.termux/files/usr/bin/install -c" \
+			all); then \
+	  true; \
+	else \
+	  exit 1; \
+	fi; \
+      else true; \
+      fi; \
+    fi; \
+  done; \
+fi
+make[5]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+make "AR_FLAGS=rc" "CC_FOR_BUILD=clang -std=gnu89" "CC_FOR_TARGET=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include" "CFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "CXXFLAGS=-g -O2  -mfloat-abi=softfp" "CFLAGS_FOR_BUILD=" "CFLAGS_FOR_TARGET=-O2 -g -O2" "INSTALL=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_DATA=/data/data/com.termux/files/usr/bin/install -c -m 644" "INSTALL_PROGRAM=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_SCRIPT=/data/data/com.termux/files/usr/bin/install -c" "LDFLAGS=-mfloat-abi=softfp" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "LIBCFLAGS_FOR_TARGET=-O2 -g -O2" "MAKE=make" "MAKEINFO=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/missing makeinfo --split-size=5000000     " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/bin/sh" "RUNTESTFLAGS=" "exec_prefix=/data/data/com.termux/files/home/csl-gcc" "infodir=/data/data/com.termux/files/home/csl-gcc/info" "libdir=/data/data/com.termux/files/home/csl-gcc/lib" "includedir=/data/data/com.termux/files/home/csl-gcc/include" "prefix=/data/data/com.termux/files/home/csl-gcc" "tooldir=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf" "gxx_include_dir=/data/data/com.termux/files/home/csl-gcc/include/c++/3.4.3" "AR=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar" "AS=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as" "LD=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "PICFLAG=" "RANLIB=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib" "NM=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "NM_FOR_BUILD=" "NM_FOR_TARGET=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "DESTDIR=" "WERROR=" all-recursive
+make[6]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+: make ; exec true "AR_FLAGS=rc" "CC_FOR_BUILD=clang -std=gnu89" "CC_FOR_TARGET=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include" "CFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "CXXFLAGS=-g -O2  -mfloat-abi=softfp" "CFLAGS_FOR_BUILD=" "CFLAGS_FOR_TARGET=-O2 -g -O2" "INSTALL=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_DATA=/data/data/com.termux/files/usr/bin/install -c -m 644" "INSTALL_PROGRAM=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_SCRIPT=/data/data/com.termux/files/usr/bin/install -c" "LDFLAGS=-mfloat-abi=softfp" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "LIBCFLAGS_FOR_TARGET=-O2 -g -O2" "MAKE=make" "MAKEINFO=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/missing makeinfo --split-size=5000000      " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/bin/sh" "RUNTESTFLAGS=" "exec_prefix=/data/data/com.termux/files/home/csl-gcc" "infodir=/data/data/com.termux/files/home/csl-gcc/info" "libdir=/data/data/com.termux/files/home/csl-gcc/lib" "includedir=/data/data/com.termux/files/home/csl-gcc/include" "prefix=/data/data/com.termux/files/home/csl-gcc" "tooldir=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf" "gxx_include_dir=/data/data/com.termux/files/home/csl-gcc/include/c++/3.4.3" "AR=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar" "AS=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as" "LD=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "PICFLAG=" "RANLIB=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib" "NM=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "NM_FOR_BUILD=" "NM_FOR_TARGET=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "DESTDIR=" "WERROR=" DO=all multi-do
+Making all in include
+make[7]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/include'
+make[7]: Nothing to be done for 'all'.
+make[7]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/include'
+Making all in libsupc++
+make[7]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/libsupc++'
+make[7]: Nothing to be done for 'all'.
+make[7]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3/libsupc++'
+make[7]: Entering directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+: make ; exec true "AR_FLAGS=rc" "CC_FOR_BUILD=clang -std=gnu89" "CC_FOR_TARGET=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/xgcc -B/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/gcc/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/ -B/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/lib/ -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/include -isystem /data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/sys-include" "CFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "CXXFLAGS=-g -O2  -mfloat-abi=softfp" "CFLAGS_FOR_BUILD=" "CFLAGS_FOR_TARGET=-O2 -g -O2" "INSTALL=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_DATA=/data/data/com.termux/files/usr/bin/install -c -m 644" "INSTALL_PROGRAM=/data/data/com.termux/files/usr/bin/install -c" "INSTALL_SCRIPT=/data/data/com.termux/files/usr/bin/install -c" "LDFLAGS=-mfloat-abi=softfp" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "LIBCFLAGS_FOR_TARGET=-O2 -g -O2" "MAKE=make" "MAKEINFO=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/missing makeinfo --split-size=5000000       " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/bin/sh" "RUNTESTFLAGS=" "exec_prefix=/data/data/com.termux/files/home/csl-gcc" "infodir=/data/data/com.termux/files/home/csl-gcc/info" "libdir=/data/data/com.termux/files/home/csl-gcc/lib" "includedir=/data/data/com.termux/files/home/csl-gcc/include" "prefix=/data/data/com.termux/files/home/csl-gcc" "tooldir=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf" "gxx_include_dir=/data/data/com.termux/files/home/csl-gcc/include/c++/3.4.3" "AR=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar" "AS=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as" "LD=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld" "LIBCFLAGS=-O2 -g -O2  -mfloat-abi=softfp" "PICFLAG=" "RANLIB=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ranlib" "NM=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "NM_FOR_BUILD=" "NM_FOR_TARGET=/data/data/com.termux/files/home/csl-gcc/arm-none-symbianelf/bin/nm" "DESTDIR=" "WERROR=" DO=all multi-do
+make[7]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+make[6]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+make[5]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/softfp/libstdc++-v3'
+make[4]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3'
+make[3]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3'
+make[2]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3'
+make[1]: Leaving directory '/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-build/arm-none-symbianelf/libstdc++-v3'
