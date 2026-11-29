@@ -1,0 +1,51 @@
+GNUPOC E32PLAT PERL MODERN FIX
+Data: Sun Nov 29 20:46:10 CET 2026
+
+=== PRECONDIZIONI ===
+Occorrenze BSF: 1
+Occorrenze ASSP: 1
+BACKUP=/data/data/com.termux/files/home/gnupoc-sdk-backups/e32plat-before-perl-modern-20261129-204610.pm
+PATCH_EXIT=0
+
+=== MODIFICHE ===
+--- /data/data/com.termux/files/home/gnupoc-sdk-backups/e32plat-before-perl-modern-20261129-204610.pm	2026-11-29 19:57:33.627340092 +0100
++++ /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32plat.pm	2026-11-29 20:46:10.443338979 +0100
+@@ -279,7 +279,7 @@
+ 	foreach $BSF (@BSFs) {
+ 		my $File=$Path . lc $BSF . '.bsf';
+ #		check whether the assp is already defined
+-		if (defined %{$Plat{$BSF}}) {
++		if (exists $Plat{$BSF}) {
+ 			warn(
+ 				"$File : warning: Platform \"$BSF\" already defined\n",
+ 				" ... skipping this spec\n"
+@@ -386,7 +386,7 @@
+ 	foreach $ASSP (@ASSPs) {
+ 		my $File=$Path.$ASSP.'.assp';
+ #		check whether the assp is already defined
+-		if (defined %{$Plat{$ASSP}}) {
++		if (exists $Plat{$ASSP}) {
+ 			warn(
+ 				"$File : warning: ASSP \"$ASSP\" already defined\n",
+ 				" ... skipping this module\n"
+DIFF_EXIT=1
+
+=== SINTASSI e32plat.pm ===
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 43.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32plat.pm syntax OK
+E32PLAT_EXIT=0
+
+=== SINTASSI bldmake.pl ===
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 43.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl syntax OK
+BLDMAKE_PERL_EXIT=0
+
+=== ESECUZIONE BLDMAKE ===
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 43.
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 68.
+Use of uninitialized value shift(@ARGV) in uc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl line 85.
+BLDMAKE_EXIT=0
+
+=== STATO DIRECTORY BUILD ===
+
+FINE REPORT
