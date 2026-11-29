@@ -1,0 +1,433 @@
+=== COMPARAZIONE MACRO GCC / GCCE ===
+Sun Nov 29 17:58:01 CET 2026
+
+=== MAKMAKE: MACROLIST ===
+sub LinkPath () {
+#	this is the place where the target looks for CPU-specific libraries
+	my $Path=$Path{Link};
+	if ($CurBld) {
+#regression hack
+		if ($Plat{DefFile} eq 'EABI') {
+			$Path.="LIB\\";
+		}
+		elsif ($Plat{OS} eq 'EPOC32') {
+			$Path.="UREL\\";
+		}
+		else {
+			$Path.="UDEB\\";
+		}
+#regression hack end
+	}
+	$Path;
+}
+
+sub MacroList ($) {
+	if ($_[0]) {
+	return @{$BldMacros{$_[0]}};
+	}
+	return @{$Plat{Macros}} unless $CurBld;
+	(@{$Plat{Macros}},@{$BldMacros{$CurBld}});
+}
+
+# returns the file containing Variant specific Macros
+sub VariantFile($)
+{
+    return $variantMacroHRHFile;
+}
+sub MakeFilePath () {
+	&Path_Split('Path',$MAKEFILE);
+}
+sub MmpFile () {
+	$MMPFILE;
+}
+sub PerlLibPath () {
+	$PerlLibPath;
+}
+sub Plat () {
+	$Plat{Real};
+}
+sub PlatABI () {
+	$Plat{"ABI"};
+}
+sub PlatCompiler () {
+	$Plat{"Compiler"};
+}
+sub PlatName () {
+	$Plat{Name};
+}
+sub PlatOS () {
+	$Plat{OS};
+}
+
+=== MAKMAKE: INSERIMENTO MACRO MMP ===
+	@RamTargets=&Mmp_RamTargets;
+	@ResourceStruct=@{&Mmp_ResourceStruct};
+	@RomTargets=&Mmp_RomTargets;
+	@SourceStruct=@{&Mmp_SourceStruct};
+	$StackSize=&Mmp_StackSize;
+	@StatLibList=&Mmp_StatLibList;    
+	@SysIncPaths=&Mmp_SysIncPaths;
+	$Trg=&Mmp_Trg;
+	%TrgType=%{&Mmp_TrgType};
+	@UidList=&Mmp_UidList;
+	@UserIncPaths=&Mmp_UserIncPaths;
+	$SrcDbg=&Mmp_SrcDbg;
+	%Version=&Mmp_Version;
+	$SecureId=&Mmp_SecureId;
+	$VendorId=&Mmp_VendorId;
+	%ReplaceOptions=&Mmp_Replace;
+	$ARMFPU=&Mmp_ARMFPU;
+
+#	finish defining any macros
+
+	if ($Plat{CPU} eq 'MARM') {
+#		apply the ABI source define - note that it is difficult to define a corresponding
+#		.MMP define since we can't be sure what the ABI is until we've processed the .MMP file,
+#		though we could apply it for generic MARM builds only
+		push @{$Plat{Macros}}, "__MARM_${ABI}__";
+	}
+
+	if ($TrgType{Basic}=~/^(DLL|EXE)$/o) { # this macro may soon be removed
+		push @{$Plat{Macros}},'__'.$TrgType{Basic}.'__';
+	}
+
+#	add the macros defined in the .mmp file
+	push @{$Plat{Macros}}, &Mmp_Macros;
+
+# set up a hash containing the start paths for various things
+	undef %Path;
+
+#	set up ASSP link path - this is the path where the target looks for ASSP-specific import libraries
+        $Path{ASSPLink}="$E32env::Data{LinkPath}$Plat{ASSP}\\";
+
+#	set up build path
+	my $BldInfPath=cwd;
+	$BldInfPath=~s-/-\\-go;						# separator from Perl 5.005_02+ is forward slash
+	$BldInfPath=~s/^(.:)//o;					# remove drive letter
+	$BldInfPath=~s-^(.*[^\\])$-$1\\-o;			# ensure workpath ends with a backslash
+	$Path{Bld}=join('', &Path_Chop($E32env::Data{BldPath}), $BldInfPath, &Path_Split('Base',$MMPFILE), "\\$Plat{Real}\\");
+	my $CurFile=&Path_Split('File',$SRCFILE);
+	my $BaseName=&Path_Split('Base',$SRCFILE);
+	
+	if ((not -e $SRCFILE) || (-M $SRCFILE > -M $MMPFILE)) {
+		# only create the file if it's older than the .MMP file
+		CreateExtraFile($SRCFILE,$Text);
+	}
+	 my %CurSource;
+	 $CurSource{SrcPath}=$SrcPath;
+	 $CurSource{CurFile}=$CurFile;
+	 $CurSource{BaseTrg}=$BaseName;
+	 push @SourceStruct, \%CurSource;
+}
+sub AddPlatMacros (@) {
+# allows modules to add extra macros to the platform macro list
+	push @{$Plat{Macros}},@_;
+}
+sub AifRef () {
+	$CurAifRef;
+}
+sub AifStructRef () {
+	\@AifStruct;
+}
+sub AllowDllData () {
+	$AllowDllData;
+}
+sub CompressTarget () {
+	$CompressTarget;
+}
+sub BuildAsARM () {
+	return 0 if $Options{ithumb};
+
+=== CL_GCC: GESTIONE MACRO ===
+my $Makecmd;
+my %ABILibPath=();
+sub PMStartBldList($) {
+	($Makecmd) = @_;
+	my $ABI=&main::ABI;
+	my $UnderlyingABI=PMUnderlyingABI($ABI);
+	my $BaseTrg=&main::BaseTrg;
+	my $BasicTrgType=&main::BasicTrgType;
+	my @BldList=&main::BldList;
+	my @ChopRTWSysIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::SysIncPaths));
+	my @ChopRTWUserIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::UserIncPaths));
+	my $DefFile=&main::DefFile;
+	my $EPOCPath=&main::EPOCPath;
+	my $LinkAs=&main::LinkAs;
+	my $LibPath=&main::LibPath;
+	my @MacroList=&main::MacroList();
+	my $VariantFile=&main::VariantFile();
+	my $Plat=&main::Plat;
+	my $Trg=&main::Trg;
+	my $TrgType=&main::TrgType;
+	my @UidList=&main::UidList;	
+	my $WarningLevel=&main::CompilerOption("GCC");
+	my $ExportLibrary=&main::ExportLibrary;
+	my $NoExportLibrary=&main::NoExportLibrary;
+	my $SystemTrg = SystemTarget();
+	my %Version = &main::Version();
+	my $ExtraExportLibrary;
+	my $PrimaryExportLibrary = $ExportLibrary;
+	unless ($Version{explicit}) {
+		$ExtraExportLibrary = $ExportLibrary;
+		$ExtraExportLibrary =~ s/\{(\d|a|b|c|d|e|f){8}\}//i;
+		$PrimaryExportLibrary = $ExtraExportLibrary;
+	}
+
+#	set up LinkAs
+	$UidList[2]=~/^0x(.*)$/o;
+			"GCC$_ = ${GccPrefix}gcc"
+		);
+		if (/REL$/o) {
+			&main::Output(
+				      ' -s -fomit-frame-pointer ',
+				      $PlatOpt{Optimize}
+			);
+		}
+		elsif (/DEB$/o) {
+			&main::Output(
+				' -g'
+			);
+			unless (&main::SrcDbg) {
+			    &main::Output(
+			    	' ', $PlatOpt{Optimize}
+			    );
+			}
+		}
+		&main::Output(
+			' $(GCCFLAGS)'
+		);
+		foreach (&main::MacroList($_)) {
+			&main::Output(
+				" -D$_"
+			);
+		}
+		&main::Output(
+			" \$(GCCDEFS)\n"
+		);
+	}
+	&main::Output(
+		"\n",
+		"\n"
+	);
+	
+	foreach (@BldList) {
+		&main::Output(
+			"$_ :"
+		);
+
+		if ($BasicTrgType !~ /IMPLIB/io) {
+
+=== CL_GCCE: GESTIONE MACRO ===
+31:	ComputeToolChainCompilerOpts
+42:	SelectLangOptions
+71:sub ComputeToolChainCompilerOpts{
+174:sub SelectLangOptions {
+}
+
+sub InitToolChain(@) {
+}
+
+sub Set_Compiler_Options() {
+}
+
+sub SysTrg () {
+	return 1 if &main::SystemTrg;
+	my $ExportLibrary=&main::ExportLibrary;
+	return 1 if ($ExportLibrary =~ /EKERN/i);
+	my $Trg=&main::Trg;
+	return 1 if ($Trg =~ /KSRT/i);
+	return 0;
+}
+
+sub GetRTLibList() {
+	# The scppnwdl.dso should come before drtrvct2_2.dso
+	my @RtLib = ('dfpaeabi.dso', "dfprvct2_2.dso", 'drtaeabi.dso', 'drtaeabi.dso'.&main::ArchiveObjectOption('VtblExports.o'), 'scppnwdl.dso', "drtrvct2_2.dso");
+	return @RtLib;
+}
+
+sub GetLibList() {
+	my @LibList = ('-lsupc++', '-lgcc');
+	return @LibList;
+}
+
+sub GetLibPath($) {
+	my $gnulibgccPath;
+	open PIPE, "arm-none-symbianelf-g++ $_[0] 2>&1 | ";
+	while(<PIPE>){
+		$gnulibgccPath = $_;
+		$gnulibgccPath =~ s/\//\\/g;
+	}
+	close PIPE;
+	my $SearchlibgccDir = &main::Path_Chop(&main::Path_Split('Path', $gnulibgccPath));
+	my $LibPath = (" -L\"$SearchlibgccDir\"");
+
+	return $LibPath;
+}
+
+sub GetToolChainAsmFileList() {
+}
+
+sub IsTargetRT() {
+}
+
+sub GetToolChainHelp_Mmp {
+}
+
+sub GetToolChainIncDir {
+	my $libgccPath;
+	open PIPE, "arm-none-symbianelf-g++ -print-libgcc-file-name 2>&1 | ";
+	while(<PIPE>){
+		$libgccPath = $_;
+		$libgccPath =~ s/\//\\/g;
+	}
+	close PIPE;
+	my $IncPath = &main::Path_Chop(&main::Path_Split('Path', $libgccPath));
+	return "$IncPath\\include";
+}
+
+sub GetToolChainPreInclude {
+	my $IncPath = &main::Path_Chop(&main::EPOCIncPath);
+	$IncPath =~ s/\\/\//g;
+	return "-include $IncPath\/GCCE\/GCCE.h";
+}
+
+sub GetToolChainPrefixFile {
+	my $IncPath = &main::Path_Chop(&main::EPOCIncPath);
+	return "$IncPath\/GCCE\/GCCE.h";
+}
+
+sub SelectLangOptions {
+	my ($Ext) = @_;
+	$preinclude = &GetToolChainPreInclude;
+	if ($Ext=~/^.cpp$/) {
+		return " -x c++ $preinclude ";
+	}
+	if ($Ext=~/^.cia$/) {
+		return " -x c++ -S -Wa,-adln ";
+	}
+	if ($Ext=~/^.c$/) {
+		return " -x c $preinclude ";
+	}
+	return '';
+}
+
+sub ArchiveObjectOption {
+# Alas! Couldn't find a way to say the object within the archive
+# even if we knew which object contains some of the symbols(like,
+# _E32Dll or _E32Startup). Till we find a way, we are ignoring the
+# object file in case of GNU link command. E.g. while for RVCT linker
+# we say edll.lib(uc_dll_.o), for GNU linker, we say only edll.lib
+
+	return '';
+}
+
+sub EntryPointOption($) {
+	my $EPOption = GetToolChainOption(ENTRY);
+	$EPOption .= "@_";
+#Start with an undefined reference to this symbol so that 
+#linker ropes in the object defining this symbol definition.
+	$EPOption .= " -u @_";
+	return $EPOption;
+}
+
+sub IsMapOptAvail() {
+	open PIPE, "arm-none-symbianelf-g++ -v 2>&1 | ";
+	while(<PIPE>){
+		
+		if($_ =~ /gcc version (.*) \(release\).*/i)
+		{
+			if($1 lt "3.4.3")
+			{
+				return 0;
+			}
+			elsif($_ =~ /gcc version (.*) \(release\) \(CodeSourcery ARM (.*) (\d*)\)/i)
+			{
+				if($1 eq "3.4.3" && uc $2 ne "Q1B" && $3 ge 2005)
+
+=== RICERCA UNICODE NELLA CONFIGURAZIONE GCCE ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:49:	UDEB=>['_DEBUG','_UNICODE'],
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:50:	UREL=>['NDEBUG','_UNICODE']
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/evalidcompare.pm:261:	||  ($uid1==0x10003b0b && $uid2==0x1000006d && $checksum==0x75e21a1d)  # unicode
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makhelp.pm:153:#	Furthermore, build macros _UNICODE, _DEBUG or _NDEBUG aren't listed - the _UNICODE
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:12:@UTF::EXPORT=qw(Utf8ToUnicode UnicodeToUtf8);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:16:sub Utf8ToUnicode
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:18:	my $Unicode = shift;  
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:20:	my $UnicodeTemplate = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:22:	my $UnicodeIndex = 0;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:25:	my @UnicodeUnpacked = (); 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:38:			$UnicodeUnpacked[$UnicodeIndex] = $currentUtf8Byte;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:43:			my $currentUnicodeCharacter=(($currentUtf8Byte&0x1f)<<6);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:50:			$currentUnicodeCharacter|=($currentUtf8Byte&0x3f);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:51:			$UnicodeUnpacked[$UnicodeIndex] = $currentUnicodeCharacter;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:56:			my $currentUnicodeCharacter=(($currentUtf8Byte&0x0f)<<12);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:63:			$currentUnicodeCharacter|=(($currentUtf8Byte&0x3f)<<6);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:70:			$currentUnicodeCharacter|=($currentUtf8Byte&0x3f);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:71:			$UnicodeUnpacked[$UnicodeIndex] = $currentUnicodeCharacter;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:76:			my $currentUnicodeCharacter=(($currentUtf8Byte&0x07)<<8);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:83:			$currentUnicodeCharacter|=(($currentUtf8Byte&0x3f)<<2);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:84:			if ($currentUnicodeCharacter<0x0040)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:88:			$currentUnicodeCharacter-=0x0040;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:89:			if ($currentUnicodeCharacter>=0x0400)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:99:			$currentUnicodeCharacter|=(($currentUtf8Byte&0x30)>>4);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:100:			$UnicodeUnpacked[$UnicodeIndex] = (0xd800|$currentUnicodeCharacter);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:101:			$currentUnicodeCharacter=(($currentUtf8Byte&0x0f)<<6);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:108:			$currentUnicodeCharacter|=($currentUtf8Byte&0x3f);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:109:			++$UnicodeIndex;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:110:			$UnicodeUnpacked[$UnicodeIndex] = (0xdc00|$currentUnicodeCharacter);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:116:		++$UnicodeIndex;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:119:	$$Unicode = (); 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:120:	$$Unicode = pack "$UnicodeTemplate*", @UnicodeUnpacked;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:121:	return $UnicodeIndex;  
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:124:sub UnicodeToUtf8
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:127:	my $Unicode = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:128:	my $UnicodeTemplate = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:130:	my $UnicodeIndex = 0;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:131:	my $numOfBytes = length($Unicode);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:132:	my @UnicodeUnpacked = unpack "$UnicodeTemplate*", $Unicode;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:137:		# exit the loop if no more in the UnicodeUnpacked
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:138:		if ($UnicodeIndex > $#UnicodeUnpacked)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:143:		my $currentUnicodeCharacter=$UnicodeUnpacked[$UnicodeIndex];
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:144:		if (($currentUnicodeCharacter&0xff80)==0x0000)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:146:			$Utf8Unpacked[$Utf8Index]= $currentUnicodeCharacter;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:148:		elsif (($currentUnicodeCharacter&0xf800)==0x0000)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:151:			$Utf8Unpacked[$Utf8Index]= (0xc0 | $currentUnicodeCharacter >> 6);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:153:			$Utf8Unpacked[$Utf8Index]= (0x80 | $currentUnicodeCharacter&0x3f);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:155:		elsif (($currentUnicodeCharacter&0xfc00)==0xd800)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:157:			$currentUnicodeCharacter+=0x0040;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:158:			$Utf8Unpacked[$Utf8Index]= (0xf0|(($currentUnicodeCharacter>>8)&0x07));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:160:			$Utf8Unpacked[$Utf8Index]= (0x80|(($currentUnicodeCharacter>>2)&0x3f));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:161:			my $currentUtf8Byte=(0x80|(($currentUnicodeCharacter&0x03)<<4));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:162:			++$UnicodeIndex;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:163:			$currentUnicodeCharacter=$UnicodeUnpacked[$UnicodeIndex];
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:164:			if (($currentUnicodeCharacter&0xfc00)!=0xdc00)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:168:			$currentUtf8Byte|=(($currentUnicodeCharacter>>6)&0x0f);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:172:			$Utf8Unpacked[$Utf8Index]= (0x80| ($currentUnicodeCharacter&0x3f));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:176:			$Utf8Unpacked[$Utf8Index]= (0xe0|($currentUnicodeCharacter>>12));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:178:			$Utf8Unpacked[$Utf8Index]= (0x80|(($currentUnicodeCharacter>>6)&0x3f));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:180:			$Utf8Unpacked[$Utf8Index]= (0x80| ($currentUnicodeCharacter&0x3f));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:183:		++$UnicodeIndex;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/xml/dom.pm:213:# Converts an integer (Unicode - ISO/IEC 10646) to a UTF-8 encoded character 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/xml/dom.pm:242:    croak "number is too large for Unicode [$n] in &XmlUtf8Encode";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/xml/dom.pm:4835:Characters with Unicode values > 127 are now also supported.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/xml/dom.pm:4911:Appendix C.3 of [UNICODE] and Amendment 1 of [ISO-10646]).
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/dom.pm:298:# Converts an integer (Unicode - ISO/IEC 10646) to a UTF-8 encoded character 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/dom.pm:327:    croak "number is too large for Unicode [$n] in &XmlUtf8Encode";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/dom.pm:4889:Characters with Unicode values > 127 are now also supported.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/dom.pm:4965:Appendix C.3 of [UNICODE] and Amendment 1 of [ISO-10646]).
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:117:					 $uni{XML::UM::unicode_to_utf8($uni)} = $prefix . chr ($byte++);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:239:# Convert UTF-8 byte sequence to Unicode index; then to '&#xNN;' string
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:242:    my $n = utf8_to_unicode (shift);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:248:    my $n = utf8_to_unicode (shift);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:253:# to its Unicode index.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:254:sub utf8_to_unicode	 # static
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:286:# Converts a Unicode character index to the byte sequence
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:288:sub unicode_to_utf8	# static
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:309:    croak "number [$n] is too large for Unicode in \&unicode_to_utf8";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:314:#?? Unicode-index to encoded-str. I got stuck...
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:442:Defines how Unicode characters not found in the mapping file (of the 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:452:I'm not exactly sure about which Unicode characters in the range (0 .. 127) 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/filter/detectws.pm:276:#?? add support for full Unicode
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/handler/composer.pm:735:Defines how Unicode characters not found in the mapping file (of the 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/e32variant.pm:11:our @predef = qw(__BIG_ENDIAN__ __CW32__ _UNICODE _FS_EXTENSION);
+
+=== END ===
