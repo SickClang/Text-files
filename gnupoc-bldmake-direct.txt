@@ -1,0 +1,29 @@
+GNUPOC BLDMAKE DIRECT TEST
+Data: Sun Nov 29 20:50:03 CET 2026
+
+=== AMBIENTE ===
+PERL=/data/data/com.termux/files/usr/bin/perl
+GROUP=/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group
+EPOCROOT=/data/data/com.termux/files/home/symbian-sdks/S60_30/
+
+=== ARGOMENTI DI TEST ===
+ARG[0]=bldfiles
+
+=== ESECUZIONE DIRETTA ===
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 43.
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 68.
+Use of uninitialized value shift(@ARGV) in uc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl line 85.
+
+DIRECT_EXIT=0
+
+=== FILE NEL GROUP DOPO IL TEST ===
+Icons_scalable_dc.mk (1092 bytes)
+bld.inf (626 bytes)
+helloworldbasic.mmp (1496 bytes)
+
+=== DIRECTORY BUILD ===
+
+=== FILE ABLD NELL'SDK ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld
+
+FINE TEST
