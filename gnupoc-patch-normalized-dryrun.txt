@@ -1,0 +1,180 @@
+GnuPoc normalized dry-run
+Data: Sun Nov 29 19:53:55 CET 2026
+
+================================
+TOOLS
+================================
+FILE ASSENTE: abld
+FILE ASSENTE: aiftool
+FILE ASSENTE: bldmake
+FILE ASSENTE: bmconv
+FILE ASSENTE: cjpeg
+FILE ASSENTE: def2dll
+FILE ASSENTE: elf2e32
+FILE ASSENTE: elftran
+FILE ASSENTE: epoc
+FILE ASSENTE: eshell
+FILE ASSENTE: extmake
+FILE ASSENTE: genbldinf.pl
+FILE ASSENTE: gendirective
+FILE ASSENTE: genstubs
+FILE ASSENTE: makekeys
+FILE ASSENTE: makesis
+FILE ASSENTE: makmake
+FILE ASSENTE: mifconv
+FILE ASSENTE: petran
+FILE ASSENTE: pfsdump
+FILE ASSENTE: rcomp
+FILE ASSENTE: rtf2ptml
+FILE ASSENTE: setupcomms
+FILE ASSENTE: signsis
+FILE ASSENTE: tranasm
+
+File esistenti copiati: 60
+File assenti: 25
+Patch normalizzata: 0 CR
+
+Esecuzione dry-run...
+checking file abld
+checking file abld.pl
+checking file aiftool
+checking file armutl.pm
+checking file bldmake
+checking file bldmake.pl
+checking file bmconv
+checking file bpabiutl.pm
+checking file checkgcc.pm
+checking file cjpeg
+checking file cl_arm.pm
+checking file cl_bpabi.pm
+checking file cl_codewarrior.pm
+checking file cl_generic.pm
+checking file cl_tools.pm
+checking file cnvtool.pl
+checking file compilation_config/armv5_abiv2.mk
+checking file compilation_config/gcce.mk
+checking file cshlpcmp.pl
+checking file cshlpcmp/perl/asptmlfl.pm
+checking file cshlpcmp/perl/cshlpfl.pm
+checking file cshlpcmp/perl/csptmlfl.pm
+checking file cshlpcmp/perl/custfile.pm
+checking file cshlpcmp/perl/parastyle.pm
+checking file cshlpcmp/perl/projfile.pm
+checking file cshlpcmp/perl/rtffile.pm
+checking file def2dll
+checking file def2dll.bat
+checking file defutl.pm
+checking file e32env.pm
+checking file e32plat.pm
+checking file e32tpver.pm
+checking file e32variant.pm
+checking file efreeze.pl
+checking file elf2e32
+checking file elftran
+checking file epoc
+checking file epoc.pl
+checking file epocaif.pl
+checking file epocmbm.pl
+checking file epocrc.pl
+checking file eshell
+checking file eshell.pl
+checking file extmake
+checking file fixupsym.pl
+checking file fixviafile.pl
+checking file genbldinf.pl
+checking file gendirective
+checking file genstubs
+checking file genutl.pm
+checking file hpsym.pl
+checking file ide_cw.pm
+checking file lockit_info.pm
+checking file makdeps.pm
+checking file makedef.pl
+checking file makekeys
+checking file makesis
+checking file makhelp.pm
+checking file makmake
+checking file makmake.pl
+checking file maksym.pl
+checking file memtrace.pl
+checking file mifconv
+checking file mmp.pm
+checking file modload.pm
+checking file output.pm
+checking file pathutl.pm
+checking file perllib/args.pm
+checking file perllib/devtools.pm
+checking file perllib/params.pm
+checking file perllib/xml/dom.pm
+checking file petran
+checking file pfsdump
+checking file prepdef.pl
+checking file prepfile.pm
+checking file preprocessor.pm
+checking file rcomp
+checking file rtf2ptml
+checking file scanlog.pl
+checking file setupcomms
+checking file signsis
+checking file tranasm
+checking file tranasm.bat
+checking file trgtype.pm
+checking file winutl.pm
+
+EXIT=0
+HUNKS_FAILED=0
+HUNKS_SUCCEEDED=0
+FILE_NON_TROVATI=0
+
+================================
+INCLUDE
+================================
+FILE ASSENTE: AknQueryDialog.h
+FILE ASSENTE: SenSoapMessage.h
+
+File esistenti copiati: 9
+File assenti: 2
+Patch normalizzata: 0 CR
+
+Esecuzione dry-run...
+can't find file to patch at input line 5
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|diff --git a/AknQueryDialog.h b/AknQueryDialog.h
+|index 1f51131..b6fcc7c 100644
+|--- a/AknQueryDialog.h
+|+++ b/AknQueryDialog.h
+--------------------------
+No file to patch.  Skipping patch.
+1 out of 1 hunk ignored
+can't find file to patch at input line 18
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|diff --git a/SenSoapMessage.h b/SenSoapMessage.h
+|index 30f9d0d..e2492e3 100644
+|--- a/SenSoapMessage.h
+|+++ b/SenSoapMessage.h
+--------------------------
+No file to patch.  Skipping patch.
+1 out of 1 hunk ignored
+checking file asn1dec.h
+checking file attrlut.h
+checking file coecntrl.h
+checking file d32locd.h
+checking file eikmenup.h
+checking file gcce/gcce.h
+checking file imageconversion.h
+checking file miutmsg.h
+checking file mmf/common/mmfcontrollerpluginresolver.h
+
+EXIT=1
+HUNKS_FAILED=0
+HUNKS_SUCCEEDED=0
+FILE_NON_TROVATI=2
+
+================================
+FINE TEST
+SDK originale e backup non modificati.
+Staging: /data/data/com.termux/files/usr/tmp/gnupoc-normalized-dryrun
