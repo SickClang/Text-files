@@ -1,0 +1,163 @@
+=== USER PANIC MACRO TEST ===
+Sun Nov 29 17:33:25 CET 2026
+
+=== SDK HEADER CONTEXT ===
+	{
+public:
+	inline RThread();
+	IMPORT_C TInt Create(const TDesC& aName, TThreadFunction aFunction, TInt aStackSize, TInt aHeapMinSize, TInt aHeapMaxSize, TAny *aPtr, TOwnerType aType=EOwnerProcess);
+	IMPORT_C TInt Create(const TDesC& aName, TThreadFunction aFunction, TInt aStackSize, RAllocator* aHeap, TAny* aPtr, TOwnerType aType=EOwnerProcess);
+	IMPORT_C TInt Open(const TDesC& aFullName, TOwnerType aType=EOwnerProcess);
+	IMPORT_C TInt Open(TThreadId aID, TOwnerType aType=EOwnerProcess);
+	IMPORT_C TThreadId Id() const;
+	IMPORT_C void Resume() const;
+	IMPORT_C void Suspend() const;
+	/**
+	@publishedAll
+	@deprecated Use User::RenameThread() instead
+	*/
+	inline static TInt RenameMe(const TDesC& aName);
+
+	IMPORT_C void Kill(TInt aReason);
+	IMPORT_C void Terminate(TInt aReason);
+	IMPORT_C void Panic(const TDesC& aCategory,TInt aReason);
+	IMPORT_C TInt Process(RProcess& aProcess) const;
+	IMPORT_C TThreadPriority Priority() const;
+	IMPORT_C void SetPriority(TThreadPriority aPriority) const;
+	IMPORT_C TProcessPriority ProcessPriority() const;
+	IMPORT_C void SetProcessPriority(TProcessPriority aPriority) const;
+	IMPORT_C TInt RequestCount() const;
+	IMPORT_C TExitType ExitType() const;
+	IMPORT_C TInt ExitReason() const;
+	IMPORT_C TExitCategoryName ExitCategory() const;
+	IMPORT_C void RequestComplete(TRequestStatus*& aStatus,TInt aReason) const;
+	IMPORT_C void RequestSignal() const;
+	IMPORT_C void Logon(TRequestStatus& aStatus) const;
+	IMPORT_C TInt LogonCancel(TRequestStatus& aStatus) const;
+	IMPORT_C void HandleCount(TInt& aProcessHandleCount, TInt& aThreadHandleCount) const;
+	IMPORT_C void Context(TDes8& aDes) const;
+	IMPORT_C TInt StackInfo(TThreadStackInfo& aInfo) const;
+	IMPORT_C TInt GetCpuTime(TTimeIntervalMicroSeconds& aCpuTime) const;
+The process itself is a kernel object.
+*/
+class RProcess : public RHandleBase
+	{
+public:
+	inline RProcess();
+	IMPORT_C TInt Create(const TDesC& aFileName,const TDesC& aCommand,TOwnerType aType=EOwnerProcess);
+	IMPORT_C TInt Create(const TDesC& aFileName,const TDesC& aCommand,const TUidType &aUidType, TOwnerType aType=EOwnerProcess);
+	IMPORT_C TInt Open(const TDesC& aName,TOwnerType aType=EOwnerProcess);
+	IMPORT_C TInt Open(TProcessId aId,TOwnerType aType=EOwnerProcess);
+	IMPORT_C TUidType Type() const;
+	IMPORT_C TProcessId Id() const;
+	/**
+	@publishedAll
+	@deprecated Use User::RenameProcess() instead
+	*/
+	inline static TInt RenameMe(const TDesC& aName);
+
+	IMPORT_C void Kill(TInt aReason);
+	IMPORT_C void Terminate(TInt aReason);
+	IMPORT_C void Panic(const TDesC& aCategory,TInt aReason);
+	IMPORT_C void Resume();
+	IMPORT_C TFileName FileName() const;
+	IMPORT_C TExitType ExitType() const;
+	IMPORT_C TInt ExitReason() const;
+	IMPORT_C TExitCategoryName ExitCategory() const;
+	IMPORT_C TProcessPriority Priority() const;
+	IMPORT_C void SetPriority(TProcessPriority aPriority) const;
+    IMPORT_C TBool JustInTime() const;
+    IMPORT_C void SetJustInTime(TBool aBoolean) const; 
+	IMPORT_C void Logon(TRequestStatus& aStatus) const;
+	IMPORT_C TInt LogonCancel(TRequestStatus& aStatus) const;
+	IMPORT_C TInt GetMemoryInfo(TModuleMemoryInfo& aInfo) const;
+	inline TInt Open(const TFindProcess& aFind,TOwnerType aType=EOwnerProcess);
+	IMPORT_C void Rendezvous(TRequestStatus& aStatus) const;
+	IMPORT_C TInt RendezvousCancel(TRequestStatus& aStatus) const;
+Functions are also provided to support debugging of memory leaks. These function 
+calls can be written explicitly or can be generated using a corresponding 
+macro - the advantage of using a macro is that the function call is only 
+generated for debug builds.
+
+A final category of functions, which includes User::BinarySearch() and User::QuickSort(), 
+are just useful functions which have no other natural home.
+
+@see RThread
+@see RHeap
+*/
+class User : public UserHeap
+    {
+public:
+    // Execution control
+	IMPORT_C static void InitProcess();			/**< @internalComponent */
+    IMPORT_C static void Exit(TInt aReason);
+    IMPORT_C static void Panic(const TDesC& aCategory,TInt aReason);
+    IMPORT_C static void HandleException(TAny* aInfo);	/**< @internalComponent */
+    // Cleanup support
+    IMPORT_C static void Leave(TInt aReason);
+    IMPORT_C static void LeaveNoMemory();
+    IMPORT_C static TInt LeaveIfError(TInt aReason);
+    IMPORT_C static TAny* LeaveIfNull(TAny* aPtr);
+    IMPORT_C static TTrapHandler* SetTrapHandler(TTrapHandler* aHandler);
+    IMPORT_C static TTrapHandler* TrapHandler();
+    IMPORT_C static TTrapHandler* MarkCleanupStack();   /**< @internalComponent */
+    IMPORT_C static void UnMarkCleanupStack(TTrapHandler* aHandler);   /**< @internalComponent */
+	IMPORT_C static void LeaveEnd();	/**< @internalComponent */
+    // Infoprint
+    IMPORT_C static TInt InfoPrint(const TDesC& aDes);
+    // Asynchronous service support
+    IMPORT_C static void RequestComplete(TRequestStatus*& aStatus,TInt aReason);
+    IMPORT_C static void WaitForAnyRequest();
+    IMPORT_C static void WaitForRequest(TRequestStatus& aStatus); 
+    IMPORT_C static void WaitForRequest(TRequestStatus& aStatus1,TRequestStatus& aStatus2);
+
+=== MACRO DEFINITIONS ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1028:#define _L16(a) (TPtrC16((const TText16 *)L ## a))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1060:#define _LIT16(name,s) const static TLitC16<sizeof(L##s)/2> name={sizeof(L##s)/2-1,L##s}
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1095:#define _L(a) (TPtrC((const TText *)L ## a))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1130:#define _LIT(name,s) const static TLitC<sizeof(L##s)/2> name={sizeof(L##s)/2-1,L##s}
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1167:#define _L(a) (TPtrC((const TText *)(a)))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1202:#define _LIT(name,s) const static TLitC<sizeof(s)> name={sizeof(s)-1,s}
+
+=== SOURCE ===
+#include <e32std.h>
+
+void TestPanicMacro()
+{
+    User::Panic(_L("MacroTest"), KErrGeneral);
+}
+
+=== PREPROCESSOR OUTPUT ===
+PREPROCESS_EXIT=0
+14836- { return User::RenameThread(aName); }
+14837-inline TInt RProcess::RenameMe(const TDesC& aName)
+14838- { return User::RenameProcess(aName); }
+14839-# 4893 "/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h" 2
+14840-# 2 "/data/data/com.termux/files/usr/tmp/panic_macro_test.cpp" 2
+14841-
+14842-void TestPanicMacro()
+14843-{
+14844:    User::Panic((TPtrC((const TText *)("MacroTest"))), KErrGeneral);
+14845-}
+
+=== RELEVANT MACRO DEFINITIONS IN PREPROCESSED FILE ===
+438:#define _L16(a) (TPtrC16((const TText16 *)L ## a))
+442:#define _LIT16(name,s) const static TLitC16<sizeof(L ##s)/2> name={sizeof(L ##s)/2-1,L ##s}
+446:#define _L(a) (TPtrC((const TText *)(a)))
+450:#define _LIT(name,s) const static TLitC<sizeof(s)> name={sizeof(s)-1,s}
+
+=== OBJECT COMPILATION ===
+COMPILE_EXIT=0
+
+=== UNDEFINED SYMBOLS: DEMANGLED ===
+         U User::Panic(TDesC8 const&, int)
+         U TPtrC8::TPtrC8(unsigned char const*)
+         U __aeabi_unwind_cpp_pr1
+
+=== UNDEFINED SYMBOLS: RAW ===
+         U _ZN4User5PanicERK6TDesC8i
+         U _ZN6TPtrC8C1EPKh
+         U __aeabi_unwind_cpp_pr1
+
+=== END ===
+Sun Nov 29 17:33:26 CET 2026
