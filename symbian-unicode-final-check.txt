@@ -1,0 +1,325 @@
+=== GCCE UNICODE FINAL CHECK ===
+Sun Nov 29 17:42:37 CET 2026
+
+=== FILE: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm ===
+34-	GetLibList
+35-	GetRTLibList
+36-	IsTargetRT
+37-	GetToolChainAsmFileList
+38-	GetToolChainIncDir
+39:	GetToolChainPreInclude
+40-	GetToolChainPrefixFile
+41-	GetToolChainHelp_Mmp
+42-	SelectLangOptions
+43-	ArchiveObjectOption
+44-	EntryPointOption
+--
+46-
+47-sub GetToolChainOption($){
+48-
+49-	my $key = $_[0];
+50-
+51:	if (defined $PlatToolChainHashTbl{$key})
+52-	{
+53-		if(uc $key eq "MAP")
+54-		{
+55-			if(IsMapOptAvail() eq 0)
+56-			{
+--
+59-		}
+60-		return $PlatToolChainHashTbl{$key};
+61-	}
+62-	else
+63-	{
+64:		print "cl_gcce.pm : $key is not defined in tool options \n";
+65-		return 0;
+66-	}
+67-
+68-}
+69-
+--
+91-
+92-	my $Linker = $PlatToolChainHashTbl{TOOLPREFIX} . $PlatToolChainHashTbl{LINKER};
+93-	$Linker .= GetLibPath("-print-file-name=libsupc++.a");
+94-	$Linker .= GetLibPath("-print-libgcc-file-name");
+95-	$Linker .= " --target1-abs";
+96:	$Linker .= " --no-undefined -nostdlib";
+97-	$Linker .= " -Ttext 0x8000 -Tdata  0x400000 ";
+98-	return $Linker;
+99-
+100-}
+101-
+--
+158-	close PIPE;
+159-	my $IncPath = &main::Path_Chop(&main::Path_Split('Path', $libgccPath));
+160-	return "$IncPath\\include";
+161-}
+162-
+163:sub GetToolChainPreInclude {
+164-	my $IncPath = &main::Path_Chop(&main::EPOCIncPath);
+165-	$IncPath =~ s/\\/\//g;
+166-	return "-include $IncPath\/GCCE\/GCCE.h";
+167-}
+168-
+--
+171-	return "$IncPath\/GCCE\/GCCE.h";
+172-}
+173-
+174-sub SelectLangOptions {
+175-	my ($Ext) = @_;
+176:	$preinclude = &GetToolChainPreInclude;
+177-	if ($Ext=~/^.cpp$/) {
+178:		return " -x c++ $preinclude ";
+179-	}
+180-	if ($Ext=~/^.cia$/) {
+181-		return " -x c++ -S -Wa,-adln ";
+182-	}
+183-	if ($Ext=~/^.c$/) {
+184:		return " -x c $preinclude ";
+185-	}
+186-	return '';
+187-}
+188-
+189-sub ArchiveObjectOption {
+190-# Alas! Couldn't find a way to say the object within the archive
+191-# even if we knew which object contains some of the symbols(like,
+192-# _E32Dll or _E32Startup). Till we find a way, we are ignoring the
+193:# object file in case of GNU link command. E.g. while for RVCT linker
+194-# we say edll.lib(uc_dll_.o), for GNU linker, we say only edll.lib
+195-
+196-	return '';
+197-}
+198-
+199-sub EntryPointOption($) {
+200-	my $EPOption = GetToolChainOption(ENTRY);
+201-	$EPOption .= "@_";
+202:#Start with an undefined reference to this symbol so that 
+203-#linker ropes in the object defining this symbol definition.
+204-	$EPOption .= " -u @_";
+205-	return $EPOption;
+206-}
+207-
+
+=== FILE: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm ===
+213-	$Dlltool=$ToolPrefix.'dlltool';
+214-	$Archive=$ToolPrefix.'ar';
+215-	$Link=$ToolPrefix.'ld';
+216-	$Objcopy=$ToolPrefix.'objcopy';
+217-
+218:	&Generic_Header(1,$Makecmd);	# define standard things using relative paths
+219-
+220-#	GCC needs a fully-qualified path
+221-	if ($ENV{'PATH'} !~ m/[a-zA-z]{1}:{1}.[^;]*epoc32\\gcc\\bin/i) {
+222-		if ($Makecmd eq "nmake") {
+223-			&main::Output(
+--
+260-		"\n",
+261-		"\n"
+262-	);
+263-
+264-	&main::Output(
+265:		"GCCFLAGS=$PlatOpt{Gcc} \\\n",
+266-		"\t\t-pipe -c -nostdinc -Wall -Wno-ctor-dtor-privacy -Wno-unknown-pragmas $WarningLevel\n",
+267-		"\n"
+268-	);
+269-
+270-	&main::Output(
+--
+299-			    	' ', $PlatOpt{Optimize}
+300-			    );
+301-			}
+302-		}
+303-		&main::Output(
+304:			' $(GCCFLAGS)'
+305-		);
+306-		foreach (&main::MacroList($_)) {
+307-			&main::Output(
+308-				" -D$_"
+309-			);
+
+=== FILE: /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk ===
+50-
+51-# Option to ensure that the debug format is of DWARF3 format
+52-DEBUG_FORMAT=
+53-
+54-# Specific compiler options for a UDEB build
+55:SYMBIAN_UDEB_CCFLAGS= $(DEBUG_OPTION) $(DEBUG_FORMAT) $(DEBUG_OPTIMISATION)
+56-
+57-#-------------------------
+58-# Target Processor Options 
+59-#-------------------------
+60-
+--
+65-ARM_INSTRUCTION_SET=
+66-
+67-# Option to generate the approproate thumb instruction set.
+68-THUMB_INSTRUCTION_SET=
+69-
+70:# Compiler define for thumb instruction set
+71:COMPILER_THUMB_DEFINES=
+72-
+73:# Compiler define for interwork
+74:COMPILER_INTERWORK_DEFINES=
+75-
+76-# Option to specify the floating point conformance. 
+77-FPMODE_OPTION=
+78-
+79-# Compiler option to select softvfp mode
+--
+176-#---------------------------
+177-
+178-# Option to specify the location of the header files
+179-INCLUDE_OPTION=-I
+180-
+181:# Preinclude file for that compiler that contains all the compiler specific definitions
+182-# required by the Symbian OS source code.
+183:PREINCLUDE_OPTION=-include $(EPOCROOT)EPOC32/INCLUDE/GCCE/GCCE.h
+184-
+185-# Option to control the search for the header files. For example, if we do not want to do a search in the
+186-# standard include directory of C++, then can restrict it by providing the appropriate option.
+187-HEADER_FILES_CONTROL_OPTION=-nostdinc
+188-
+--
+195-
+196-# Optimization Level in RELEASE mode
+197-REL_OPTIMISATION=
+198-
+199-# Specific compiler options for a UREL build
+200:SYMBIAN_UREL_CCFLAGS=$(REL_OPTIMISATION)
+201-
+202-#---------------------------------
+203-# Symbol Attribute Setting Options
+204-#---------------------------------
+205-
+--
+208-
+209-# Option to specify the output of the toolchain
+210-OUTPUT_OPTION=-o
+211-
+212-# Common compiler options for compiling programs targeted at Symbian OS
+213:CCFLAGS=$(SYMBIAN_CC_MESSAGE_OPTION) $(EXCEPTIONS) $(TARGET_ARCH_OPTION) $(ENUM_OPTION) $(OWN_LIBRARY_OPTION) $(FPMODE_OPTION) $(EXPORT_VTBL_OPTION) $(VFE_OPTION) $(AAPCS_OPTION) $(TEMP_FILES_OPTION) $(HEADER_FILES_CONTROL_OPTION) $(COMPILE_ONLY_OPTION) $(EXTRA_CC_OPTION)
+214-
+215-#------------------
+216-# Linker Options
+217-#------------------
+218-
+--
+267-
+268-# Option to modify the Linker warnings and errors for Symbian OS
+269-SYMBIAN_LD_MESSAGE_OPTION=$(LD_WARNINGS_CONTROL_OPTION) $(LD_ERRORS_CONTROL_OPTION)
+270-
+271-# Option to specify whether unresolved symbol references from regular object files can be allowed or not.
+272:UNRESOLVED_SYMBOL_REF_OPTION=--no-undefined
+273-
+274:# Option to specify the undefined reference
+275:UNDEFINED_SYMBOL_REF_OPTION=-u
+276-
+277-# Other additional Options to be passed to the Linker
+278-EXTRA_LD_OPTION=
+279-
+280-#-------------------
+--
+327-
+328-# Option to specify the linker script file
+329-LINKER_SCRIPT_FILE_OPTION=-T
+330-
+331-# option to take object file names from other file
+332:COMMANDFILE_OPTION=
+333-
+334:# Linker option common to all link commands for UREL build
+335-SYMBIAN_UREL_LINK_FLAGS=$(SYMBIAN_LD_MESSAGE_OPTION) $(BPABI_OPTION) $(RELOCATABLE_IMAGE_OPTION) $(TARGET_RELOCATION_OPTION) $(UNRESOLVED_SYMBOL_REF_OPTION) $(STDLIB_OPTION) $(EXTRA_LD_OPTION)
+336-
+337:# Linker option common to all link commands for UDEB build
+338-SYMBIAN_UDEB_LINK_FLAGS=$(SYMBIAN_LD_MESSAGE_OPTION) $(BPABI_OPTION) $(RELOCATABLE_IMAGE_OPTION) $(TARGET_RELOCATION_OPTION) $(UNRESOLVED_SYMBOL_REF_OPTION) $(STDLIB_OPTION) $(EXTRA_LD_OPTION)
+339-
+340-#-----------------
+341-# Archiver Options
+342-#-----------------
+--
+346-#--------------------------------------
+347-# Compiler and Platform specific macros
+348-#--------------------------------------
+349-
+350-# Macro definitions required to identify the compiler. Allows for conditional compilation based on compiler
+351:PLATFORM_DEFINES=-D__MARM_ARMV5__
+352-
+353:COMPILER_DEFINES=-D__GCCE__
+354-
+355-
+356-#-----------------------------------------------------------------------------------------------------
+357:#This section defines the interface with Symbian tools 
+358-#This SHOULD NOT be changed as any changes in this section will not be picked up by the tools back end
+359-#-----------------------------------------------------------------------------------------------------
+360-
+361-# Programs used from the ToolChain
+362-export  CC
+--
+372-export  CIA_LANG_OPTION
+373-
+374-# Compiler Options
+375-export  ASSEMBLER_LISTING_OPTION
+376-export  INCLUDE_OPTION
+377:export  PREINCLUDE_OPTION
+378-export  HEADER_FILES_CONTROL_OPTION
+379-export  COMPILER_INCLUDE_PATH
+380:export  SYMBIAN_UREL_CCFLAGS
+381:export  SYMBIAN_UDEB_CCFLAGS
+382-export  ARM_INSTRUCTION_SET
+383-export  THUMB_INSTRUCTION_SET
+384:export  COMPILER_THUMB_DEFINES
+385:export  COMPILER_INTERWORK_DEFINES
+386-export  SOFTVFPMODE_OPTION
+387-export  VFP2MODE_OPTION
+388-export  RUNTIME_SYMBOL_VISIBILITY_OPTION
+389-export  OUTPUT_OPTION
+390:export  CCFLAGS
+391-
+392-# Linker Options
+393-export  CODE_SEGMENT_START
+394-export  DATA_SEGMENT_START
+395:export  UNDEFINED_SYMBOL_REF_OPTION
+396-export  LINKER_ENTRY_OPTION
+397-export  START_GROUP_SYMBOL
+398-export  END_GROUP_SYMBOL
+399-export  SHARED_OBJECT_OPTION
+400-export  STDLIB_OPTION
+--
+403-export  RUNTIME_LIBS_LIST
+404-export  RUNTIME_LIBS_PATH
+405-export  SYMVER_OPTION
+406-export  SO_NAME_OPTION
+407-export  LINKER_SYMBOLS_MAP_OPTION
+408:export  COMMANDFILE_OPTION
+409-export  SYMBIAN_UREL_LINK_FLAGS
+410-export  SYMBIAN_UDEB_LINK_FLAGS
+411-
+412-# Archiver Options
+413-export  ARCHIVER
+414-export  ARCHIVER_CREATE_OPTION
+415-
+416:# Compiler Specific Defines
+417:export  COMPILER_DEFINES
+418-
+419:# Platform Specific Defines
+420:export  PLATFORM_DEFINES
+421-
+422-# Translator Options
+423-export  TRANASM_FLAGS
+424-export  TRANASM_OUTPUT_OPTION
+425-export  TRANASM_INPUT_OPTION
+
+=== _L MACRO DEFINITIONS ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:977:#define _L8(a) (TPtrC8((const TText8 *)(a)))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1028:#define _L16(a) (TPtrC16((const TText16 *)L ## a))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1095:#define _L(a) (TPtrC((const TText *)L ## a))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1167:#define _L(a) (TPtrC((const TText *)(a)))
+
+=== DESCRIPTOR TYPE DEFINITIONS ===
+
+=== ALL EXPLICIT _UNICODE DEFINITIONS IN BUILD FILES ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocaif.pl:180:$cpp_spec .= "-D_UNICODE ";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:132:$cpp_spec .= "-D_UNICODE ";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:297:	$cpp_spec .= "-D_UNICODE " if ($unicode);
+
+=== END ===
+Sun Nov 29 17:42:37 CET 2026
