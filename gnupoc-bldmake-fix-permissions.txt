@@ -1,0 +1,57 @@
+GNUPOC BLDMAKE PERMISSIONS E PERL
+Data: Sun Nov 29 20:41:19 CET 2026
+
+=== PERMESSI PRIMA ===
+-rwxr-xr-x. 1 u0_a747 u0_a747   333 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake
+-rw-------. 1 u0_a747 u0_a747 44768 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl
+
+=== CORREZIONE PERMESSI ===
+CHMOD_EXIT=0
+
+=== PERMESSI DOPO ===
+-rwxr-xr-x. 1 u0_a747 u0_a747   333 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake
+-rwxr-xr-x. 1 u0_a747 u0_a747 44768 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl
+
+=== e32plat.pm: RIGHE 265-295 ===
+
+sub Plat_Customizes($) {
+	my ($plat) = @_;
+	return $Plat{$plat}{'CUSTOMIZES'};
+}
+
+sub Init_BSFs($) {
+	my ($Path)=@_;  
+#	get a list of modules
+	opendir DIR, $Path;
+	my @BSFs=grep s/^([^\.].*)\.BSF$/$1/, map { uc $_ } readdir DIR;
+	closedir DIR;
+
+	my $BSF;
+	foreach $BSF (@BSFs) {
+		my $File=$Path . lc $BSF . '.bsf';
+#		check whether the assp is already defined
+		if (defined %{$Plat{$BSF}}) {
+			warn(
+				"$File : warning: Platform \"$BSF\" already defined\n",
+				" ... skipping this spec\n"
+			);
+			delete $Plat{$BSF};
+			next;
+		}
+#		open the module
+		unless (open FILE, $File) {
+			delete $Plat{$BSF};
+			warn "warning: Can't open BSF specification \"$File\"\n";
+			next;
+		}
+
+=== RICERCA defined(%hash) ===
+
+=== VERIFICA SINTASSI BLDMAKE ===
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 43.
+Can't use 'defined(%hash)' (Maybe you should just omit the defined()?) at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32plat.pm line 282.
+Compilation failed in require at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl line 30.
+BEGIN failed--compilation aborted at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl line 30.
+PERL_CHECK_EXIT=255
+
+FINE REPORT
