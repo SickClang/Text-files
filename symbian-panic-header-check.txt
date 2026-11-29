@@ -1,0 +1,149 @@
+=== SYMBIAN PANIC HEADER CHECK ===
+Sun Nov 29 17:46:12 CET 2026
+
+=== TDesC TYPE DEFINITIONS ===
+
+=== USER PANIC DECLARATION ===
+3521-	IMPORT_C TInt Open(TThreadId aID, TOwnerType aType=EOwnerProcess);
+3522-	IMPORT_C TThreadId Id() const;
+3523-	IMPORT_C void Resume() const;
+3524-	IMPORT_C void Suspend() const;
+3525-	/**
+3526-	@publishedAll
+3527-	@deprecated Use User::RenameThread() instead
+3528-	*/
+3529-	inline static TInt RenameMe(const TDesC& aName);
+3530-
+3531-	IMPORT_C void Kill(TInt aReason);
+3532-	IMPORT_C void Terminate(TInt aReason);
+3533:	IMPORT_C void Panic(const TDesC& aCategory,TInt aReason);
+3534-	IMPORT_C TInt Process(RProcess& aProcess) const;
+3535-	IMPORT_C TThreadPriority Priority() const;
+3536-	IMPORT_C void SetPriority(TThreadPriority aPriority) const;
+3537-	IMPORT_C TProcessPriority ProcessPriority() const;
+3538-	IMPORT_C void SetProcessPriority(TProcessPriority aPriority) const;
+3539-	IMPORT_C TInt RequestCount() const;
+3540-	IMPORT_C TExitType ExitType() const;
+3541-	IMPORT_C TInt ExitReason() const;
+3542-	IMPORT_C TExitCategoryName ExitCategory() const;
+3543-	IMPORT_C void RequestComplete(TRequestStatus*& aStatus,TInt aReason) const;
+3544-	IMPORT_C void RequestSignal() const;
+3545-	IMPORT_C void Logon(TRequestStatus& aStatus) const;
+3546-	IMPORT_C TInt LogonCancel(TRequestStatus& aStatus) const;
+3547-	IMPORT_C void HandleCount(TInt& aProcessHandleCount, TInt& aThreadHandleCount) const;
+3548-	IMPORT_C void Context(TDes8& aDes) const;
+3549-	IMPORT_C TInt StackInfo(TThreadStackInfo& aInfo) const;
+3550-	IMPORT_C TInt GetCpuTime(TTimeIntervalMicroSeconds& aCpuTime) const;
+3551-	inline TInt Open(const TFindThread& aFind,TOwnerType aType=EOwnerProcess);
+--
+3743-	IMPORT_C TInt Open(const TDesC& aName,TOwnerType aType=EOwnerProcess);
+3744-	IMPORT_C TInt Open(TProcessId aId,TOwnerType aType=EOwnerProcess);
+3745-	IMPORT_C TUidType Type() const;
+3746-	IMPORT_C TProcessId Id() const;
+3747-	/**
+3748-	@publishedAll
+3749-	@deprecated Use User::RenameProcess() instead
+3750-	*/
+3751-	inline static TInt RenameMe(const TDesC& aName);
+3752-
+3753-	IMPORT_C void Kill(TInt aReason);
+3754-	IMPORT_C void Terminate(TInt aReason);
+3755:	IMPORT_C void Panic(const TDesC& aCategory,TInt aReason);
+3756-	IMPORT_C void Resume();
+3757-	IMPORT_C TFileName FileName() const;
+3758-	IMPORT_C TExitType ExitType() const;
+3759-	IMPORT_C TInt ExitReason() const;
+3760-	IMPORT_C TExitCategoryName ExitCategory() const;
+3761-	IMPORT_C TProcessPriority Priority() const;
+3762-	IMPORT_C void SetPriority(TProcessPriority aPriority) const;
+3763-    IMPORT_C TBool JustInTime() const;
+3764-    IMPORT_C void SetJustInTime(TBool aBoolean) const; 
+3765-	IMPORT_C void Logon(TRequestStatus& aStatus) const;
+3766-	IMPORT_C TInt LogonCancel(TRequestStatus& aStatus) const;
+3767-	IMPORT_C TInt GetMemoryInfo(TModuleMemoryInfo& aInfo) const;
+3768-	inline TInt Open(const TFindProcess& aFind,TOwnerType aType=EOwnerProcess);
+3769-	IMPORT_C void Rendezvous(TRequestStatus& aStatus) const;
+3770-	IMPORT_C TInt RendezvousCancel(TRequestStatus& aStatus) const;
+3771-	IMPORT_C static void Rendezvous(TInt aReason);
+3772-
+3773-	/**
+--
+4425-A final category of functions, which includes User::BinarySearch() and User::QuickSort(), 
+4426-are just useful functions which have no other natural home.
+4427-
+4428-@see RThread
+4429-@see RHeap
+4430-*/
+4431-class User : public UserHeap
+4432-    {
+4433-public:
+4434-    // Execution control
+4435-	IMPORT_C static void InitProcess();			/**< @internalComponent */
+4436-    IMPORT_C static void Exit(TInt aReason);
+4437:    IMPORT_C static void Panic(const TDesC& aCategory,TInt aReason);
+4438-    IMPORT_C static void HandleException(TAny* aInfo);	/**< @internalComponent */
+4439-    // Cleanup support
+4440-    IMPORT_C static void Leave(TInt aReason);
+4441-    IMPORT_C static void LeaveNoMemory();
+4442-    IMPORT_C static TInt LeaveIfError(TInt aReason);
+4443-    IMPORT_C static TAny* LeaveIfNull(TAny* aPtr);
+4444-    IMPORT_C static TTrapHandler* SetTrapHandler(TTrapHandler* aHandler);
+4445-    IMPORT_C static TTrapHandler* TrapHandler();
+4446-    IMPORT_C static TTrapHandler* MarkCleanupStack();   /**< @internalComponent */
+4447-    IMPORT_C static void UnMarkCleanupStack(TTrapHandler* aHandler);   /**< @internalComponent */
+4448-	IMPORT_C static void LeaveEnd();	/**< @internalComponent */
+4449-    // Infoprint
+4450-    IMPORT_C static TInt InfoPrint(const TDesC& aDes);
+4451-    // Asynchronous service support
+4452-    IMPORT_C static void RequestComplete(TRequestStatus*& aStatus,TInt aReason);
+4453-    IMPORT_C static void WaitForAnyRequest();
+4454-    IMPORT_C static void WaitForRequest(TRequestStatus& aStatus); 
+4455-    IMPORT_C static void WaitForRequest(TRequestStatus& aStatus1,TRequestStatus& aStatus2);
+
+=== DESCRIPTOR CLASS DECLARATIONS ===
+
+=== UNICODE CONDITIONS ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1061-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1062-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1063-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1064-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1065:#if defined(_UNICODE) && !defined(__KERNEL_MODE__)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1066-/**
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1067-@publishedAll
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1068-@released
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1069-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1070-Build independent general text character.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1071-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1072-In non-Unicode builds, this is mapped to TText8. In Unicode builds, this is 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-1073-mapped to TText16. Use the classes with explicit width only when you wish 
+--
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2593-#else
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2594-#define __ASSERT_OPT(c,p)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2595-#endif
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2596-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:2597:#if defined(_UNICODE)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2598-#if !defined(UNICODE)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2599-/**
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2600-@publishedAll
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2601-@deprecated
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2602-*/
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2603-#define UNICODE
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2604-#endif
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h-2605-#endif
+--
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1334-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1335-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1336-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1337-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h:1338:#if defined(_UNICODE)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1339-/**
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1340-@publishedAll
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1341-@released
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1342-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1343-Provides access to general string-parsing functions suitable for numeric format 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1344-conversions and syntactical-element parsing.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1345-
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h-1346-It maps directly to either a TLex16 for a Unicode build or a TLex8 for a non-Unicode 
+
+=== END ===
+Sun Nov 29 17:46:12 CET 2026
