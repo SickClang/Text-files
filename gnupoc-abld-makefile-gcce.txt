@@ -1,0 +1,41 @@
+GNUPOC ABLD MAKEFILE GCCE UDEB
+Sun Nov 29 21:36:09 CET 2026
+
+=== AMBIENTE ===
+EPOCROOT=/data/data/com.termux/files/home/symbian-sdks/S60_30/
+PATH=/data/data/com.termux/files/home/csl-gcc/bin:/data/data/com.termux/files/home/gnupoc-bin:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/csl-gcc/bin:/data/data/com.termux/files/usr/bin:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/csl-gcc/bin:/data/data/com.termux/files/usr/bin:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/csl-gcc/bin:/data/data/com.termux/files/usr/bin:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/csl-gcc/bin:/data/data/com.termux/files/usr/bin:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/csl-gcc/bin:/data/data/com.termux/files/usr/bin:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/csl-gcc/bin:/data/data/com.termux/files/usr/bin:/data/data/com.termux/files/home/csl-gcc/bin:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/gcc/bin:/data/data/com.termux/files/usr/bin
+
+=== VERSIONI TOOL ===
+/data/data/com.termux/files/usr/bin/make
+GNU Make 4.4.1
+arm-none-symbianelf-gcc (GCC) 3.4.3 (release) (CodeSourcery ARM Q1C 2005)
+
+=== ESECUZIONE ABLD MAKEFILE ===
+Can't execute /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld.pl.
+
+ABLD_MAKEFILE_EXIT=38
+
+=== FILE GENERATI NEL PROGETTO ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/armv5_abiv2.make (15153 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/armv5_abiv2test.make (1497 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/cw_ide.make (14380 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/cw_idetest.make (620 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/edg.make (14564 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/edgtest.make (1308 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/export.make (794 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/exporttest.make (80 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/gcce.make (14768 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/gccetest.make (1462 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/gccxml.make (14723 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/gccxmltest.make (1317 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/platform.pm (1029 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/vs2003.make (14140 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/vs2003test.make (620 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/vs6.make (14128 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/vs6test.make (620 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/winscw.make (14188 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/winscwtest.make (620 bytes)
+
+=== MAKEFILE GCCE DEL PROGETTO ===
+
+FINE TEST
