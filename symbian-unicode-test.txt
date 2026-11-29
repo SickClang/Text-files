@@ -1,0 +1,54 @@
+=== GCCE UNICODE COMPARISON ===
+Sun Nov 29 17:37:17 CET 2026
+
+=== SDK GCCE DEFINES ===
+#-----------------
+# Archiver Options
+#-----------------
+
+ARCHIVER_CREATE_OPTION=cr
+
+#--------------------------------------
+# Compiler and Platform specific macros
+#--------------------------------------
+
+# Macro definitions required to identify the compiler. Allows for conditional compilation based on compiler
+PLATFORM_DEFINES=-D__MARM_ARMV5__
+
+COMPILER_DEFINES=-D__GCCE__
+
+
+#-----------------------------------------------------------------------------------------------------
+#This section defines the interface with Symbian tools 
+#This SHOULD NOT be changed as any changes in this section will not be picked up by the tools back end
+#-----------------------------------------------------------------------------------------------------
+
+
+=== TEST WITHOUT _UNICODE ===
+COMPILE_NARROW=0
+         U User::Panic(TDesC8 const&, int)
+         U TPtrC8::TPtrC8(unsigned char const*)
+         U __aeabi_unwind_cpp_pr1
+
+=== TEST WITH _UNICODE ===
+COMPILE_UNICODE=0
+         U User::Panic(TDesC16 const&, int)
+         U TPtrC16::TPtrC16(unsigned short const*)
+         U __aeabi_unwind_cpp_pr1
+
+=== RAW UNICODE SYMBOLS ===
+         U _ZN4User5PanicERK7TDesC16i
+         U _ZN7TPtrC16C1EPKt
+         U __aeabi_unwind_cpp_pr1
+
+=== UNICODE PREPROCESSOR EXPANSION ===
+void TestPanicUnicode()
+{
+    User::Panic((TPtrC((const TText *)L"UnicodeTest")), KErrGeneral);
+}
+
+=== EUSER LIB ORDINAL 650 ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-650.o:0000000000000000 T User::Panic(TDesC16 const&, int)
+
+=== END ===
+Sun Nov 29 17:37:18 CET 2026
