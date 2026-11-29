@@ -1,0 +1,124 @@
+=== DESCRIPTOR DEFINITIONS SEARCH ===
+Sun Nov 29 17:47:55 CET 2026
+
+=== ALL TDesC DEFINITIONS ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/apgctl.h:34:typedef TInt (*ApaRunSystemControl)(const TDesC&);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cntdb.h:934:	typedef TBuf<KTextFieldMinimalLength> TTextFieldMinimal;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/coeaui.h:50:typedef CCoeFep* (*TCoeFepFactoryFunctionL)(CCoeEnv& aConeEnvironment, const TDesC& aFullFileNameOfDll, const CCoeFepParameters& aFepParameters);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/coeaui.h:58:typedef void (*TCoeSynchronouslyExecuteFepSettingsDialogFunctionL)(CCoeEnv& aConeEnvironment, const TDesC& aFullFileNameOfDll);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/commsdat.h:461:typedef TMDBVisitor<TDesC>                          TMDBDes;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/commsdat.h:462:typedef TMDBVisitor<TDesC8>                         TMDBDes8;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/bamatch.h:106:	typedef TInt (*TCompareFunc)(const TText*,TInt,const TText*,TInt);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/banamedplugins.h:63:	typedef TInt (*TCompareNames)(const TDesC& aName1, const TDesC& aName2);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/banamedplugins.h:76:	typedef TBool (*TEquivalentIdentifiers)(const TDesC& aIdentifier1, const TDesC& aIdentifier2);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cbnfnode.h:14:typedef const TDesC* CBNFNodeAttributeType;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/convutils.h:92:	typedef TInt (*FNumberOfBytesAbleToConvert)(const TDesC8& aDescriptor); // may return negative CCnvCharacterSetConverter::TError values
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32des16.h:25:class TDesC16
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32des16.h:602:typedef TRefByValue<const TDesC16> __TRefDesC16;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32des16.h:635:	typedef wchar_t __TText;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32des16.h:640:	typedef TUint16 __TText;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32des16.h:645:	typedef TUint16 __TText;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32des16.h:647:#error	no typedef for __TText
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/npapi.h:237:typedef const TDesC8& NPMIMEType;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32des8.h:26:class TDesC8
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32des8.h:168:class TDesC16;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32des8.h:614:typedef TRefByValue<const TDesC8> __TRefDesC8;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/linebreak.h:12:class TDesC16;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32cmn.h:400:class TDesC16;	// forward declaration for TChar member functions
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32cmn.h:1131:typedef TDesC16 TDesC;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32cmn.h:1272:typedef TDesC8 TDesC;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32cmn.h:1513:typedef TRefByValue<const TDesC> __TRefDesC;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32cmn.h:1549:	typedef TUint8 __TText;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32cmn.h:1555:	typedef wchar_t __TText;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32cmn.h:1561:	typedef TUint16 __TText;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32cmn.h:1568:	typedef TUint16 __TText;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32cmn.h:1570:#error  no typedef for __TText
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:689:typedef unsigned char TText8;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:711:typedef unsigned short int TText16;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1078:typedef TText16 TText;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32def.h:1148:typedef TText8 TText;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/etel.h:481:	typedef TDesC TTelNumberC;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/localtypes.h:18:typedef TText16	TUnicode;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/npupp.h:461:	typedef void (* NP_LOADDS NPP_URLNotifyUPP)(NPP instance, const TDesC& url,
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/npupp.h:608:	typedef NPError	(* NP_LOADDS NPN_GetURLNotifyUPP)(NPP instance, const TDesC& url,
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/npupp.h:647:	typedef NPError (* NP_LOADDS NPN_PostURLNotifyUPP)(NPP instance, const TDesC& url,
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/npupp.h:685:	typedef NPError	(* NP_LOADDS NPN_GetURLUPP)(NPP instance, const TDesC& url,
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/npupp.h:723:	typedef NPError (* NP_LOADDS NPN_PostURLUPP)(NPP instance, const TDesC& url,
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/npupp.h:880:	typedef void (* NP_LOADDS NPN_StatusUPP)(NPP instance, const TDesC& message);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/npupp.h:913:	typedef const TDesC* (* NP_LOADDS NPN_UserAgentUPP)(NPP instance);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/npupp.h:1319:	typedef const TDesC* (* NP_LOADDS NP_GetMIMEDescriptionUPP)();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/rvct2_2/rvct2_2.h:46:typedef wchar_t __TText;	// Only ISO C++ has wchar_t as a primitive type
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/rvct2_2/rvct2_2.h:49:typedef unsigned short __TText;	
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/gcce/gcce.h:39:typedef wchar_t __TText;	// Only ISO C++ has wchar_t as a primitive type
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/gcce/gcce.h:42:typedef unsigned short __TText;	
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/securesocket.h:86:typedef TInt (*TSecSockDllLibraryFunction)( RSocket& aSocket, const TDesC& aProtocol );
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/xml/stringdictionarycollection.h:12:class TDesC8;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/rvct2_1/rvct2_1.h:46:typedef wchar_t __TText;	// Only ISO C++ has wchar_t as a primitive type
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/rvct2_1/rvct2_1.h:49:typedef unsigned short __TText;	
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/termux-gcce/gcce.h:39:typedef wchar_t __TText;	// Only ISO C++ has wchar_t as a primitive type
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/termux-gcce/gcce.h:42:typedef unsigned short __TText;	
+
+=== TDesC AND TText REFERENCES IN CORE HEADERS ===
+
+=== GCCE PREINCLUDE HEADER ===
+14:#if defined(__PRODUCT_INCLUDE__)
+19:#define __NO_CLASS_CONSTS__
+20:#define __NORETURN__ __declspec(noreturn)
+21:#define __NORETURN_TERMINATOR()
+22:#define IMPORT_C __declspec(dllimport) 
+23:#define EXPORT_C __declspec(dllexport)
+24:#define NONSHARABLE_CLASS(x) class __declspec(notshared) x
+25:#define NONSHARABLE_STRUCT(x) struct __declspec(notshared) x
+26:#define __NO_THROW throw ()
+27:#define __THROW(t) throw (t)
+28:#define TEMPLATE_SPECIALIZATION template<>
+30:#define __int64  long long
+32:#define __VALUE_IN_REGS__
+33:#define	I64LIT(x)	x##LL
+34:#define	UI64LIT(x)	x##ULL
+35:#define __SOFTFP
+37:// __TText from e32cmn.h also e32des16.h
+39:typedef wchar_t __TText;	// Only ISO C++ has wchar_t as a primitive type
+40:#define __wchar_t_defined
+42:typedef unsigned short __TText;	
+44:#define __TText_defined
+47:#define __NAKED__ __asm
+48:#define ____ONLY_USE_NAKED_IN_CIA____ __asm
+72:#define va_start(ap, parmN) __builtin_va_start(ap.__ap, parmN)
+73:#define va_arg(ap, type) __builtin_va_arg(ap.__ap, type)
+74:#define va_end(ap) __builtin_va_end(ap.__ap)
+77:#define VA_LIST va_list
+78:#define _VA_LIST_DEFINED //To deal with stdarg.h
+79:#define __VA_LIST_defined //To deal with e32def.h
+82:#define VA_START(ap,pn) va_start(ap, pn)
+83:#define VA_ARG(ap,type) va_arg(ap,type)
+84:#define VA_END(ap)      va_end(ap)
+86:#define _STDARG_H
+90:#define _STDARG_E_H
+94:#define __EABI__
+101:#define __EABI_CTORS__
+104://#define __EARLY_DEBUG__
+113:#define	__EH_FRAME_ADDRESS(reg,offset)	FRAME ADDRESS reg, offset
+114:#define __EH_FRAME_PUSH2(reg1,reg2) FRAME PUSH {reg1, reg2}
+115:#define __EH_FRAME_SAVE1(reg,offset) FRAME SAVE {reg}, offset
+
+=== GCCE MAKEFILE DEFINITIONS ===
+55:SYMBIAN_UDEB_CCFLAGS= $(DEBUG_OPTION) $(DEBUG_FORMAT) $(DEBUG_OPTIMISATION)
+71:COMPILER_THUMB_DEFINES=
+74:COMPILER_INTERWORK_DEFINES=
+183:PREINCLUDE_OPTION=-include $(EPOCROOT)EPOC32/INCLUDE/GCCE/GCCE.h
+200:SYMBIAN_UREL_CCFLAGS=$(REL_OPTIMISATION)
+213:CCFLAGS=$(SYMBIAN_CC_MESSAGE_OPTION) $(EXCEPTIONS) $(TARGET_ARCH_OPTION) $(ENUM_OPTION) $(OWN_LIBRARY_OPTION) $(FPMODE_OPTION) $(EXPORT_VTBL_OPTION) $(VFE_OPTION) $(AAPCS_OPTION) $(TEMP_FILES_OPTION) $(HEADER_FILES_CONTROL_OPTION) $(COMPILE_ONLY_OPTION) $(EXTRA_CC_OPTION)
+351:PLATFORM_DEFINES=-D__MARM_ARMV5__
+353:COMPILER_DEFINES=-D__GCCE__
+377:export  PREINCLUDE_OPTION
+380:export  SYMBIAN_UREL_CCFLAGS
+381:export  SYMBIAN_UDEB_CCFLAGS
+384:export  COMPILER_THUMB_DEFINES
+385:export  COMPILER_INTERWORK_DEFINES
+390:export  CCFLAGS
+417:export  COMPILER_DEFINES
+420:export  PLATFORM_DEFINES
+
+=== END ===
+Sun Nov 29 17:47:56 CET 2026
