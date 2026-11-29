@@ -1,0 +1,298 @@
+=== SYMBIAN USER::PANIC DIAGNOSTIC ===
+Sun Nov 29 17:31:04 CET 2026
+
+=== PATH ===
+SDK=/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32
+TEST=/data/data/com.termux/files/home/symbian-test-multi-import
+DEST=/data/data/com.termux/files/home/csl-gcc
+
+=== SDK HEADER DECLARATIONS ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/aknpanic.h:110:GLREF_C void Panic(TAknPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/aknselectionlist.h:187:     * You will get Panic() if you use your own list/grid layouts and
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/aknwseventobserver.h:37:GLREF_C void Panic(TAknWsEventObserverPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/ascliclientutils.h:60:	static void								Panic(TAlarmClientPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/bmpansrv.h:312:GLREF_C void Panic(TBitmapAnimServerPanic aReason);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/clkdatetimeview.h:65:GLREF_C void Panic(TClkDateTimeViewPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cpbksingleentryfetchdlg.h:153:        static void Panic(TInt aReason);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/apsettingshandlercommons.h:150:void Panic( TApSettingsHandlerUiPanicCodes aPanic );
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cnode.h:66:inline void Panic(TNodePanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cnode.inl:10:void Panic(TNodePanic aPanic)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cnode.inl:15:	User::Panic(KWapBaseNodePanic,aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cnode.inl:151:	__ASSERT_DEBUG(iData,Panic(ENoData));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/constd.h:28:GLREF_C void Panic(TConPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cpbkmultipleentryfetchdlg.h:138:        static void Panic(TInt aReason);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/crichbio.h:221:        static void Panic( TInt aPanic );
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h:3533:	IMPORT_C void Panic(const TDesC& aCategory,TInt aReason);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h:3755:	IMPORT_C void Panic(const TDesC& aCategory,TInt aReason);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32std.h:4437:    IMPORT_C static void Panic(const TDesC& aCategory,TInt aReason);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/eikedwin.pan:29:GLREF_C void Panic(TEikEdwinPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/eiklbx.pan:37:GLREF_C void Panic(TEikListBoxPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/mtudpan.h:29:GLREF_C void Panic(TMtudPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/obexinternalutils.h:121:	IMPORT_C static void Panic(TObexInternalUtilsPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/frmtlay.h:842:	static void Panic(TPanicNumber aNumber);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/iapprefs.h:113:		void Panic(int err) const;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/miut_err.h:482:GLREF_C void gPanic(TImcmPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/mmsclient.h:1293:GLREF_C void gPanic( TMmsPanic aPanic );
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cstack.inl:21:inline void Panic(TCStackPanic aPanic)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cstack.inl:23:	User::Panic(KCStackPanicName, aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cstack.inl:71:	__ASSERT_DEBUG(!IsEmpty(), Panic(ECStackErrStackIsEmpty));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cstack.inl:80:	__ASSERT_DEBUG(!IsEmpty(), Panic(ECStackErrStackIsEmpty));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/cstack.inl:87:	__ASSERT_DEBUG(!IsEmpty(), Panic(ECStackErrStackIsEmpty));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32cmn.h:2878:	IMPORT_C void Panic(const TDesC& aCategory,TInt aReason) const;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/eikdialg.pan:21:GLREF_C void Panic(TEikDialogPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/eikform.pan:19:GLREF_C void Panic(TEikFormPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/eiksrv.pan:39:GLREF_C void Panic(TEikServPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/frmconst.h:116:void FormPanic(TFormPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/offop.inl:73:    __ASSERT_DEBUG(iMtmParameters != NULL, User::Panic(KImcmPanic, EOffOpNoMtmParameters));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32panic.h:809:	This panic is raised by the Panic() member function of RTest, the test class.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32test.h:41:	IMPORT_C void Panic(TInt anError,TRefByValue<const TDesC> aFmt,...);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/e32test.h:42:	IMPORT_C void Panic(TRefByValue<const TDesC> aFmt,...);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/eikcoctlpanic.h:16:GLREF_C void Panic(TEikCoCtlPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/eikpanic.h:112:GLREF_C void Panic(TEikPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/httperr.h:98:// HTTPPanic::Panic(HTTPPanic:: )
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/httperr.h:131:	static void Panic(THTTPPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/imcvcodc.inl:67:	__ASSERT_ALWAYS( aPtr.Length()+4< aPtr.MaxLength(), gPanic(KPanicDescriptorToSmall) );
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/imcvcodc.inl:79:	__ASSERT_ALWAYS( aPtr+3<apEnd, gPanic(KPanicDescriptorToSmall) );
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/imutdll.h:64:GLDEF_C void gPanic( TImutErrorReason aReason );
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/metatype.h:155:    __ASSERT_DEBUG(iData!=NULL,User::Panic(_L("TMetaType"),KErrArgument));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/metatype.h:225:    __ASSERT_DEBUG(iData!=NULL,User::Panic(_L("TMetaType"),KErrArgument));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/metatype.h:282:    __ASSERT_DEBUG(iData!=NULL,User::Panic(_L("TMetaType"),KErrArgument));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/metatype.h:283:    __ASSERT_DEBUG(*iData!=NULL,User::Panic(_L("TMetaType"),KErrArgument));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/mtuipan.h:26:GLREF_C void Panic(TMtuiPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/s32ucmp.h:42:	static void Panic(TPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smcmmain.h:75:inline void Panic(TSmcmPanic aPanic)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smcmmain.h:78:	User::Panic(KSmcmPanic, aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smutset.inl:57:	__ASSERT_DEBUG(aValidityPeriod.Int()>=0 && aValidityPeriod.Int()<=ESmsVPMaximum,Panic(ESmscVPOutOfRange));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smsclnt.inl:32:	__ASSERT_DEBUG(iMsvEntry, Panic(ESmscEntryNotSet));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smsclnt.inl:33:	__ASSERT_DEBUG(iMsvEntry->Entry().iType==KUidMsvMessageEntry, Panic(ESmscWrongContextType));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smsclnt.inl:60:	__ASSERT_DEBUG(iMsvEntry, Panic(ESmscEntryNotSet));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smsclnt.inl:61:	__ASSERT_DEBUG(iMsvEntry->Entry().iType==KUidMsvMessageEntry, Panic(ESmscWrongContextType));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smsclnt.inl:88:	__ASSERT_DEBUG(iMsvEntry, Panic(ESmscEntryNotSet));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smsclnt.inl:89:	__ASSERT_DEBUG(iServiceSettings, Panic(ESmscSettingsNotSet));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smsclnt.inl:116:	__ASSERT_DEBUG(iMsvEntry, Panic(ESmscEntryNotSet));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smsclnt.inl:117:	__ASSERT_DEBUG(iServiceSettings, Panic(ESmscSettingsNotSet));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/stringpool.inl:148:	__ASSERT_DEBUG(iPool.iImplementation==aVal.iPool.iImplementation || aVal.iVal==0 || iVal==0, StringPoolPanic::Panic(StringPoolPanic::EComparisonBetweenTwoStringPoolsNotAllowed));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/stringpool.inl:159:	__ASSERT_DEBUG(iPool.iImplementation==aVal.iPool.iImplementation || aVal.iVal==0 || iVal==0, StringPoolPanic::Panic(StringPoolPanic::EComparisonBetweenTwoStringPoolsNotAllowed));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/stringpool.inl:187:	__ASSERT_DEBUG(iPool.iImplementation==aVal.iPool.iImplementation || aVal.iVal==0 || iVal==0, StringPoolPanic::Panic(StringPoolPanic::EComparisonBetweenTwoStringPoolsNotAllowed));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/stringpool.inl:198:	__ASSERT_DEBUG(iPool.iImplementation==aVal.iPool.iImplementation || aVal.iVal==0 || iVal==0, StringPoolPanic::Panic(StringPoolPanic::EComparisonBetweenTwoStringPoolsNotAllowed));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smuthdr.inl:24:	__ASSERT_DEBUG( Type() == CSmsPDU::ESmsSubmit, Panic(ESmutPanicUnsupportedMsgType));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smuthdr.inl:43:	__ASSERT_DEBUG( Type() == CSmsPDU::ESmsSubmit, Panic(ESmutPanicUnsupportedMsgType));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smuthdr.inl:62:	__ASSERT_DEBUG( Type() == CSmsPDU::ESmsDeliver, Panic(ESmutPanicUnsupportedMsgType));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smuthdr.inl:81:	__ASSERT_DEBUG( Type() == CSmsPDU::ESmsDeliver, Panic(ESmutPanicUnsupportedMsgType));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smuthdr.inl:99:	__ASSERT_DEBUG( Type() == CSmsPDU::ESmsCommand, Panic(ESmutPanicUnsupportedMsgType));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smuthdr.inl:118:	__ASSERT_DEBUG( Type() == CSmsPDU::ESmsCommand, Panic(ESmutPanicUnsupportedMsgType));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smuthdr.inl:137:	__ASSERT_DEBUG( Type() == CSmsPDU::ESmsStatusReport, Panic(ESmutPanicUnsupportedMsgType));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smuthdr.inl:156:	__ASSERT_DEBUG( Type() == CSmsPDU::ESmsStatusReport, Panic(ESmutPanicUnsupportedMsgType));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/viewcli.h:111:GLREF_C void Panic(TVwsPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/stringpoolerr.h:26:	static void Panic(TStringPoolPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/stringpoolerr.h:29:inline void StringPoolPanic::Panic(StringPoolPanic::TStringPoolPanic aPanic)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/stringpoolerr.h:32:	User::Panic(KStringPoolPanic,aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/versit.h:59:IMPORT_C void Panic(TVersitParserPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/wapp.h:269:	void Panic(TInt aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/mda/common/base.h:28:#define __ASSERT_PANIC__(l) User::Panic(KPanicFileName().Right(12),l)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/smutsimparam.h:133:	__ASSERT_DEBUG(iState == EStateReadingSimParams, Panic(ESmscPanicUnexpectedCommand));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/tz.h:151:	IMPORT_C static void Panic(TPanic aPanic);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/w32adll.h:304:	virtual void Panic() const=0;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/waptestutils.inl:60:	__ASSERT_DEBUG(iLogPtr,Panic(EBadCLogPtr));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/xml/wbxmlparsererrors.h:40:void Panic(TWbxmlParserError aError);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/include/xml/xmlframeworkerrors.h:105:void Panic(TXmlFrameworkPanic aError);
+
+=== EUSER LIBRARY FILES ===
+-rw-------. 1 u0_a747 u0_a747 1935328 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib: current ar archive
+-rw-------. 1 u0_a747 u0_a747 123656 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.dso: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, stripped
+
+=== EUSER.LIB SYMBOLS: PANIC ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>1
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1.o:0000000000000000 T PanicTFixedArray()
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-10.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>a
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-10.o:0000000000000000 T CHeartbeat::NewL(int)
+--
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1156.o:0000000000000000 T RThread::Open(TDesC16 const&, TOwnerType)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1156.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1157.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>485
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1157.o:0000000000000000 T RThread::Panic(TDesC16 const&, int)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1157.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1158.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>486
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1158.o:0000000000000000 T RThread::Create(TDesC16 const&, int (*)(void*), int, RAllocator*, void*, TOwnerType)
+--
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1322.o:0000000000000000 T RProcess::Open(TDesC16 const&, TOwnerType)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1322.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1323.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>52b
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1323.o:0000000000000000 T RProcess::Panic(TDesC16 const&, int)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1323.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1324.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>52c
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1324.o:0000000000000000 T RProcess::Create(TDesC16 const&, TDesC16 const&, TOwnerType)
+--
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1534.o:0000000000000000 T RMessagePtr2::Read(int, TDes16&, int) const
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1534.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1535.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>5ff
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1535.o:0000000000000000 T RMessagePtr2::Panic(TDesC16 const&, int) const
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1535.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1536.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>600
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-1536.o:0000000000000000 T RMessagePtr2::ReadL(int, TDes8&, int) const
+--
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-2058.o:0000000000000000 T RBuf16::__DbgTestInvariant() const
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-2058.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-2059.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>80b
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-2059.o:0000000000000000 T User::PanicUnexpectedLeave()
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-2059.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-206.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>ce
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-206.o:0000000000000000 T CleanupStack::Check(void*)
+--
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-65.o:0000000000000000 T RSemaphore::CreateGlobal(TDesC16 const&, int, TOwnerType)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-65.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-650.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>28a
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-650.o:0000000000000000 T User::Panic(TDesC16 const&, int)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-650.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-651.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>28b
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-651.o:0000000000000000 T User::AllocL(int)
+--
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-707.o:0000000000000000 T RTest::Getch()
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-707.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-708.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>2c4
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-708.o:0000000000000000 T RTest::Panic(TRefByValue<TDesC16 const>, ...)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-708.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-709.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>2c5
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-709.o:0000000000000000 T RTest::Panic(int, TRefByValue<TDesC16 const>, ...)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-709.o:0000000000000004 t theImportedSymbol
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-71.o:         U #<DLL>euser{000a0000}[100039e5].dll#<\DLL>47
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/release/armv5/lib/euser.lib:euser{000a0000}-71.o:0000000000000000 T RSemaphore::Signal()
+
+=== EUSER.DSO SYMBOLS: PANIC ===
+
+=== RAW STRINGS IN EUSER.LIB ===
+!<arch>
+/               1130868076  0     0     0       70472     `
+_Z16PanicTFixedArrayv
+_ZN10CHeartbeat4NewLEi
+_ZN10TMonthNameC2E6TMonth
+--
+_ZN7RThread4OpenE9TThreadId10TOwnerType
+_ZN7RThread4OpenERK7TDesC1610TOwnerType
+_ZN7RThread5PanicERK7TDesC16i
+_ZN7RThread6CreateERK7TDesC16PFiPvEiP10RAllocatorS3_10TOwnerType
+_ZN7RThread6CreateERK7TDesC16PFiPvEiiiS3_10TOwnerType
+--
+_ZN8RProcess4OpenE10TProcessId10TOwnerType
+_ZN8RProcess4OpenERK7TDesC1610TOwnerType
+_ZN8RProcess5PanicERK7TDesC16i
+_ZN8RProcess6CreateERK7TDesC16S2_10TOwnerType
+_ZN8RProcess6CreateERK7TDesC16S2_RK8TUidType10TOwnerType
+--
+_ZNK12RMessagePtr24ReadEiR5TDes8i
+_ZNK12RMessagePtr24ReadEiR6TDes16i
+_ZNK12RMessagePtr25PanicERK7TDesC16i
+_ZNK12RMessagePtr25ReadLEiR5TDes8i
+_ZNK12RMessagePtr25ReadLEiR6TDes16i
+--
+_ZNK5RBuf818__DbgTestInvariantEv
+_ZNK6RBuf1618__DbgTestInvariantEv
+_ZN4User20PanicUnexpectedLeaveEv
+_ZN12CleanupStack5CheckEPv
+_ZN4User16MarkCleanupStackEv
+--
+_ZN4User5LeaveEi
+_ZN10RSemaphore12CreateGlobalERK7TDesC16i10TOwnerType
+_ZN4User5PanicERK7TDesC16i
+_ZN4User6AllocLEi
+_ZN4User6AllocZEi
+--
+_ZN5RTest5CloseEv
+_ZN5RTest5GetchEv
+_ZN5RTest5PanicE11TRefByValueIK7TDesC16Ez
+_ZN5RTest5PanicEi11TRefByValueIK7TDesC16Ez
+_ZN10RSemaphore6SignalEv
+_ZN5RTest5StartERK7TDesC16
+--
+.directive
+theImportedSymbol
+_Z16PanicTFixedArrayv
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>1
+/21             1130868075  0     0     100666  796       `
+--
+.directive
+theImportedSymbol
+_ZN7RThread5PanicERK7TDesC16i
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>485
+/4225           1130868075  0     0     100666  842       `
+--
+.directive
+theImportedSymbol
+_ZN8RProcess5PanicERK7TDesC16i
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>52b
+/8644           1130868075  0     0     100666  823       `
+--
+.directive
+theImportedSymbol
+_ZNK12RMessagePtr25PanicERK7TDesC16i
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>5ff
+/14235          1130868075  0     0     100666  812       `
+--
+.directive
+theImportedSymbol
+_ZN4User20PanicUnexpectedLeaveEv
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>80b
+/26170          1130868075  0     0     100666  802       `
+--
+.directive
+theImportedSymbol
+_ZN4User5PanicERK7TDesC16i
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>28a
+/40119          1130868075  0     0     100666  795       `
+--
+.directive
+theImportedSymbol
+_ZN5RTest5PanicE11TRefByValueIK7TDesC16Ez
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>2c4
+/41584          1130868076  0     0     100666  820       `
+--
+.directive
+theImportedSymbol
+_ZN5RTest5PanicEi11TRefByValueIK7TDesC16Ez
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>2c5
+/41607          1130868076  0     0     100666  800       `
+
+=== LINKED ELF SYMBOL ===
+0000000000008418 r KUseSigFigs
+0000000000000000 A _DYNAMIC
+0000000000000000 a _GLOBAL_OFFSET_TABLE_
+0000000000008054 t TestUserPanic()
+000000000000812c T RHandleBase::Close()
+0000000000008108 t RHandleBase::RHandleBase()
+00000000000080ec t RSessionBase::RSessionBase()
+--
+000000000000813c T RFs::Connect(int)
+00000000000080d0 t RFs::RFs()
+0000000000008134 T User::After(TTimeIntervalMicroSeconds32)
+         U User::Panic(TDesC8 const&, int)
+0000000000008124 T TPtrC8::TPtrC8(unsigned char const*)
+0000000000000000 A __GNU
+         U __aeabi_unwind_cpp_pr0@@drtaeabi{000a0000}.dll
+
+=== RAW ELF SYMBOL ===
+0000000000008054 t _Z13TestUserPanicv
+         U _ZN4User5PanicERK6TDesC8i
+
+=== IMPORT MARKERS IN ELF ===
+_Z13TestUserPanicv
+_ZN4User5PanicERK6TDesC8i
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>408
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>78
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+#<DLL>efsrv{000a0000}[100039e4].dll#<\DLL>44
+IMPORT #<DLL>euser{000a0000}[100039e5].dll#<\DLL>408
+IMPORT #<DLL>euser{000a0000}[100039e5].dll#<\DLL>78
+IMPORT #<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+IMPORT #<DLL>efsrv{000a0000}[100039e4].dll#<\DLL>44
+_Z13TestUserPanicv
+#<DLL>efsrv{000a0000}[100039e4].dll#<\DLL>44
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>285
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>78
+_ZN4User5PanicERK6TDesC8i
+#<DLL>euser{000a0000}[100039e5].dll#<\DLL>408
+
+=== END ===
+Sun Nov 29 17:31:06 CET 2026
