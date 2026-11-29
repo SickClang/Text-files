@@ -1,0 +1,532 @@
+=== EXACT PERL MODULE NAMES ===
+Sun Nov 29 19:15:15 CET 2026
+
+=== MODULE FILES ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/armutl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bpabiutl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/modload.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/output.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/pathutl.pm
+
+=== PERL USE STATEMENTS ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/abld.pl:22:use E32env;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:28:use E32env;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:29:use E32Plat;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:30:use Modload;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:31:use Output;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:32:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:33:use E32Variant;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:34:use Armutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:35:use BPABIutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:74:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:75:use E32Variant;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:76:use E32Plat;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/efreeze.pl:29:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocaif.pl:24:use E32Variant;         # for variant specific macros
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocaif.pl:25:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:24:use E32Variant;         # for variant specific macros
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:25:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/fixupsym.pl:28:use Modload;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/fixviafile.pl:25:use Armutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/hpsym.pl:41:use Modload;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makedef.pl:30:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl:28:use E32env;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl:29:use E32Plat;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl:30:use E32Variant;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl:32:use Modload;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl:33:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/maksym.pl:26:use Modload;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/maksymrofs.pl:26:use Modload;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/memtrace.pl:28:use Modload;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/metabld.pl:28:use E32env;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/metabld.pl:30:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/prepdef.pl:24:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:62:use Armutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:64:use E32env;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:65:use Armutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:66:use BPABIutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:79:use E32env;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:86:use Modload;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi_rvct.pm:8:use Armutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:45:use E32Variant;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:175:	use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_tools.pm:127:	use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:55:use E32Variant;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:214:	use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:41:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm:38:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:28:use Armutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:29:use BPABIutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:13:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:47:use E32Variant;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:48:use E32Plat; 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:50:use Armutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:51:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_vc6.pm:46:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/lockit_info.pm:25:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makdeps.pm:27:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/mmp.pm:74:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/modload.pm:22:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/prepfile.pm:21:use Pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:41:use E32Variant;
+
+=== PATHUTL CONTENT ===
+FILE=/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/pathutl.pm
+     1	# PATHUTL.PM
+     2	#
+     3	# Copyright (c) 1997-2001 Symbian Ltd.  All rights reserved.
+     4	#
+     5	
+     6	
+     7	# General Path and File Utility Functions for use with Makmake
+     8	#-------------------------------------------------------------
+     9	#	Distinguish paths from filepaths by assuming paths end with "\"
+    10	#	therefore ensure this is the case for all paths coming into programs using this module
+    11	
+    12	package Pathutl;
+    13	
+    14	require Exporter;
+    15	@ISA=qw(Exporter);
+    16	
+    17	@EXPORT=qw(
+    18		Path_SetVerbose Path_Drive Path_WorkPath Path_RltToWork Path_AbsToWork
+    19		Path_DelFiles Path_Split Path_Dirs Path_StepDirs Path_Strip 
+    20		Path_MakePathL Path_UpToRoot Path_MakeRlt Path_MakeAbs Path_Chop
+    21		Path_MakeEAbs Path_Quote Path_MakeRltToBase
+    22	);
+    23	
+    24	use Cwd;
+    25	use File::Path;                # for mkpath
+    26	
+    27	my %Mode=(
+    28		Verbose=>0
+    29	);
+    30	my $Drive;
+    31	my $WorkPath;
+    32	my @WorkPathList;
+    33	
+    34	sub Path_SetVerbose () {
+    35		$Mode{Verbose}=1;
+    36	}
+    37	
+    38	sub Path_Drive () {
+    39	# return the current drive - programs shouldn't change directory if using this module
+    40		$Drive;
+    41	}
+    42	
+    43	sub Path_WorkPath () {
+    44	# return the current working directory - programs shouldn't change directory if using this module
+    45		$WorkPath;
+    46	}
+    47	
+    48	sub helper_MakeRlt ($@) {
+    49	# helper function for computing relative path(s) given a base path
+    50		my ($BaseRef,@List)=@_;
+    51		foreach my $p (@List) {
+    52			my $filename=&Path_Split('File',$p);
+    53			my @plist=&Path_Dirs($p);
+    54			my $upcount=scalar @{$BaseRef};
+    55			foreach (@{$BaseRef}) {
+    56				if (uc $_ ne uc $plist[0]) {
+    57					last;
+    58				}
+    59				$upcount -= 1;
+    60				shift @plist;
+    61			}
+    62			$p="";
+    63			while ($upcount-->0) {
+    64				$p .= "..\\";
+    65			}
+    66			foreach (@plist) {
+    67				$p .= "$_\\";
+    68			}
+    69			$p=".\\" if ($p eq "");		# ensure a well-formed result if path == work
+    70			$p .= $filename;
+    71		}
+    72		return wantarray ? @List : $List[0];	
+    73	}
+    74	
+    75	sub Path_RltToWork (@) {
+    76	# make a path or list of paths relative to the current working directory
+    77		my @List=@_;
+    78		@List=&helper_MakeRlt(\@WorkPathList,@List);
+    79		return wantarray ? @List : $List[0];
+    80	}
+    81	
+    82	sub Path_MakeRltToBase ($@) {	#args: $_[0] Base $_[1]... list of (Abs FilePath/Path)
+    83	# make a path, or list of paths, relative to a particular directory specified by the first
+    84	# path passed into the function
+    85		return undef unless $_[0]=~m-(|\\$)-o;	# allow for null value passed in
+    86		my ($Base,@List)=@_;
+    87		my @BasePathList=&Path_Dirs($Base);
+    88		@List=&helper_MakeRlt(\@BasePathList,@List);
+    89		return wantarray ? @List : $List[0];	
+    90	}
+    91	
+    92	sub Path_AbsToWork (@) {
+    93	# make a path or list of paths relative to the current working directory absolute
+    94		my @List=@_;
+    95		@List=&Path_MakeAbs($WorkPath,@List);
+    96		return wantarray ? @List : $List[0];	
+    97	}
+    98	
+    99	sub Path_DelFiles (@) {
+   100	# delete a list of files
+   101		my @List=@_;
+   102		my $File;
+   103		foreach $File (@List) {
+   104			if (unlink $File) {
+   105				if ($Mode{Verbose}) {
+   106					print "Deleted File: \"$File\"\n";
+   107				}
+   108				next;
+   109			}
+   110			if ($Mode{Verbose}) {
+   111				print "Not Found: \"$File\"\n";
+   112			}
+   113		}
+   114	}
+   115	
+   116	sub Path_Split ($$) {	#args: $_[0] 'Path' or 'Base' or 'Ext' $_[1] Abs/Rel FilePath/Path
+   117	# return the section of a file path required - Path, Base, Ext or File
+   118		my ($Sect,$P)=@_;
+   119		$Sect= ucfirst lc $Sect;
+   120		if ($Sect eq 'Path') {
+   121			if ($P=~/^(.*\\)/o) {
+   122				return $1;
+   123			}
+   124			return '';
+   125		}
+   126		if ($Sect eq 'Base') {
+   127			if ($P=~/\\?([^\\]*?)(\.[^\\\.]*)?$/o) {
+   128				return $1;
+   129			}
+   130			return '';
+   131		}
+   132		if ($Sect eq 'Ext') {
+   133			if ($P=~/(\.[^\\\.]*)$/o) {
+   134				return $1;
+   135			}
+   136			return '';
+   137		}
+   138		if ($Sect eq 'File') {
+   139			if ($P=~/([^\\]*)$/o) {
+   140				return $1;
+   141			}
+   142			return '';
+   143		}
+   144		undef;
+   145	}
+   146	
+   147	sub Path_Dirs ($) {	#args: $_[0] Abs FilePath/Path
+   148	# return an ordered list of individual directories that make up a path
+   149		return undef unless $_[0]=~m-^\\-o;
+   150		my $P=&Path_Split('Path',$_[0]);
+   151		return undef unless $P=~s-^(.*)\\$-$1-o;
+   152		$P=~s-^\\(.*)-$1-o;
+   153		split /\\/,$P;
+   154	}
+   155	
+   156	sub Path_StepDirs ($) { #args: $_[0] Abs FilePath/Path
+   157	# return an ordered list of paths - starting with the directory in the root directory from the
+   158	# path passed into the function, each subsequent path contains the next directory from the path
+   159	# passed into the function, and the last path is the same as the path passed into the function
+   160		return undef unless $_[0]=~m-^\\-o;
+   161		my $P=$_[0];
+   162		my @Dirs=&Path_Dirs($P);
+   163		my @StepDirs;
+   164		my $dir;
+   165		my $stepDir="\\";
+   166		foreach $dir (@Dirs) {
+   167			$stepDir.="$dir\\";
+   168			push @StepDirs, $stepDir;
+   169		}
+   170		@StepDirs;
+   171	}
+   172	
+   173	sub Path_Strip ($) {	#args: $_[0] Abs FilePath/Path
+   174	# Remove excess occurrences of '..' and '.' from a path
+   175		return undef unless $_[0]=~m-^\\-o;
+   176		my $P=$_[0];
+   177		while ($P=~s-\\\.\\-\\-go) { }
+   178		while ($P=~s-\\(?!\.{2}\\)[^\\]*\\\.{2}(?=\\)--go) { }
+   179		$P;
+   180	}
+   181	
+   182	sub Path_MakePathL (@) {	#args: @_ list of Abs FilePath/Path
+   183	# make a directory or list of directories
+   184		my @Paths=@_;
+   185		my $P;
+   186		foreach $P (@Paths) { 
+   187			return undef unless $P=~m-^\\-o;
+   188			$P=&Path_Split('Path',$P);
+   189			$P=&Path_Strip($P);
+   190			$P=~m-(.*)\\-o;
+   191			if (-d $1) {
+   192				if ($Mode{'Verbose'}) {
+   193					print "Existing Path: \"$P\"\n";
+   194				}
+   195				next;
+   196			}
+   197			mkpath[$P];
+   198			if ($Mode{'Verbose'}) {
+   199				print "Created Path: \"$P\"\n";
+   200			}
+   201		}
+   202		return wantarray ? @Paths : $Paths[0];
+   203	}
+   204	
+   205	sub Path_UpToRoot ($) {	#args: $_[0] Abs FilePath/Path
+   206	# return the path that will lead from the directory the path passed into the function
+   207	# specifies back up to the root directory
+   208		return undef unless $_[0]=~m-^\\-o;
+   209		my $Path=$_[0];
+   210		my $UpP;
+   211		while ($Path=~m-\\-go) {
+   212			$UpP.="..\\";
+   213		}
+   214		undef $Path;
+   215		$UpP=~s-^(.*)\.\.\\-$1-o;
+   216		$UpP=".\\" unless $UpP;
+   217	}
+   218	
+   219	sub Path_MakeRlt ($@) {	#args: $_[0] Start UpPath $_[1]... list of (Abs FilePath/Path)
+   220	# make a path, or list of paths, relative to a particular directory specified by the first
+   221	# path passed into the function which leads upwards from a particular directory
+   222		return undef unless $_[0]=~m-(|\\$)-o;	# allow for null value passed in
+   223		my ($UpPath,@List)=@_;
+   224		my $p;
+   225		foreach $p (@List) {
+   226			return undef unless $p=~m-^\\-o;
+   227			$p=~s-^\\(.*)$-$1-o;
+   228			$p=$UpPath.$p;
+   229		}
+   230		return wantarray ? @List : $List[0];	
+   231	}
+   232	
+   233	sub Path_MakeAbs ($@) {	#args: $_[0] Start Abs FilePath/Path $_[1]... list of (Abs/Rel FilePath/Path)
+   234	# make a path, or list of paths, absolute given the directory specified by the first path
+   235	# passed into the function which the other paths passed into the function are assumed to be
+   236	# relative to
+   237		return undef unless $_[0]=~m-^\\-o;
+   238		my ($Path,@List)=@_;
+   239		my $BasePath=&Path_Split("Path",$Path);
+   240		undef $Path;
+   241		my $p;
+   242		foreach $p (@List) {
+   243			if ($p=~m-^\.{2}-o) {
+   244				$p=&Path_Strip($BasePath.$p);
+   245				next;
+   246			}
+   247			if ($p=~m-^[^\.\\]-o) {
+   248				$p=$BasePath.$p;
+   249				next;
+   250			}
+   251			if ($p=~m-^\\-o) {
+   252				next;
+   253			}
+   254			if ($p=~m-^\.\\(.*)$-o) {
+   255				$p=&Path_Strip($BasePath.$1);
+   256				next;
+   257			}
+   258			return undef;
+   259		}
+   260		return wantarray ? @List : $List[0];
+   261	}
+   262	
+   263	sub Path_MakeEAbs ($@) {	#args: $_[0] Start EPOCPath Abs FilePath/Path $_[1]... list of (Abs/Rel FilePath/Path)
+   264	# Variant of MakAbs which also maps "+\\" to "${EPOCPath}"
+   265		return undef unless $_[0]=~m-^\\-o;
+   266		my ($EPOCPath,$Path,@List)=@_;
+   267		my $BasePath=&Path_Split("Path",$Path);
+   268		undef $Path;
+   269		my $p;
+   270		foreach $p (@List) {
+   271	#regression hack
+   272			if ($p=~m-^\\epoc32\\(.*)$-io) {	# hack - special case for existing \\epoc32 references
+   273				$p=$EPOCPath.$1;
+   274				next;
+   275			}
+   276	#regression hack end
+   277			if ($p=~m-\+\\(.*)$-o) {
+   278				$p=$EPOCPath.$1;
+   279				next;
+   280			}
+
+=== MODLOAD CONTENT ===
+FILE=/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/modload.pm
+     1	# MODLOAD.PM
+     2	#
+     3	# Copyright (c) 1997-1999 Symbian Ltd.  All rights reserved.
+     4	#
+     5	
+     6	
+     7	# Runtime module-loading routine for loading e32tools modules into 'main' module
+     8	
+     9	
+    10	package Modload;
+    11	
+    12	require Exporter;
+    13	@ISA=qw(Exporter);
+    14	
+    15	@EXPORT=qw(
+    16		Load_SetVerbose
+    17		Load_SetModulePath
+    18		Load_ModuleL
+    19	);
+    20	
+    21	
+    22	use Pathutl;
+    23	
+    24	my %Mode=(
+    25		Verbose=>0
+    26	);
+    27	my $ModulePath;
+    28	
+    29	sub Load_SetVerbose () {
+    30		$Mode{Verbose}=1;
+    31	}
+    32	
+    33	sub Load_SetModulePath ($) {
+    34		$ModulePath=$_[0];
+    35	}
+    36	
+    37	sub Load_ModuleL (@) {
+    38	# Loads a module into the 'main' package, including all the functions the module defines for export
+    39	
+    40		my @ModBaseList=@_;
+    41		my $ModBase;
+    42		foreach $ModBase (@ModBaseList) {
+    43			$ModBase=uc $ModBase;
+    44			die "ERROR: Can't load \"$ModulePath$ModBase.PM\"\n" unless -e "$ModulePath$ModBase.PM";
+    45			if ($Mode{Verbose}) {
+    46				print "Loading Module: \"",$ModBase,".PM\"\n";
+    47			}
+    48			package main;
+    49			require $ModBase.".PM" or die "ERROR: Can't load function from \"$ModulePath$ModBase.PM\"\n";
+    50			my $Package=ucfirst lc $ModBase;
+    51			$Package->import;
+    52		}
+    53	}
+    54	
+    55	1;
+
+=== E32PLAT CONTENT: DISCOVERY ===
+FILE=/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm
+14-require Exporter;
+15-@ISA=qw(Exporter);
+16-
+17-@EXPORT=qw(
+18-	Plat_SetVerbose
+19:	Plat_Init
+20:	Plat_GetL
+21-	Plat_List
+22-	Plat_AssocIDE
+23-	Plat_Customizations
+24-	Plat_Customizes
+25-);
+26-
+27-use Winutl;
+28-use Armutl;
+29:use BPABIutl;
+30-
+31-my %Mode=(
+32-	Verbose=>0
+33-);
+34-my $ModulePath;
+--
+50-	UREL=>['NDEBUG','_UNICODE']
+51-);
+52-#Added SERIES60 macros
+53-my @EpocMacros=('__SYMBIAN32__','__SERIES60_30__','__SERIES60_3X__');
+54-
+55:my @BPABIPlats = &BPABIutl_Plat_List;
+56-
+57-my %Plat=(
+58-	ARM4=>{
+59-		ABI=>'ARM4',
+60-		ASSP=>'MARM',
+--
+206-	ABIV2=>{
+207-		ABI=>'ARMV5',
+208-		ASSP=>'MARM',
+209-		ASSPABI=>'',
+210-		Generic=>1,
+211:		MakeMod=>'Cl_bpabi',
+212-		DefFile=>'EABI',
+213-		EABI=>1,
+214-	},
+215-	GCCXML=>{
+216-		ABI=>'ARM4',
+--
+332-		close FILE;
+333-	}
+334-	1;
+335-}
+336-
+337:sub Plat_Init ($) { # takes path to ASSP modules
+338-	my ($Path)=@_;
+339-
+340-	my %PlatHashKeys=(
+341-		ABI=>1,
+342-		ASSPABI=>1,
+--
+442-		    %{$Plat{$MatchingSingle}}=%SingleData;
+443-		}		    
+444-	}
+445-}
+446-
+447:sub Plat_GetL ($$$) { # takes Platform name, ref to plat hash, ref to bldmacrohash
+448-	my ($Candidate,$PlatHash_ref,$BldMacrosHash_ref)=@_;
+449-	$Candidate=uc $Candidate;
+450-
+451-# is platform in our list?
+452-	unless (defined $Plat{$Candidate}) {
+453-
+454:		# is platform BPABI compliant one?
+455:		if (not(grep /^$Candidate$/i, @BPABIPlats))
+456-		{
+457-			die "ERROR: Platform \"$Candidate\" not supported\n";
+458-		}
+459-	}
+460-
+461:	my $BPABIPlat;
+462-	my %PlatHash=();
+463-
+464-# check the data
+465:	if (grep /^$Candidate$/i, @BPABIPlats) 
+466-	{
+467:		$BPABIPlat='ABIV2';
+468:		%PlatHash=%{$Plat{$BPABIPlat}};
+469-	}
+470-	else
+471-	{
+472-		%PlatHash=%{$Plat{$Candidate}};
+473-	}
+--
+476-	$PlatHash{Name}=$Candidate;
+477-	$PlatHash{Real}=$PlatHash{Name} unless $PlatHash{Real};
+478-	$PlatHash{Ext}=".$PlatHash{Real}" unless $PlatHash{Ext};
+479-	$PlatHash{ASSP}=$PlatHash{Real} unless $PlatHash{ASSP};
+480-
+481:	if ($BPABIPlat) {
+482-		if ($Candidate eq 'ARMV5_ABIV2') {  
+483-			$PlatHash{Compiler}='ARMCC';
+484-			$PlatHash{Toolchain}='rvct22';
+485-		}
+486-		else {
+
+=== MODULE CASE CHECK ===
+MISSING: Pathutl.pm
+EXISTS: pathutl.pm
+MISSING: Modload.pm
+EXISTS: modload.pm
+MISSING: E32Plat.pm
+EXISTS: e32plat.pm
+MISSING: E32env.pm
+EXISTS: e32env.pm
+
+=== END ===
