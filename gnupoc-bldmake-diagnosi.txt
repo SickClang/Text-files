@@ -1,0 +1,91 @@
+GNUPOC BLDMAKE DIAGNOSI
+Data: Sun Nov 29 20:39:23 CET 2026
+
+=== COMANDO BLDMAKE ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake
+-rwxr-xr-x. 1 u0_a747 u0_a747   333 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake
+-rw-------. 1 u0_a747 u0_a747 44768 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake:    POSIX shell script, ASCII text executable
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl: Perl script text executable
+
+=== CONTENUTO LAUNCHER ===
+#!/bin/sh
+#
+# bldmake - bash interface for bldmake.pl, part of GnuPoc project
+#
+# (c) 2001 Alfred E. Heggestad
+#
+#    This program is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License version 2 as
+#    published by the Free Software Foundation.
+#
+
+perl -S bldmake.pl "$@"
+
+=== INIZIO BLDMAKE.PL ===
+#!/usr/bin/perl -w
+#
+# BLDMAKE.PL
+#
+# Copyright (c) 1997-2005 Symbian Ltd.  All rights reserved.
+#
+
+
+# all variables called *Path* are set up to end with a backslash
+# all variables called *Path or *File are stored as absolute (file)paths within makmake
+# all variables called UpPath* are stored as relative paths within makmake
+
+
+use FindBin;		# for FindBin::Bin
+use Getopt::Long;
+
+my $PerlLibPath;    # fully qualified pathname of the directory containing our Perl modules
+
+BEGIN {
+# check user has a version of perl that will cope
+	require 5.005_03;
+# establish the path to the Perl libraries: currently the same directory as this script
+	$PerlLibPath = $FindBin::Bin;	# X:/epoc32/tools
+	$PerlLibPath .= "/";
+}
+sub ExportDirs ($);
+
+use lib $PerlLibPath;
+use e32env;
+use e32plat;
+use modload;
+use output;
+use pathutl;
+use e32variant;
+use armutl;
+use bpabiutl;
+
+my %Options;
+my %KeepGoing;
+my @DefaultPlats=('WINSCW', 'GCCXML', 'EDG', 'GCCE');
+
+=== SHEBANG E PERMESSI ===
+#!/usr/bin/perl -w
+  File: /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl
+  Size: 44768     	Blocks: 88         IO Block: 4096   regular file
+Device: 253,75	Inode: 3411969     Links: 1
+Access: (0600/-rw-------)  Uid: (10747/ u0_a747)   Gid: (10747/ u0_a747)
+Context: u:object_r:app_data_file:s0:c235,c258,c512,c768
+Access: 2026-11-29 19:57:33.595340092 +0100
+Modify: 2026-11-29 19:57:33.599340092 +0100
+Change: 2026-11-29 19:57:33.643340092 +0100
+ Birth: -
+-rwx------. 1 u0_a747 u0_a747 6792 Nov  5 07:50 /data/data/com.termux/files/usr/bin/perl
+
+=== VERIFICA SINTASSI PERL ===
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 43.
+Can't use 'defined(%hash)' (Maybe you should just omit the defined()?) at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32plat.pm line 282.
+Compilation failed in require at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl line 30.
+BEGIN failed--compilation aborted at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl line 30.
+PERL_CHECK_EXIT=255
+
+=== VERIFICA INTERPRETE SHEBANG ===
+Shebang: #!/usr/bin/perl -w
+INTERPRETE_ASSENTE=
+
+=== FINE DIAGNOSI ===
