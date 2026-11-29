@@ -1,0 +1,46 @@
+GNUPOC GETOPT DIAGNOSTIC
+Sun Nov 29 20:53:31 CET 2026
+
+=== VERSIONI ===
+
+This is perl 5, version 44, subversion 0 (v5.44.0) built for aarch64-android
+Getopt::Long=2.58
+PERL5OPT=
+PERL5LIB=/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl
+EPOCROOT=/data/data/com.termux/files/home/symbian-sdks/S60_30/
+
+=== TEST GETOPT ISOLATO ===
+ARGV prima: [bldfiles]
+GetOptions result: true
+ARGV dopo: [bldfiles]
+shift: []
+
+ARGV prima: [--|bldfiles]
+GetOptions result: true
+ARGV dopo: [bldfiles]
+shift: []
+
+=== FILE E AMBIENTE SDK ===
+TOOLS=/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools
+GROUP=/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group
+ls: cannot access '/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/Getopt/Long.pm': No such file or directory
+-rwxr-xr-x. 1 u0_a747 u0_a747 44768 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl
+15:use Getopt::Long;
+75:	unless (GetOptions(\%Options, 'v', "k|keepgoing", "notest")) {
+81:	my $Command=uc shift @ARGV;
+85:	my $CLPlat=uc shift @ARGV;
+
+=== ESECUZIONE CON SEPARATORE -- ===
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 43.
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 68.
+Use of uninitialized value shift(@ARGV) in uc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl line 85.
+BLDMAKE_DASH_EXIT=0
+
+=== FILE GENERATI ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/Icons_scalable_dc.mk
+/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/bld.inf
+/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/helloworldbasic.mmp
+
+=== DIRECTORY BUILD ===
+
+FINE TEST
