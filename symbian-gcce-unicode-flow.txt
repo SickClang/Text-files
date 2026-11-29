@@ -1,0 +1,1131 @@
+=== GCCE UNICODE MACRO FLOW ===
+Sun Nov 29 18:02:34 CET 2026
+
+=== E32PLAT.PM: CONFIGURAZIONI E MACRO ===
+     1	# E32PLAT.PM
+     2	#
+     3	# Copyright (c) 1997-2005 Symbian Ltd.  All rights reserved.
+     4	#
+     5	
+     6	
+     7	# Module providing platform details for platforms supported
+     8	# by Symbian OS
+     9	#
+    10	# all data is uppercase
+    11	
+    12	package E32Plat;
+    13	
+    14	require Exporter;
+    15	@ISA=qw(Exporter);
+    16	
+    17	@EXPORT=qw(
+    18		Plat_SetVerbose
+    19		Plat_Init
+    20		Plat_GetL
+    21		Plat_List
+    22		Plat_AssocIDE
+    23		Plat_Customizations
+    24		Plat_Customizes
+    25	);
+    26	
+    27	use Winutl;
+    28	use Armutl;
+    29	use BPABIutl;
+    30	
+    31	my %Mode=(
+    32		Verbose=>0
+    33	);
+    34	my $ModulePath;
+    35	
+    36	sub Plat_SetVerbose () {
+    37		$Mode{Verbose}=1;
+    38	}
+    39	
+    40	my %BldLists=(
+    41		EPOC32=>['UREL','UDEB'],
+    42		WINS=>['UDEB','UREL'],
+    43		TOOLS=>['DEB','REL']
+    44	);
+    45	
+    46	my %BldMacros=(
+    47		DEB=>['_DEBUG'],
+    48		REL=>['NDEBUG'],
+    49		UDEB=>['_DEBUG','_UNICODE'],
+    50		UREL=>['NDEBUG','_UNICODE']
+    51	);
+    52	#Added SERIES60 macros
+    53	my @EpocMacros=('__SYMBIAN32__','__SERIES60_30__','__SERIES60_3X__');
+    54	
+    55	my @BPABIPlats = &BPABIutl_Plat_List;
+    56	
+    57	my %Plat=(
+    58		ARM4=>{
+    59			ABI=>'ARM4',
+    60			ASSP=>'MARM',
+    61			ASSPABI=>'',
+    62			Generic=>1,
+    63		},
+    64		ARM4T=>{
+    65			ABI=>'ARM4T',
+    66			ASSP=>'MARM',
+    67			ASSPABI=>'',
+    68			Generic=>1,
+    69		},
+    70		ARMI=>{
+    71			ASSP=>'MARM',
+    72			Generic=>1,
+    73			ASSPABI=>'',
+    74		},
+    75		SARM4=>{
+    76			ABI=>'ARM4',
+    77			ASSP=>'MARM',
+    78			ASSPABI=>'',
+    79			Generic=>1,
+    80			Single=>1,
+    81		},
+    82		SARMI=>{
+    83			ASSP=>'MARM',
+    84			ASSPABI=>'',
+    85			Generic=>1,
+    86			Single=>1,
+    87		},
+    88		STHUMB=>{
+    89			ABI=>'THUMB',
+    90			ASSP=>'MARM',
+    91			ASSPABI=>'',
+    92			Generic=>1,
+    93			Single=>1,
+    94		},
+    95		THUMB=>{
+    96			ABI=>'THUMB',
+    97			ASSP=>'MARM',
+    98			ASSPABI=>'',
+    99			Generic=>1,
+   100		},
+   101		TOOLS=>{
+   102			ABI=>'TOOLS',
+   103			ASSPABI=>'',
+   104			Compiler=>'VC32',
+   105			CPU=>'TOOLS',
+   106			OS=>'TOOLS',
+   107			MakeMod=>'Cl_win',
+   108			MakeCmd=>'nmake',
+   109		},
+   110		CWTOOLS=>{
+   111	 		ABI=>'TOOLS',
+   112	 		ASSPABI=>'',
+   113	 		Compiler=>'CW32',
+   114	 		CPU=>'TOOLS',
+   115	 		OS=>'TOOLS',
+
+=== MAKMAKE.PL: BLDMACROS E CONFIGURAZIONI ===
+44-my $MAKEFILE;
+45-my $MMPFILE;
+46-my %Options;
+47-my %Plat;
+48-my %TruePlat;
+49:my %BldMacros;
+50-my $PlatArg;
+51-my @PlatOverrideList=();
+52-my $EABIDef;
+53-
+54-{
+--
+68-		&Help_Mmp;
+69-		exit;
+70-	}
+71-
+72-	if ($Options{plat}) {
+73:		eval { &Plat_GetL($Options{plat},\%Plat,\%BldMacros); };
+74-		die $@ if $@;
+75-		eval { &Load_ModuleL($Plat{MakeMod}); };
+76-		die $@ if $@;
+77:		&Help_Plat($Plat{Real},$Plat{CPU}, $Plat{DefFile}, \@{$Plat{MmpMacros}},\@{$Plat{Macros}});
+78-		exit;
+79-	}
+80-
+81-#	show help & exit if necessary
+82-	if (@ARGV != 2) {
+--
+97-	$PlatArg=uc pop @ARGV;
+98-	if ($PlatArg=~/^(\S+):(\S+)$/) {
+99-		$PlatArg=$1;
+100-		@PlatOverrideList=split(/\+/,$2);
+101-	}
+102:	eval { &Plat_GetL($PlatArg,\%TruePlat,\%BldMacros); };
+103-	die $@ if $@;
+104-	if (scalar @PlatOverrideList) {
+105-		$PlatArg=$PlatOverrideList[0];
+106-	}
+107-
+--
+271-
+272-        push ( @SysIncPaths, $VariantFilePath );
+273-    }
+274-
+275-
+276:	&PMStartBldList($Plat{MakeCmd}) if defined &PMStartBldList;
+277-	my $LoopBld;
+278-	foreach $LoopBld (@{$Plat{Blds}}) {
+279-		$CurBld=$LoopBld;
+280-		&PMBld if defined &PMBld;
+281-	}
+282-	undef $CurBld;
+283-	undef $LoopBld;
+284:	&PMEndBldList if defined &PMEndBldList;
+285-
+286-
+287-	# Load the Dependency Generator
+288-	eval { &Load_ModuleL('MAKDEPS'); };
+289-	die $@ if $@;
+--
+300-		&Deps_SetNoDependencies
+301-	}
+302-
+303-	&Deps_SetUserIncPaths(@UserIncPaths);
+304-	&Deps_SetSysIncPaths(@SysIncPaths);
+305:	&Deps_SetPlatMacros(@{$Plat{Macros}});
+306-
+307-	my $prefixFile;
+308-	$prefixFile = &PMPrefixFile if defined &PMPrefixFile;
+309-	&Deps_SetPrefixFile($prefixFile) if $prefixFile;
+310-
+--
+415-				$CurBld=$LoopBld;
+416-				&PMStartSrcBld if defined &PMStartSrcBld;
+417-
+418-#				strict depend alt 2 start - call the module function that deals with dependencies generated for each build variant
+419-				if ($MmpFlag{StrictDepend} && defined &PMSrcBldDepend) {
+420:					eval { @CurDepList=Deps_GenDependsL($CurSrcPath.$CurSrc,@{$BldMacros{$CurBld}}); };
+421-					die $@ if $@;
+422-					&PMSrcBldDepend if defined &PMSrcBldDepend;
+423-					undef @CurDepList;
+424-				}
+425-#				strict depend alt 2 end
+--
+607-	# Preprocess the mmp with ARMv5 platform settings so we can pick up 
+608-    # EABI specific def file entries etc. 
+609-    my ($platname)="ARMV5";
+610-    
+611-    # get platform info for armv5
+612:    eval { &Plat_GetL($platname,\%Plat,\%BldMacros); };
+613-	return $@ if $@;
+614-	&Mmp_Reset;
+615-	# process 
+616-    
+617-    # set package to ignore warnings about missing .def file. 
+--
+642-        $EABIDef = "";
+643-    }
+644-
+645-	# MMP FILE PROCESSING - filter the mmp file content through the GCC preprecessor
+646-	#-------------------------------------------------------------------------------
+647:	eval { &Plat_GetL($platname,\%Plat,\%BldMacros); };
+648-	return $@ if $@;
+649-	&Mmp_Reset;
+650-
+651-	if($platname eq "GCCXML") {
+652-	# set package to ignore warnings about missing .def file, this is necessary,
+--
+709-
+710-	if ($Plat{CPU} eq 'MARM') {
+711-#		apply the ABI source define - note that it is difficult to define a corresponding
+712-#		.MMP define since we can't be sure what the ABI is until we've processed the .MMP file,
+713-#		though we could apply it for generic MARM builds only
+714:		push @{$Plat{Macros}}, "__MARM_${ABI}__";
+715-	}
+716-
+717-	if ($TrgType{Basic}=~/^(DLL|EXE)$/o) { # this macro may soon be removed
+718:		push @{$Plat{Macros}},'__'.$TrgType{Basic}.'__';
+719-	}
+720-
+721-#	add the macros defined in the .mmp file
+722:	push @{$Plat{Macros}}, &Mmp_Macros;
+723-
+724-# set up a hash containing the start paths for various things
+725-	undef %Path;
+726-
+727-#	set up ASSP link path - this is the path where the target looks for ASSP-specific import libraries
+--
+810-	 $CurSource{BaseTrg}=$BaseName;
+811-	 push @SourceStruct, \%CurSource;
+812-}
+813-sub AddPlatMacros (@) {
+814-# allows modules to add extra macros to the platform macro list
+815:	push @{$Plat{Macros}},@_;
+816-}
+817-sub AifRef () {
+818-	$CurAifRef;
+819-}
+820-sub AifStructRef () {
+--
+895-	\@BitMapStruct;
+896-}
+897-sub Bld () {
+898-	$CurBld;
+899-}
+900:sub BldList () {
+901-	@{$Plat{Blds}};
+902-}
+903-sub BldPath () {
+904-	my $Path=$Path{"Bld"};
+905-	if ($CurBld) {
+--
+1034-#regression hack end
+1035-	}
+1036-	$Path;
+1037-}
+1038-
+1039:sub MacroList ($) {
+1040-	if ($_[0]) {
+1041:	return @{$BldMacros{$_[0]}};
+1042-	}
+1043:	return @{$Plat{Macros}} unless $CurBld;
+1044:	(@{$Plat{Macros}},@{$BldMacros{$CurBld}});
+1045-}
+1046-
+1047-# returns the file containing Variant specific Macros
+1048-sub VariantFile($)
+1049-{
+
+=== CL_GCCE.PM: FILE COMPLETO ===
+     1	# CL_GCCE.PM
+     2	#
+     3	# Copyright (c) 1997-2005 Symbian Ltd.  All rights reserved.
+     4	#
+     5	
+     6	package Cl_gcce;
+     7	
+     8	my %PlatToolChainHashTbl=(
+     9		'TOOLPREFIX'=>'arm-none-symbianelf-',
+    10		'COMPILER_REL'=>'arm-none-symbianelf-g++ ',
+    11		'COMPILER_DBG'=>'arm-none-symbianelf-g++ -g ',
+    12		'ENTRY'=>'--entry ',
+    13		'OPTIMIZE'=>'-O',
+    14		'INC'=>'-I ',
+    15		'MAP'=>'-Map ',
+    16		'LINKER'=>'ld ',
+    17		'ARCHIVER'=>' arm-none-symbianelf-ar ',
+    18		'DLL'=>' -shared --default-symver ',
+    19		'SONAME'=>'-soname ',
+    20		'DEBUG'=>' ',
+    21		'ARCHIVE_CR'=>'cr',
+    22		'STATIC_LIB_OPTION'=>' ',
+    23		'ASM' => 'arm-none-symbianelf-as ',
+    24		'SUPPORTS_VFPV2' => 0
+    25	);
+    26	
+    27	require Exporter;
+    28	@ISA=qw(Exporter);
+    29	@EXPORT=qw(
+    30		InitToolChain
+    31		ComputeToolChainCompilerOpts
+    32		ComputeToolChainLinkerOpts
+    33		GetToolChainOption
+    34		GetLibList
+    35		GetRTLibList
+    36		IsTargetRT
+    37		GetToolChainAsmFileList
+    38		GetToolChainIncDir
+    39		GetToolChainPreInclude
+    40		GetToolChainPrefixFile
+    41		GetToolChainHelp_Mmp
+    42		SelectLangOptions
+    43		ArchiveObjectOption
+    44		EntryPointOption
+    45	);
+    46	
+    47	sub GetToolChainOption($){
+    48	
+    49		my $key = $_[0];
+    50	
+    51		if (defined $PlatToolChainHashTbl{$key})
+    52		{
+    53			if(uc $key eq "MAP")
+    54			{
+    55				if(IsMapOptAvail() eq 0)
+    56				{
+    57					return '';
+    58				}
+    59			}
+    60			return $PlatToolChainHashTbl{$key};
+    61		}
+    62		else
+    63		{
+    64			print "cl_gcce.pm : $key is not defined in tool options \n";
+    65			return 0;
+    66		}
+    67	
+    68	}
+    69	
+    70	
+    71	sub ComputeToolChainCompilerOpts{
+    72	
+    73	# 	my $CompilerOption = $PlatToolChainHashTbl{TOOLPREFIX} . $PlatToolChainHashTbl{COMPILER_REL};
+    74	#	my $CompilerOption .= '-march=armv5';
+    75	
+    76		my $CompilerOption = ' -march=armv5t -mthumb-interwork -mapcs';
+    77	
+    78		$CompilerOption .= " -msoft-float -fexceptions -pipe -nostdinc -Wall -Wno-ctor-dtor-privacy -Wno-unknown-pragmas";
+    79	
+    80	#	my $WarningLevel=&main::CompilerOption("GCC");
+    81	#	$CompilerOption .= $WarningLevel;
+    82		my $COption=&main::CompilerOption("GCCE");
+    83		if ($COption){
+    84			$CompilerOption .= " $COption  ";
+    85		} 
+    86		return $CompilerOption;
+    87	
+    88	}
+    89	
+    90	sub ComputeToolChainLinkerOpts{
+    91	
+    92		my $Linker = $PlatToolChainHashTbl{TOOLPREFIX} . $PlatToolChainHashTbl{LINKER};
+    93		$Linker .= GetLibPath("-print-file-name=libsupc++.a");
+    94		$Linker .= GetLibPath("-print-libgcc-file-name");
+    95		$Linker .= " --target1-abs";
+    96		$Linker .= " --no-undefined -nostdlib";
+    97		$Linker .= " -Ttext 0x8000 -Tdata  0x400000 ";
+    98		return $Linker;
+    99	
+   100	}
+   101	
+   102	sub InitToolChain(@) {
+   103	}
+   104	
+   105	sub Set_Compiler_Options() {
+   106	}
+   107	
+   108	sub SysTrg () {
+   109		return 1 if &main::SystemTrg;
+   110		my $ExportLibrary=&main::ExportLibrary;
+   111		return 1 if ($ExportLibrary =~ /EKERN/i);
+   112		my $Trg=&main::Trg;
+   113		return 1 if ($Trg =~ /KSRT/i);
+   114		return 0;
+   115	}
+   116	
+   117	sub GetRTLibList() {
+   118		# The scppnwdl.dso should come before drtrvct2_2.dso
+   119		my @RtLib = ('dfpaeabi.dso', "dfprvct2_2.dso", 'drtaeabi.dso', 'drtaeabi.dso'.&main::ArchiveObjectOption('VtblExports.o'), 'scppnwdl.dso', "drtrvct2_2.dso");
+   120		return @RtLib;
+   121	}
+   122	
+   123	sub GetLibList() {
+   124		my @LibList = ('-lsupc++', '-lgcc');
+   125		return @LibList;
+   126	}
+   127	
+   128	sub GetLibPath($) {
+   129		my $gnulibgccPath;
+   130		open PIPE, "arm-none-symbianelf-g++ $_[0] 2>&1 | ";
+   131		while(<PIPE>){
+   132			$gnulibgccPath = $_;
+   133			$gnulibgccPath =~ s/\//\\/g;
+   134		}
+   135		close PIPE;
+   136		my $SearchlibgccDir = &main::Path_Chop(&main::Path_Split('Path', $gnulibgccPath));
+   137		my $LibPath = (" -L\"$SearchlibgccDir\"");
+   138	
+   139		return $LibPath;
+   140	}
+   141	
+   142	sub GetToolChainAsmFileList() {
+   143	}
+   144	
+   145	sub IsTargetRT() {
+   146	}
+   147	
+   148	sub GetToolChainHelp_Mmp {
+   149	}
+   150	
+   151	sub GetToolChainIncDir {
+   152		my $libgccPath;
+   153		open PIPE, "arm-none-symbianelf-g++ -print-libgcc-file-name 2>&1 | ";
+   154		while(<PIPE>){
+   155			$libgccPath = $_;
+   156			$libgccPath =~ s/\//\\/g;
+   157		}
+   158		close PIPE;
+   159		my $IncPath = &main::Path_Chop(&main::Path_Split('Path', $libgccPath));
+   160		return "$IncPath\\include";
+   161	}
+   162	
+   163	sub GetToolChainPreInclude {
+   164		my $IncPath = &main::Path_Chop(&main::EPOCIncPath);
+   165		$IncPath =~ s/\\/\//g;
+   166		return "-include $IncPath\/GCCE\/GCCE.h";
+   167	}
+   168	
+   169	sub GetToolChainPrefixFile {
+   170		my $IncPath = &main::Path_Chop(&main::EPOCIncPath);
+   171		return "$IncPath\/GCCE\/GCCE.h";
+   172	}
+   173	
+   174	sub SelectLangOptions {
+   175		my ($Ext) = @_;
+   176		$preinclude = &GetToolChainPreInclude;
+   177		if ($Ext=~/^.cpp$/) {
+   178			return " -x c++ $preinclude ";
+   179		}
+   180		if ($Ext=~/^.cia$/) {
+   181			return " -x c++ -S -Wa,-adln ";
+   182		}
+   183		if ($Ext=~/^.c$/) {
+   184			return " -x c $preinclude ";
+   185		}
+   186		return '';
+   187	}
+   188	
+   189	sub ArchiveObjectOption {
+   190	# Alas! Couldn't find a way to say the object within the archive
+   191	# even if we knew which object contains some of the symbols(like,
+   192	# _E32Dll or _E32Startup). Till we find a way, we are ignoring the
+   193	# object file in case of GNU link command. E.g. while for RVCT linker
+   194	# we say edll.lib(uc_dll_.o), for GNU linker, we say only edll.lib
+   195	
+   196		return '';
+   197	}
+   198	
+   199	sub EntryPointOption($) {
+   200		my $EPOption = GetToolChainOption(ENTRY);
+   201		$EPOption .= "@_";
+   202	#Start with an undefined reference to this symbol so that 
+   203	#linker ropes in the object defining this symbol definition.
+   204		$EPOption .= " -u @_";
+   205		return $EPOption;
+   206	}
+   207	
+   208	sub IsMapOptAvail() {
+   209		open PIPE, "arm-none-symbianelf-g++ -v 2>&1 | ";
+   210		while(<PIPE>){
+   211			
+   212			if($_ =~ /gcc version (.*) \(release\).*/i)
+   213			{
+   214				if($1 lt "3.4.3")
+   215				{
+   216					return 0;
+   217				}
+   218				elsif($_ =~ /gcc version (.*) \(release\) \(CodeSourcery ARM (.*) (\d*)\)/i)
+   219				{
+   220					if($1 eq "3.4.3" && uc $2 ne "Q1B" && $3 ge 2005)
+   221					{
+   222						return 1;
+   223					}
+   224					elsif($1 gt "3.4.3")
+   225					{
+   226						return 1;
+   227					}
+   228					else
+   229					{
+   230						return 0;
+   231					}
+   232				}
+   233	
+   234			}
+   235			
+   236		}
+   237		close PIPE;
+   238	}
+   239	1;
+
+=== CL_GCC.PM: GENERAZIONE MACRO E COMANDI ===
+117-	my $BasicTrgType=&main::BasicTrgType;
+118-	my @BldList=&main::BldList;
+119-	my @ChopRTWSysIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::SysIncPaths));
+120-	my @ChopRTWUserIncPaths=&main::Path_Chop(&main::Path_RltToWork(&main::UserIncPaths));
+121-	my $DefFile=&main::DefFile;
+122-	my $EPOCPath=&main::EPOCPath;
+123-	my $LinkAs=&main::LinkAs;
+124-	my $LibPath=&main::LibPath;
+125:	my @MacroList=&main::MacroList();
+126-	my $VariantFile=&main::VariantFile();
+127-	my $Plat=&main::Plat;
+128-	my $Trg=&main::Trg;
+129-	my $TrgType=&main::TrgType;
+130-	my @UidList=&main::UidList;	
+131-	my $WarningLevel=&main::CompilerOption("GCC");
+132-	my $ExportLibrary=&main::ExportLibrary;
+133-	my $NoExportLibrary=&main::NoExportLibrary;
+--
+257-	    &main::Output("\\\n  -include \"$VariantFile\"");
+258-	}
+259-	&main::Output(
+260-		"\n",
+261-		"\n"
+262-	);
+263-
+264-	&main::Output(
+265:		"GCCFLAGS=$PlatOpt{Gcc} \\\n",
+266-		"\t\t-pipe -c -nostdinc -Wall -Wno-ctor-dtor-privacy -Wno-unknown-pragmas $WarningLevel\n",
+267-		"\n"
+268-	);
+269-
+270-	&main::Output(
+271:		"GCCDEFS ="
+272-	);
+273:	foreach(@MacroList) {
+274-		&main::Output(
+275-			" -D$_"
+276-		);
+277-	}
+278-	&main::Output(
+279:		" \$(USERDEFS)\n",
+280-		"\n"
+281-	);
+282-
+283:	foreach (@BldList) {
+284-		&main::Output(
+285-			"GCC$_ = ${GccPrefix}gcc"
+286-		);
+287-		if (/REL$/o) {
+288-			&main::Output(
+289-				      ' -s -fomit-frame-pointer ',
+290-				      $PlatOpt{Optimize}
+291-			);
+--
+296-			);
+297-			unless (&main::SrcDbg) {
+298-			    &main::Output(
+299-			    	' ', $PlatOpt{Optimize}
+300-			    );
+301-			}
+302-		}
+303-		&main::Output(
+304:			' $(GCCFLAGS)'
+305-		);
+306:		foreach (&main::MacroList($_)) {
+307-			&main::Output(
+308-				" -D$_"
+309-			);
+310-		}
+311-		&main::Output(
+312:			" \$(GCCDEFS)\n"
+313-		);
+314-	}
+315-	&main::Output(
+316-		"\n",
+317-		"\n"
+318-	);
+319-	
+320:	foreach (@BldList) {
+321-		&main::Output(
+322-			"$_ :"
+323-		);
+324-
+325-		if ($BasicTrgType !~ /IMPLIB/io) {
+326-			&main::Output (
+327-				" \\\n\t",
+328-				&Generic_Quote("\$(EPOCTRG$_)\\$Trg")
+--
+339-		&main::Output(
+340-			"\n",
+341-			"\n"
+342-		);
+343-	}
+344-
+345-	# Resource building is done entirely via cl_generic.pm
+346-	
+347:	foreach (@BldList) {
+348-		&main::Output(
+349-			"\n",
+350-			"RESOURCE$_ : MAKEWORK$_"
+351-		);
+352-	}
+353-	&main::Output(
+354-		"\n",
+355-		"\n",
+356-	);
+357-
+358-	&main::Output(
+359-		"LIBRARY : MAKEWORKLIBRARY"
+360-	);
+361-	if ($BasicTrgType=~/^LIB$/o) {
+362-#		code to ensure that the static libraries for all builds are built at the library stage
+363:		foreach (@BldList) {
+364-			&main::Output(
+365-				" $_"
+366-			);
+367-		}
+368-	}
+369-	elsif ($DefFile and !$NoExportLibrary) {
+370-		unless (&main::ExportUnfrozen) {
+371-			if (-e $DefFile) { # effectively "if project frozen ..."
+--
+1024-	my @BldList=&main::BldList;	
+1025-	my @DepList=&main::DepList;
+1026-	my $BaseSrc=&main::BaseSrc;
+1027-	my $ExtSrc=&main::ExtSrc;
+1028-	my $cia = (lc($ExtSrc) eq '.cia') ? "_" : "";
+1029-
+1030-	return if (@DepList == 0);
+1031-
+1032:	foreach (@BldList) {
+1033-		&main::Output(
+1034-			&Generic_Quote("\$(EPOCBLD$_)\\$BaseSrc$cia.lis"), " ",
+1035-			&Generic_Quote("\$(EPOCBLD$_)\\$BaseSrc$cia.o"), " \\\n",
+1036-		);
+1037-	}
+1038-	&main::Output(
+1039-		":"
+1040-	);
+
+=== GCCE.MK: DEFINIZIONI E OPZIONI ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk
+     1	# GCCE.mk
+     2	#
+     3	# Copyright (c) 1997-2005 Symbian Software Ltd.  All rights reserved.
+     4	#
+     5	
+     6	# This file provides the definition of variables that are used by the component specific makefile
+     7	# This is for the BPABI (Base Platform ABI) platform using the GCCE compiler.
+     8	
+     9	#---------------
+    10	# Path Settings
+    11	#---------------
+    12	
+    13	# Compiler Installation Location
+    14	CC_INSTALL_PATH=
+    15	
+    16	#----------------------------------
+    17	# Programs used from the ToolChain
+    18	#----------------------------------
+    19	
+    20	# C++ Compiler
+    21	CC=arm-none-symbianelf-g++
+    22	
+    23	# Linker
+    24	LD=arm-none-symbianelf-ld
+    25	
+    26	# Assembler
+    27	ASM=arm-none-symbianelf-as
+    28	
+    29	# Archiver
+    30	AR=arm-none-symbianelf-ar
+    31	ARCHIVER=$(AR)
+    32	
+    33	# Translator to translate the GCC inline assembler code
+    34	TRANASM=tranasm
+    35	
+    36	
+    37	#------------------
+    38	# Compiler Options
+    39	#------------------
+    40	
+    41	#-------------------
+    42	# Debug Mode Options
+    43	#-------------------
+    44	
+    45	# Optimization Level in DEBUG mode
+    46	DEBUG_OPTIMISATION=
+    47	
+    48	# Option to produce debug information
+    49	DEBUG_OPTION=-g
+    50	
+    51	# Option to ensure that the debug format is of DWARF3 format
+    52	DEBUG_FORMAT=
+    53	
+    54	# Specific compiler options for a UDEB build
+    55	SYMBIAN_UDEB_CCFLAGS= $(DEBUG_OPTION) $(DEBUG_FORMAT) $(DEBUG_OPTIMISATION)
+    56	
+    57	#-------------------------
+    58	# Target Processor Options 
+    59	#-------------------------
+    60	
+    61	# Option to select the appropriate target processor
+    62	TARGET_ARCH_OPTION=-march=armv5t
+    63	
+    64	# Option to generate the approproate ARM instruction set.
+    65	ARM_INSTRUCTION_SET=
+    66	
+    67	# Option to generate the approproate thumb instruction set.
+    68	THUMB_INSTRUCTION_SET=
+    69	
+    70	# Compiler define for thumb instruction set
+    71	COMPILER_THUMB_DEFINES=
+    72	
+    73	# Compiler define for interwork
+    74	COMPILER_INTERWORK_DEFINES=
+    75	
+    76	# Option to specify the floating point conformance. 
+    77	FPMODE_OPTION=
+    78	
+    79	# Compiler option to select softvfp mode
+    80	SOFTVFPMODE_OPTION=-msoft-float
+    81	
+    82	# Compiler option to select hardware floating point unit
+    83	VFP2MODE_OPTION=
+    84	
+    85	# Option to force all enumerations to be stored in as integers. 
+    86	ENUM_OPTION=
+    87	
+    88	#---------------------------------
+    89	# Options controlling C++ Features
+    90	#---------------------------------
+    91	
+    92	# Option for handling Virtual functions and Virtual Tables
+    93	EXPORT_VTBL_OPTION=
+    94	
+    95	# Disables unused virtual function elimination (VFE) in C++ mode. --vfe is the default
+    96	VFE_OPTION= 
+    97	
+    98	# Option to turn on exception handling
+    99	EXCEPTIONS=-fexceptions
+   100	
+   101	#-------------------------------------------------------------------------
+   102	# Options controlling the ARM Architecture Procedure Call Standard (AAPCS)
+   103	#-------------------------------------------------------------------------
+   104	
+   105	# This Option is for ARM Architecture Procedure Call Standard with the 
+   106	# qualifier to support calls between the ARM and Thumb instruction sets.
+   107	AAPCS_OPTION=-mapcs
+   108	
+   109	#-----------------------------------------------------------
+   110	# Options controlling generation of Compiler Warnings/Errors 
+   111	#-----------------------------------------------------------
+   112	
+   113	# Option to control the Compiler warnings
+   114	CC_WARNINGS_CONTROL_OPTION=-Wall -Wno-ctor-dtor-privacy -Wno-unknown-pragmas
+   115	
+   116	# Option to suppress the Compiler errors
+   117	CC_ERRORS_CONTROL_OPTION=
+   118	
+   119	# Option to modify the Compiler warnings and errors for Symbian OS
+   120	SYMBIAN_CC_MESSAGE_OPTION=$(CC_WARNINGS_CONTROL_OPTION) $(CC_ERRORS_CONTROL_OPTION)
+   121	
+   122	#-----------------
+   123	# Optional Options
+   124	#-----------------
+   125	
+   126	# Compiler option to avoid the generation of the intermediate files. (Optional)
+   127	TEMP_FILES_OPTION=-pipe
+   128	
+   129	# Library Option
+   130	OWN_LIBRARY_OPTION=
+   131	
+   132	# Option to generate the Object File
+   133	COMPILE_ONLY_OPTION=-c
+   134	
+   135	# Other additional Options to be passed to the compiler
+   136	EXTRA_CC_OPTION=
+   137	
+   138	#---------------------
+   139	# Preprocessor Options
+   140	#---------------------
+   141	
+   142	# Prefix Header File passed to the preprocessor
+   143	PREFIXFILE=$(EPOCROOT)EPOC32\INCLUDE\GCCE\GCCE.h
+   144	
+   145	# For .cpp Source files
+   146	CPP_LANG_OPTION=-x c++
+   147	
+   148	# For .c Source files
+   149	C_LANG_OPTION=-x c
+   150	
+   151	# For .cia Source files
+   152	CIA_LANG_OPTION=-x c++ -S -Wa,-adln
+   153	
+   154	#-------------------
+   155	# Assembler Options
+   156	#-------------------
+   157	
+   158	# Option to generate the Assembler instructions
+   159	ASSEMBLER_LISTING_OPTION=-S
+   160	
+   161	#------------------
+   162	# Translator Options
+   163	#------------------
+   164	
+   165	# Flags to be passed to the translator
+   166	TRANASM_FLAGS=-n -s 
+   167	
+   168	# Output option used to pass the output file name
+   169	TRANASM_OUTPUT_OPTION=-o=
+   170	
+   171	# Input option used to pass the input file name
+   172	TRANASM_INPUT_OPTION=
+   173	
+   174	#---------------------------
+   175	# Include Options and Files
+   176	#---------------------------
+   177	
+   178	# Option to specify the location of the header files
+   179	INCLUDE_OPTION=-I
+   180	
+   181	# Preinclude file for that compiler that contains all the compiler specific definitions
+   182	# required by the Symbian OS source code.
+   183	PREINCLUDE_OPTION=-include $(EPOCROOT)EPOC32/INCLUDE/GCCE/GCCE.h
+   184	
+   185	# Option to control the search for the header files. For example, if we do not want to do a search in the
+   186	# standard include directory of C++, then can restrict it by providing the appropriate option.
+   187	HEADER_FILES_CONTROL_OPTION=-nostdinc
+   188	
+   189	# Path to pick the header files from the Compiler installation directory
+   190	COMPILER_INCLUDE_PATH=$(CC_INSTALL_PATH)\lib\gcc\arm-none-symbianelf\3.4.3\include
+   191	
+   192	#---------------------
+   193	# Release Mode Options
+   194	#---------------------
+   195	
+   196	# Optimization Level in RELEASE mode
+   197	REL_OPTIMISATION=
+   198	
+   199	# Specific compiler options for a UREL build
+   200	SYMBIAN_UREL_CCFLAGS=$(REL_OPTIMISATION)
+   201	
+   202	#---------------------------------
+   203	# Symbol Attribute Setting Options
+   204	#---------------------------------
+   205	
+   206	# Option to set the visibility of runtime symbols as DEFAULT (instead of HIDDEN)
+   207	RUNTIME_SYMBOL_VISIBILITY_OPTION=
+   208	
+   209	# Option to specify the output of the toolchain
+   210	OUTPUT_OPTION=-o
+   211	
+   212	# Common compiler options for compiling programs targeted at Symbian OS
+   213	CCFLAGS=$(SYMBIAN_CC_MESSAGE_OPTION) $(EXCEPTIONS) $(TARGET_ARCH_OPTION) $(ENUM_OPTION) $(OWN_LIBRARY_OPTION) $(FPMODE_OPTION) $(EXPORT_VTBL_OPTION) $(VFE_OPTION) $(AAPCS_OPTION) $(TEMP_FILES_OPTION) $(HEADER_FILES_CONTROL_OPTION) $(COMPILE_ONLY_OPTION) $(EXTRA_CC_OPTION)
+   214	
+   215	#------------------
+   216	# Linker Options
+   217	#------------------
+   218	
+   219	#--------------------------------------------------------------
+   220	# Options to generate executables conforming to BPABI standards
+   221	#--------------------------------------------------------------
+   222	
+   223	# Option to generate an executable conforming to the Base Platform ABI for the ARM Architecture
+   224	BPABI_OPTION=
+   225	
+   226	# The `R_ARM_TARGET1' relocation is typically used for entries in the `.init_array' section. It is
+   227	# interpreted as either `R_ARM_REL32' or `R_ARM_ABS32', depending on the target. The following option
+   228	# override the default export relocations.
+   229	TARGET_RELOCATION_OPTION=--target1-abs
+   230	
+   231	#-------------------------------------
+   232	# Options to specify the output format
+   233	#-------------------------------------
+   234	
+   235	# Option to create a relocatable ELF image. A relocatable image has a dynamic segment that contains 
+   236	# relocations that can be used to relocate the image post link-time.
+   237	RELOCATABLE_IMAGE_OPTION=
+   238	
+   239	# Option to create an ELF shared object.
+   240	SHARED_OBJECT_OPTION=-shared
+   241	
+   242	#-------------------------------------------
+   243	# Options to set the Start of RO/RW sections
+   244	#-------------------------------------------
+   245	
+   246	# Option to set the start of the code section (RO Region)
+   247	CODE_SEGMENT_START=-Ttext
+   248	
+   249	# Option to split object into RO and RW sections
+   250	SPLIT_OPTION=
+   251	
+   252	# Option to set the start of the Data section (RW region)
+   253	RW_BASE_OPTION=-Tdata
+   254	
+   255	# Option to be passed to the linker to set the start of the data section (RW region)
+   256	DATA_SEGMENT_START=$(SPLIT_OPTION) $(RW_BASE_OPTION)
+   257	
+   258	#---------------------------------------------------------
+   259	# Options controlling generation of Linker Warnings/Errors 
+   260	#---------------------------------------------------------
+   261	
+   262	# Option to control the Linker warnings
+   263	LD_WARNINGS_CONTROL_OPTION=
+   264	
+   265	# Option to suppress the Linker errors
+   266	LD_ERRORS_CONTROL_OPTION=
+   267	
+   268	# Option to modify the Linker warnings and errors for Symbian OS
+   269	SYMBIAN_LD_MESSAGE_OPTION=$(LD_WARNINGS_CONTROL_OPTION) $(LD_ERRORS_CONTROL_OPTION)
+   270	
+   271	# Option to specify whether unresolved symbol references from regular object files can be allowed or not.
+   272	UNRESOLVED_SYMBOL_REF_OPTION=--no-undefined
+   273	
+   274	# Option to specify the undefined reference
+   275	UNDEFINED_SYMBOL_REF_OPTION=-u
+   276	
+   277	# Other additional Options to be passed to the Linker
+   278	EXTRA_LD_OPTION=
+   279	
+   280	#-------------------
+   281	#Entry Point Options
+   282	#-------------------
+   283	
+   284	# Option to pass the explicit symbol for beginning execution of the program
+   285	LINKER_ENTRY_OPTION=--entry
+   286	
+   287	# Symbol used to denote the Start of the gouped archives.
+   288	START_GROUP_SYMBOL=
+   289	
+   290	# Symbol used to denote the End of the gouped archives.
+   291	END_GROUP_SYMBOL=
+   292	
+   293	#-------------------------	
+   294	# Library Specific Options
+   295	#-------------------------
+   296	
+   297	# Option to control the search in the standard libraries
+   298	STDLIB_OPTION=-nostdlib
+   299	
+   300	# Additional static libraries that should be supplied to the linker to be linked with
+   301	STATIC_LIBS_LIST=-lsupc++ -lgcc
+   302	
+   303	# Option to pass the path from where the runtime libraries should be picked up
+   304	STATIC_LIBS_PATH=-L
+   305	
+   306	# Additional runtime libraries that should be supplied to the linker to be linked with
+   307	# Provide the libraries separated by space, scppnwdl.dso should come before drtrvct2_2.dso
+   308	RUNTIME_LIBS_LIST=dfpaeabi.dso dfprvct2_2.dso drtaeabi.dso scppnwdl.dso drtrvct2_2.dso
+   309	
+   310	# Option to pass the path from where the runtime libraries should be picked up
+   311	RUNTIME_LIBS_PATH=
+   312	
+   313	# Option to turn on implicit symbol versioning
+   314	SYMVER_OPTION=--default-symver
+   315	
+   316	# Option to specify the shared object name that is stored in the executable
+   317	SO_NAME_OPTION=-soname
+   318	
+   319	# Option to generate the map file that provides information about the linking
+   320	LINKER_SYMBOLS_OPTION=-Map
+   321	
+   322	# Option to specify the Symbols file
+   323	LINKER_SYMBOLS_FILE_OPTION=
+   324	
+   325	# Option to produce the Map file that provides information about linking
+   326	LINKER_SYMBOLS_MAP_OPTION=$(LINKER_SYMBOLS_OPTION) $(LINKER_SYMBOLS_FILE_OPTION)
+   327	
+   328	# Option to specify the linker script file
+   329	LINKER_SCRIPT_FILE_OPTION=-T
+   330	
+   331	# option to take object file names from other file
+   332	COMMANDFILE_OPTION=
+   333	
+   334	# Linker option common to all link commands for UREL build
+   335	SYMBIAN_UREL_LINK_FLAGS=$(SYMBIAN_LD_MESSAGE_OPTION) $(BPABI_OPTION) $(RELOCATABLE_IMAGE_OPTION) $(TARGET_RELOCATION_OPTION) $(UNRESOLVED_SYMBOL_REF_OPTION) $(STDLIB_OPTION) $(EXTRA_LD_OPTION)
+   336	
+   337	# Linker option common to all link commands for UDEB build
+   338	SYMBIAN_UDEB_LINK_FLAGS=$(SYMBIAN_LD_MESSAGE_OPTION) $(BPABI_OPTION) $(RELOCATABLE_IMAGE_OPTION) $(TARGET_RELOCATION_OPTION) $(UNRESOLVED_SYMBOL_REF_OPTION) $(STDLIB_OPTION) $(EXTRA_LD_OPTION)
+   339	
+   340	#-----------------
+   341	# Archiver Options
+   342	#-----------------
+   343	
+   344	ARCHIVER_CREATE_OPTION=cr
+   345	
+   346	#--------------------------------------
+   347	# Compiler and Platform specific macros
+   348	#--------------------------------------
+   349	
+   350	# Macro definitions required to identify the compiler. Allows for conditional compilation based on compiler
+   351	PLATFORM_DEFINES=-D__MARM_ARMV5__
+   352	
+   353	COMPILER_DEFINES=-D__GCCE__
+   354	
+   355	
+   356	#-----------------------------------------------------------------------------------------------------
+   357	#This section defines the interface with Symbian tools 
+   358	#This SHOULD NOT be changed as any changes in this section will not be picked up by the tools back end
+   359	#-----------------------------------------------------------------------------------------------------
+   360	
+   361	# Programs used from the ToolChain
+   362	export  CC
+   363	export  LD
+   364	export  ASM
+   365	export  AR
+   366	export  TRANASM
+   367	
+   368	# Preprocessor Options
+   369	export  PREFIXFILE
+   370	export  CPP_LANG_OPTION
+   371	export  C_LANG_OPTION
+   372	export  CIA_LANG_OPTION
+   373	
+   374	# Compiler Options
+   375	export  ASSEMBLER_LISTING_OPTION
+   376	export  INCLUDE_OPTION
+   377	export  PREINCLUDE_OPTION
+   378	export  HEADER_FILES_CONTROL_OPTION
+   379	export  COMPILER_INCLUDE_PATH
+   380	export  SYMBIAN_UREL_CCFLAGS
+   381	export  SYMBIAN_UDEB_CCFLAGS
+   382	export  ARM_INSTRUCTION_SET
+   383	export  THUMB_INSTRUCTION_SET
+   384	export  COMPILER_THUMB_DEFINES
+   385	export  COMPILER_INTERWORK_DEFINES
+   386	export  SOFTVFPMODE_OPTION
+   387	export  VFP2MODE_OPTION
+   388	export  RUNTIME_SYMBOL_VISIBILITY_OPTION
+   389	export  OUTPUT_OPTION
+   390	export  CCFLAGS
+   391	
+   392	# Linker Options
+   393	export  CODE_SEGMENT_START
+   394	export  DATA_SEGMENT_START
+   395	export  UNDEFINED_SYMBOL_REF_OPTION
+   396	export  LINKER_ENTRY_OPTION
+   397	export  START_GROUP_SYMBOL
+   398	export  END_GROUP_SYMBOL
+   399	export  SHARED_OBJECT_OPTION
+   400	export  STDLIB_OPTION
+   401	export  STATIC_LIBS_LIST
+   402	export  STATIC_LIBS_PATH
+   403	export  RUNTIME_LIBS_LIST
+   404	export  RUNTIME_LIBS_PATH
+   405	export  SYMVER_OPTION
+   406	export  SO_NAME_OPTION
+   407	export  LINKER_SYMBOLS_MAP_OPTION
+   408	export  COMMANDFILE_OPTION
+   409	export  SYMBIAN_UREL_LINK_FLAGS
+   410	export  SYMBIAN_UDEB_LINK_FLAGS
+   411	
+   412	# Archiver Options
+   413	export  ARCHIVER
+   414	export  ARCHIVER_CREATE_OPTION
+   415	
+   416	# Compiler Specific Defines
+   417	export  COMPILER_DEFINES
+   418	
+   419	# Platform Specific Defines
+   420	export  PLATFORM_DEFINES
+   421	
+   422	# Translator Options
+   423	export  TRANASM_FLAGS
+   424	export  TRANASM_OUTPUT_OPTION
+   425	export  TRANASM_INPUT_OPTION
+   426	#-----------------------------------------------------------------------------------------------------
+   427	
+
+=== SELEZIONE DEL COMPILER GCCE ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:369:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:391:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:231:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:92:		"GCCDEFS = -D __MARM_THUMB__ -D __MARM_INTERWORK__ -D __ARMCC__ -D __EPOC32__ -D __MARM__ -D __EABI__ -D __ARMCC_2__ -D __ARMCC_2_2__ -D __SUPPORT_CPP_EXCEPTIONS__ -D __softfp="
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:103:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:122:			" \$(GCCDEFS)\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:271:		"GCCDEFS ="
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:279:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:312:			" \$(GCCDEFS)\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:1:# CL_GCCE.PM
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:6:package Cl_gcce;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:64:		print "cl_gcce.pm : $key is not defined in tool options \n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm:82:	my $COption=&main::CompilerOption("GCCE");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:106:		"GCCDEFS ="
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:114:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:143:			" \$(GCCDEFS)\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_tools.pm:175:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:269:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:213:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm:137:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:203:my $GCCE_CompilerOption = '-march=armv5t -mthumb-interwork -mapcs';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:204:$GCCE_CompilerOption .= " -msoft-float -fexceptions -pipe -nostdinc -Wall -Wno-ctor-dtor-privacy -Wno-unknown-pragmas";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:205:#$GCCE_CompilerOption .= " -fvisibility=default";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1744:		$compiler = "ARM GCCE";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1746:		$changedsettings{"CompilerXMLDescriptor"} = "ARM GCCE";	
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1759:		$compilerargs .= $GCCE_CompilerOption; #ComputeCompilerOpts();
+
+=== END ===
