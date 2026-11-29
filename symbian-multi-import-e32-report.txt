@@ -1,0 +1,66 @@
+=== MULTI-DLL ELF -> E32 ===
+Sun Nov 29 17:28:11 CET 2026
+INPUT=/data/data/com.termux/files/home/symbian-test-multi-import/multi_import_test.elf
+OUTPUT=/data/data/com.termux/files/home/symbian-test-multi-import/multi_import_test.e32
+ELF2E32_EXIT=0
+Error: no DSO/DLL version information for import '_ZN4User5PanicERK6TDesC8i' (version index 0)
+
+=== FILE E32 ===
+-rw-------. 1 u0_a747 u0_a747 2216 Nov 29 17:28 /data/data/com.termux/files/home/symbian-test-multi-import/multi_import_test.e32
+/data/data/com.termux/files/home/symbian-test-multi-import/multi_import_test.e32: Psion Series 5 executable
+9983800a748c1dfb8d7600f9b9dca3a36a45b35fb857a27b277430494edacd20  /data/data/com.termux/files/home/symbian-test-multi-import/multi_import_test.e32
+
+=== HEADER ELFTRAN ===
+E32ImageFile '/data/data/com.termux/files/home/symbian-test-multi-import/multi_import_test.e32'
+V2.00(505)	Time Stamp: 00e33f20,ad479cc0
+EPOC Exe for ARMV5 CPU
+Flags:	1200002a
+Priority Foreground
+Image is not compressed
+Image FPU support : Soft VFP
+Pageability : Default
+Secure ID: 00000000
+Vendor ID: 00000000
+Capabilities: 00000000 00000000
+Exception Descriptor Offset:  00000000
+Module Version: 10.0
+Uids:		1000007a 100039ce e0000001 (6589e151)
+Header CRC:	68ccde95
+File Size:	000008a8
+Code Size:	00000790
+Data Size:	00000000
+Compression:	00000000
+Min Heap Size:	00001000
+Max Heap Size:	00100000
+Stack Size:	00002000
+Code link addr:	00008000
+Data link addr:	00400000
+Code reloc offset:	0000088c
+Data reloc offset:	00000000
+
+
+=== IMPORT TABLE ===
+FILE_SIZE = 2216
+DLL_COUNT = 2
+CODE_OFFSET = 0x9c
+IMPORT_OFFSET = 0x82c
+CODE_RELOC_OFFSET = 0x88c
+IMPORT_TABLE_SIZE = 96
+
+DLL_RECORD 1 = efsrv{000a0000}[100039e4].dll
+IMPORT_COUNT = 1
+STUB = 0x140 WORD = 0x2c ORDINAL = 44
+
+DLL_RECORD 2 = euser{000a0000}[100039e5].dll
+IMPORT_COUNT = 3
+STUB = 0x128 WORD = 0x198 ORDINAL = 408
+STUB = 0x130 WORD = 0x4e ORDINAL = 78
+STUB = 0x138 WORD = 0x11d ORDINAL = 285
+
+=== RISULTATO ===
+DLL_RECORDS_FOUND = 2
+EUSER_ORDINALS = [[408, 78, 285]]
+EFSRV_ORDINALS = [[44]]
+MULTI_DLL_IMPORT_TEST = PASS
+
+=== FINE REPORT ===
