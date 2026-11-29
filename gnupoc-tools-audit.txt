@@ -1,0 +1,220 @@
+GNUPOC TOOLS AUDIT
+Data: Sun Nov 29 19:59:26 CET 2026
+
+=== AMBIENTE ===
+Perl: /data/data/com.termux/files/usr/bin/perl
+
+This is perl 5, version 44, subversion 0 (v5.44.0) built for aarch64-android
+SDK: /data/data/com.termux/files/home/symbian-sdks/S60_30
+Epoc32 presente: SI
+epoc32 presente: NO
+
+=== SINTASSI MODULI PERL ===
+
+--- pathutl.pm ---
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/pathutl.pm syntax OK
+EXIT=0
+
+--- modload.pm ---
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/modload.pm syntax OK
+EXIT=0
+
+--- e32env.pm ---
+ERROR: Must set the EPOCROOT environment variable
+BEGIN failed--compilation aborted at /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm line 41.
+EXIT=255
+
+--- armutl.pm ---
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/armutl.pm syntax OK
+EXIT=0
+
+--- bpabiutl.pm ---
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bpabiutl.pm syntax OK
+EXIT=0
+
+--- genutl.pm ---
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/genutl.pm syntax OK
+EXIT=0
+
+--- cl_bpabi.pm ---
+ERROR: Must set the EPOCROOT environment variable
+BEGIN failed--compilation aborted at /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm line 41.
+Compilation failed in require at /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm line 79.
+BEGIN failed--compilation aborted at /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm line 79.
+EXIT=255
+
+--- mmp.pm ---
+ERROR: CPP executable not found in path
+BEGIN failed--compilation aborted at /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/checkgcc.pm line 84.
+Compilation failed in require at /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/prepfile.pm line 20.
+BEGIN failed--compilation aborted at /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/prepfile.pm line 20.
+Compilation failed in require at /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/mmp.pm line 75.
+BEGIN failed--compilation aborted at /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/mmp.pm line 75.
+EXIT=2
+
+=== RIFERIMENTI WINDOWS RESIDUI ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/appgen.pm:275:    $util->info("\\epoc32\\RELEASE\\$platform\\$variant\\${target_name}.exe\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/appgen.pm:426:"\\epoc32\\RELEASE\\$platform\\$variant\\${target_name}.exe" - 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/appgen.pm:427:"C:\\sys\\bin\\${target_name}.exe", FR, RI
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/appgen.pm:599:SYSTEMINCLUDE	  \\epoc32\\include
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/appgen.pm:656:* area, "C:\\\\Resource\\\\SwiCertstore\\\\dat\\\\", and will
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/appgen.pm:657:* complement the SWI certstore, "Z:\\\\resource\\\\swicertstore.dat",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/appgen.pm:753:	_LIT(KSwiCertstoreDatDir, "C:\\\\Resource\\\\SwiCertstore\\\\dat\\\\");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/appgen.pm:754:	_LIT(KSwiCertstoreTmpDir, "C:\\\\Resource\\\\SwiCertstore\\\\tmp\\\\");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/appgen.pm:756:	 "C:\\\\Resource\\\\SwiCertstore\\\\tmp\\\\$tmp_name");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/appgen.pm:833: * "C:\\\\Resource\\\\SwiCertstore\\\\dat".
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:414:// {<destination>} defaults to \\EPOC32\\Include\\<source file>
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:1698:#				$MakefileCall="EPOCROOT=$epocroot wine $CallGNUmake -C $winChopRefPath";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:39:filename is not matched then buildrom will look in \\epoc32\\rom\\include.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/checkgcc.pm:54:			unless (/\\EPOC32\\TOOLS\\\Q$path\E$/i) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/checkgcc.pm:58:					"with a name ending in \\EPOC32\\TOOLS\\$path, where the tools\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:237:			"CW$_ = wine $MWCC"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:376:					"\twine $MWLD \"\$(EPOCBLD)/$ExportLibrary.prep.def\" -importlib -o \$\@",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:777:			"\twine $MWLD \$(STAGE1_LINK_FLAGS$Bld) -l \$(EPOCBLD$Bld) -search \$(notdir \$(LINK_OBJS$Bld))\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:785:			"\twine $MWLD -S -show only,$show_options -o \"\$(EPOCBLD$Bld)/$ExportLibrary.inf\" \"\$(EPOCBLD$Bld)/$ExportLibrary.lib\"\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:820:		"\twine $MWLD "
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:1049:		"\twine $MWLD -S -show $show_options \$< -o \$\@\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:40:	my $RelPath="$epocroot\\EPOC32\\RELEASE";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:178:	my $Gxpurel="$epocroot\\epoc32\\release\\edg\\urel";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:179:	my $Gxpudeb="$epocroot\\epoc32\\release\\edg\\udeb";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:53:	my $RelPath="$epocroot\\EPOC32\\RELEASE";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:196:	my $Gxpurel="$epocroot\\epoc32\\release\\gccxml\\urel";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:197:	my $Gxpudeb="$epocroot\\epoc32\\release\\gccxml\\udeb";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:871:			"\tlink.exe \@<<\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:929:			"\tlink.exe \@<<\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm:619:			"\tlink.exe \@<<\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm:686:			"\tlink.exe /order:@\"\$(EPOCBLD$Bld)\\$ExportLibrary.ord\" /MAPINFO:EXPORTS /MAP:\"$RelPath$Trg.MAP\" \@<<\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:71:		system( "$drive\\$epocroot\\epoc32\\release\\$target\\$variant\\ceddump -dtextshell --" ) == 0 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:73:		system( "move $drive\\$epocroot\\epoc32\\$target\\c\\cedout.cfg $drive\\$epocroot\\epoc32\\$target\\c\\nonethernetced.cfg" ) == 0
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:75:		system( "$drive\\$epocroot\\epoc32\\release\\$target\\$variant\\ced -dtextshell -- -i c:\\EthernetCed.xml") == 0
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:79:	system( "$drive\\$epocroot\\epoc32\\tools\\netcards $interface" ) == 0
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:86:	   	open ( ETHERMAC, ">$drive\\$epocroot\\epoc32\\$target\\c\\system\\data\\ethermac.dat" ) or die "Can't open $drive\\$epocroot\\epoc32\\$target\\c\\system\\data\\ethermac.dat!\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:87:	   	open ( ETHERDRV, ">$drive\\$epocroot\\epoc32\\$target\\c\\system\\data\\etherdriver.dat" ) or die "Can't open $drive\\$epocroot\\epoc32\\$target\\c\\system\\data\\etherdriver.dat!\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:143:	if( -f "$drive\\$epocroot\\epoc32\\$target\\c\\nonethernetced.cfg" )
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:145:		system( "$drive\\$epocroot\\epoc32\\release\\$target\\$variant\\ced -i c:\\nonethernetced.cfg" ) == 0
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:147:		system( "move $drive\\$epocroot\\epoc32\\$target\\c\\nonethernetced.cfg $drive\\$epocroot\\epoc32\\$target\\c\\cedout.cfg") == 0
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:204:	if ( -e "$drive\\$epocroot\\epoc32\\data\\epoc.ini" )
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:207: 	   open( EPOCINI, "+<$drive\\$epocroot\\epoc32\\data\\epoc.ini" );
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:255:	   	  	open( EPOCINI, ">>$drive\\$epocroot\\epoc32\\data\\epoc.ini" ) or die "Can't open epoc.ini!\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:261:	   	  	open( EPOCINI, ">$drive\\$epocroot\\epoc32\\data\\epoc.ini" );
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:121:    exec("wine " . $emu) || die "Failed to execute the emulator \"$emu\": $!";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocaif.pl:212:#my $rcomp_spec = "wine \$EPOCROOT/epoc32/tools/rcomp.exe -u ";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:47:   -l[Target directory:Working directory] -- if specified, captures all source to \\epoc32\\localisation\\...
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:32:   -l     -- if specified, captures all source to \\epoc32\\localisation\\...
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:46:   -l                -- if specified, capture all source to \\epoc32\\localisation\\... 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/eshell.pl:113:    exec("wine " . $emu) || die "Failed to execute eshell \"$emu\": $!";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/extractlog.pl:185:  [logfile] = CDU log file (default: {EPOCROOT}\\EPOC32\\WINS[CW]\\C\\LOGS\\LOG.TXT)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/genbuild.pl:616:	print FILE "call \\epoc32\\tools\\instcol cl\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/genbuild.pl:644:	print FILE "call \\epoc32\\tools\\instcol cl\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:686:	$epocroot =~ s/\\EPOC32\\$/\\/i;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:901:		$targetpath =~ s/^Z\\/C:\\/i;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1549:		$downloadpath =~ s/^Z\\/C:\\/i;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1821:	my $deleteCommand = 'cmd.exe /C del ';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1863:			$linkCommand ='cmd.exe /C echo ${var:LINK_OBJS}>"${target.data}\${output.file.root}.lst"';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:2581:		$linkCommand = 'cmd.exe /C copy "${target.data}\\${output.file.name}" "${output}\\${output.file.root}.sym"';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:2589:        	$linkCommand = 'cmd.exe /C copy "${var:DEF_FILE}" "${target.data}\\${var:IMPORT_LIBRARY_NO_EXT}.prep.def"';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:2597:		$linkCommand  = '${var:KIT_EPOCROOT}\\epoc32\\tools\\elf2e32.exe ';		
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:2661:			$linkCommand .= '"${var:KIT_EPOCROOT}\\EPOC32\\RELEASE\\ARMV5\\LIB\\${var:IMPORT_LIBRARY}"';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:2675:		$linkCommand .= ' --libpath="${var:KIT_EPOCROOT}\\EPOC32\\RELEASE\\ARMV5\\LIB"';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:2700:			$linkCommand = 'cmd.exe /C copy  "${target.data}\\${var:IMPORT_LIBRARY_NO_EXT}.def" "${Project}\${var:IMPORT_LIBRARY_NO_EXT}.def"';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:2707:				$linkCommand = 'cmd.exe /C copy ${var:KIT_EPOCROOT}\\EPOC32\\RELEASE\\ARMV5\\LIB\\${var:IMPORT_LIBRARY} ${var:KIT_EPOCROOT}\\EPOC32\\RELEASE\\ARMV5\\LIB\\${output.file.root}.dso';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:2996:		$linkCommand = 'cmd.exe /C copy "${target.data}\\${output.file.name}" "${output}\\${output.file.root}.sym"';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:3004:        	$linkCommand = 'cmd.exe /C copy "${var:DEF_FILE}" "${target.data}\\${var:IMPORT_LIBRARY_NO_EXT}.prep.def"';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:3009:		$linkCommand  = '${var:KIT_EPOCROOT}\\epoc32\\tools\\elf2e32.exe ';		
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:3065:			$linkCommand .= '"${var:KIT_EPOCROOT}\\EPOC32\\RELEASE\\ARMV5\\LIB\\${var:IMPORT_LIBRARY}"';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:3079:		$linkCommand .= ' --libpath="${var:KIT_EPOCROOT}\\EPOC32\\RELEASE\\ARMV5\\LIB"';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:3104:			$linkCommand = 'cmd.exe /C copy  "${target.data}\\${var:IMPORT_LIBRARY_NO_EXT}.def" "${Project}\${var:IMPORT_LIBRARY_NO_EXT}.def"';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:3111:				$linkCommand = 'cmd.exe /C copy ${var:KIT_EPOCROOT}\\EPOC32\\RELEASE\\ARMV5\\LIB\\${var:IMPORT_LIBRARY} ${var:KIT_EPOCROOT}\\EPOC32\\RELEASE\\ARMV5\\LIB\\${output.file.root}.dso';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:3178:					next if ($filePath =~ /\\epoc32\\/i);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_vc6.pm:567:			"LINK32=link.exe\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_vc6.pm:581:			"LIB32=link.exe -lib\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_vc6.pm:811:			"\tlink.exe \@<<\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/linkdeps.pl:92:		my $bldmake = "\\epoc32\\build\\$groupdir";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl:112:	die "ERROR: Can't specify MMP file on a different drive\n" if $MMPFILE=~/^\w:\\/o;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/s60localiser.pl:176:            package_up( $Backup_needed,"backup_localisation","\\epoc32\\rom\\include\\locales_$k.iby");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/s60localiser.pl:183:            package_up( $Backup_needed,"","\\epoc32\\rom\\include\\locales_$k.iby");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/s60localiser.pl:187:            package_up("package",$k,"\\epoc32\\rom\\include\\locales_$k.iby");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/s60localiser.pl:338:        next if (/^\\epoc32\\data\\z\\resource\\plugins\\\S+\.r\d+/i);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/spitool.pm:149:	my $defaultTargetDirectory = "o:\\epoc32\\tools\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:267:	open PIPE, "wine LINK.EXE |" or die "ERROR: Can't invoke LINK.EXE\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:283:		# Couldn't find version information? Might not have link.exe at all
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:284:		die "ERROR: failed to find version information for LINK.EXE\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/genbuild.pm:940:  #Set EPOCROOT
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/genxml.pm:521:  $SetEnv2->setAttribute('Value', '\\epoc32\\gcc\\bin;\\epoc32\\tools;%PATH%');
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm:27:#$ENCDIR = "c:\\src\\perl\\xml\\XML-Encoding-1.01\\maps\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/cshlpfl.pm:144:	my $command= "wine ".$self->_iCSHlpWtrExe." \"-if".$CsHlpFile."\" \"-of".$EPOCHelpFile."\"";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/depcheck/metadata.pm:18:use constant METADATA_FOLDER => "\\epoc32\\metadata";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/depcheck/sysdepcheck.pl:97:                                 \\epoc32\\release\\arm4\\urel\\agnmodel.dll
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/depcheck/sysdepcheck.pl:98:                                 \\epoc32\\release\\arm4\\urel\\agnversit.dll
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/exportinfo.pm:160:    $dest =~ s!^([a-z]):\\!\\epoc32\\data\\$1\\!i;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/exportinfo.pm:162:    $dest =~ s!^\+[\\/]!\\epoc32\\!;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/exportinfo.pm:164:    $dest =~ s|^(?!\\)|\\epoc32\\include\\|;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/filecategorisation.pm:198:    } elsif ($path =~ /^\Q$self->{epocroot}\E\\epoc32\\(?:tools|gcc\\bin)\\/i) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/filecategorisation.pm:201:    } elsif ($path =~ /^\Q$self->{epocroot}\E\\epoc32\\include\\/i or
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/makensis.pm:708:    print $SECFILE "\tstrCpy \$R0 \"C:\\Program Files\\Common Files\\Symbian\"\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/makensis.pm:726:    print $SECFILE "\tstrCpy \$R0 \"C:\\Program Files\\Common Files\\Symbian\"\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/filtertool/writesdk.pm:207:    $sdkdef->SDKIncludeRoot($options->Get("Include root") || "\\epoc32\\include\\");
+
+=== CONFIGURAZIONE EPOCROOT ===
+6:# Contains information for makmake and associated e32tools perl programs
+15:	my $epocroot = $ENV{EPOCROOT};
+16:	die "ERROR: Must set the EPOCROOT environment variable\n" if (!defined($epocroot));
+17:	die "ERROR: EPOCROOT must not include a drive letter\n" if ($epocroot =~ /^.:/);
+18:	die "ERROR: EPOCROOT must be an absolute path without a drive letter\n" if ($epocroot !~ /^\//);
+19:	die "ERROR: EPOCROOT must not be a UNC path\n" if ($epocroot =~ /^\\\\/);
+20:	die "ERROR: EPOCROOT must end with a slash\n" if ($epocroot !~ /\/$/);
+21:	print "WARNING: EPOCROOT does not specify an existing directory\n" if (!-d $epocroot);
+25:	$Data{EPOCPath} = $epocroot."/epoc32/";
+27:	$Data{EPOCDataPath} = $epocroot."/epoc32/data/";
+28:	$Data{EPOCIncPath} = $epocroot."/epoc32/include/";
+29:	$Data{BldPath} = $epocroot."/epoc32/build/";
+31:#	$Data{LinkPath} = $epocroot."/epoc32/library/";
+32:	$Data{LinkPath} = $epocroot."/epoc32/release/";
+34:	$Data{RelPath} = $epocroot."/epoc32/release/";
+35:	$Data{EPOCToolsPath} = $epocroot."/epoc32/tools/";
+36:	$Data{RomPath} = $epocroot."/epoc32/rom/";
+
+=== IMPORT DEI MODULI PRINCIPALI ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/pathutl.pm:14:require Exporter;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/pathutl.pm:24:use Cwd;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/pathutl.pm:25:use File::Path;                # for mkpath
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/modload.pm:12:require Exporter;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/modload.pm:22:use pathutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:12:use vars qw(%Data);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:42:require Exporter;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:62:use Cwd;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:65:use armutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:66:use bpabiutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:75:use cl_generic;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:79:use e32env;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:82:use genutl;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:86:use modload;
+
+=== PERMESSI DEI NUOVI FRONTEND ===
+-rw-r--r--. 1 u0_a747 u0_a747 630 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/abld
+#!/bin/sh
+#
+# abld - shell frontend for abld.pl, part of GnuPoc project
+-rw-r--r--. 1 u0_a747 u0_a747 333 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake
+#!/bin/sh
+#
+# bldmake - bash interface for bldmake.pl, part of GnuPoc project
+-rw-r--r--. 1 u0_a747 u0_a747 337 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake
+#!/bin/sh
+#
+# makmake - bash frontend for makmake.pl, part of GnuPoc project
+-rw-r--r--. 1 u0_a747 u0_a747 411 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/elf2e32
+#!/bin/sh
+#
+# elf2e32 - bash frontend for elf2e32.exe, part of GnuPoc project
+-rw-r--r--. 1 u0_a747 u0_a747 706 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makesis
+#!/bin/sh
+#
+# makesis - bash frontend for makesis.exe, part of GnuPoc project
+-rw-r--r--. 1 u0_a747 u0_a747 706 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/signsis
+#!/bin/sh
+#
+# signsis - bash frontend for signsis.exe, part of GnuPoc project
+
+FINE AUDIT
+Nessun file SDK modificato.
