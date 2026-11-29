@@ -1,0 +1,163 @@
+GNUPOC PLATFORM AUDIT
+Sun Nov 29 21:14:36 CET 2026
+
+=== AMBIENTE ===
+SDK=/data/data/com.termux/files/home/symbian-sdks/S60_30
+TOOLS=/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools
+EPOCROOT=/data/data/com.termux/files/home/symbian-sdks/S60_30/
+PERL5LIB=/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/perllib:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cshlpcmp/perl
+
+=== FILE ASSP ===
+
+=== FILE BSF ===
+arm9e.bsf
+armv6.bsf
+armv6_abiv2.bsf
+
+=== CONTEGGI ===
+ASSP: 0
+BSF: 3
+
+=== TEST UFFICIALE BLDMAKE PLAT ===
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 43.
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 68.
+Use of uninitialized value shift(@ARGV) in uc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl line 85.
+Supported Platforms:
+  ABIV2 ARM4 ARM4T ARM9E ARMI ARMV4 ARMV5 ARMV5_ABIV2 ARMV6 ARMV6_ABIV2 CWTOOLS CW_IDE EDG GCCXML SARM4 SARMI STHUMB THUMB TOOLS VC6 VC6TOOLS VS2003 VS6 WINS WINSCW X86
+
+Macros defined for bld.inf preprocessing of MMPFILE sections:
+
+Platform ABIV2:
+  GCC32 EPOC32 MARM EABI GENERIC_MARM MARM_ARMV5
+
+Platform ARM4:
+  GCC32 EPOC32 MARM GENERIC_MARM MARM_ARM4
+
+Platform ARM4T:
+  GCC32 EPOC32 MARM GENERIC_MARM MARM_ARM4T
+
+Platform ARM9E:
+  ARMCC EPOC32 MARM EABI ARMCC_0 ARMCC_0_0 ARM9E GENERIC_MARM MARM_ARMV5
+
+Platform ARMI:
+  GCC32 EPOC32 MARM GENERIC_MARM MARM_ARMI
+
+Platform ARMV4:
+  ARMCC EPOC32 MARM EABI ARMCC_0 ARMCC_0_0 GENERIC_MARM MARM_ARMV4
+
+Platform ARMV5:
+  ARMCC EPOC32 MARM EABI ARMCC_0 ARMCC_0_0 GENERIC_MARM MARM_ARMV5
+
+Platform ARMV5_ABIV2:
+  ARMCC EPOC32 MARM EABI ARMCC_0 ARMCC_0_0 GENERIC_MARM MARM_ARMV5
+
+Platform ARMV6:
+  ARMCC EPOC32 MARM EABI ARMCC_0 ARMCC_0_0 ARMV6 GENERIC_MARM MARM_ARMV5
+
+Platform ARMV6_ABIV2:
+  GCC32 EPOC32 MARM ARMV6_ABIV2
+
+Platform CWTOOLS:
+  CW32 TOOLS CWTOOLS
+
+Platform CW_IDE:
+  CW32 WINS WINSCW
+
+Platform EDG:
+  GCC32 EPOC32 MARM GENERIC_MARM MARM_ARMV5
+
+Platform GCCXML:
+  GCC32 EPOC32 MARM GCCXML GENERIC_MARM MARM_ARM4
+
+Platform SARM4:
+  GCC32 EPOC32 MARM SINGLE GENERIC_MARM MARM_ARM4
+
+Platform SARMI:
+  GCC32 EPOC32 MARM SINGLE GENERIC_MARM MARM_ARMI
+
+Platform STHUMB:
+  GCC32 EPOC32 MARM SINGLE GENERIC_MARM MARM_THUMB
+
+Platform THUMB:
+  GCC32 EPOC32 MARM GENERIC_MARM MARM_THUMB
+Can't exec "wine": No such file or directory at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/winutl.pm line 267.
+ERROR: Can't invoke LINK.EXE
+PLAT_EXIT=2
+
+=== MODULI PIATTAFORMA ===
+333-			next if (/^$|^\#/);		        
+334-			push @{$Plat{$BSF}{'CUSTOMIZATION_DATA'}}, $_;
+335-		}
+336-		close FILE;
+337-	}
+338-	1;
+339-}
+340-
+341:sub Plat_Init ($) { # takes path to ASSP modules
+342-	my ($Path)=@_;
+343-
+344-	my %PlatHashKeys=(
+345-		ABI=>1,
+346-		ASSPABI=>1,
+347-		SINGLE=>1,
+348-		Compiler=>1,
+349-		CPU=>1,
+350-		MakeMod=>1,
+351-		MakeCmd=>1,
+352-		OS=>1,
+353-		DefFile=>1,
+354-		ASSP=>1,
+355-	);
+356-
+357-	Init_BSFs($Path);
+358-
+359-#	get a list of modules
+360-	opendir DIR, $Path;
+361-	my @_ASSPs;
+362-	@files = readdir DIR;
+363-	foreach (@files) {
+364-		if (m/^([^\.].*)\.assp$/) {
+365-			push @_ASSPs, uc $1;
+366-		}
+367-	}
+368-	# alfredh: strangely enough this does not work on linux
+369-	#=grep s/^([^\.].*)\.ASSP$/$1/, map { uc $_ } readdir DIR;
+370-	closedir DIR;
+371-
+372-	my @ASSPs;
+373-	foreach (@_ASSPs) {
+374-		if (!$ENV{USEARMCC} and /EDG$/i) {
+375-#			warn(
+376-#				"Note: ASSP \"$_\" disabled\n"
+377-#			);
+378-
+379-			next;
+380-		}
+381-		push @ASSPs, lc $_;
+382-	}
+383-
+384-#	open each module in turn, and add it to the array
+385-	my $ASSP;
+386-	foreach $ASSP (@ASSPs) {
+387-		my $File=$Path.$ASSP.'.assp';
+388-#		check whether the assp is already defined
+389-		if (exists $Plat{$ASSP}) {
+390-			warn(
+391-				"$File : warning: ASSP \"$ASSP\" already defined\n",
+392-				" ... skipping this module\n"
+393-			);
+394-
+395-			next;
+396-		}
+397-#		open the module
+398-		unless (open FILE, $File) {
+399-			warn "warning: Can't open assp module \"$File\"\n";
+400-			next;
+401-		}
+402-		my %Data=();
+403-		my %SingleData=();
+404-		my $MatchingSingle="";
+405-		my @Errors=();
+406-		while (<FILE>) {
+
+FINE
