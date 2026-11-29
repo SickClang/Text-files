@@ -1,12 +1,8 @@
-=== VERIFICA TABELLA IMPORT E32 ===
-Sun Nov 29 17:09:28 CET 2026
-FILE=/data/data/com.termux/files/home/symbian-test-static-import/euser_test_static.e32
-FILE_SIZE = 617
-DLL_REF_TABLE_COUNT = 1
-IMPORT_OFFSET       = 0x4f4
-CODE_OFFSET         = 0x9c
-COMPRESSION         = 0x101f7afc
-UNCOMPRESSED_SIZE   = 0x49c
-ERRORE: decompressione non riuscita
+=== VERIFICA IMPORT E32 NON COMPRESSO ===
+Sun Nov 29 17:14:27 CET 2026
+
+=== GENERAZIONE NON COMPRESSA ===
+ELF2E32_EXIT=1
+elf2e32: invalid option -- n
 
 === FINE REPORT ===
