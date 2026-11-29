@@ -1,0 +1,224 @@
+ABLD LAUNCHER AUDIT
+Sun Nov 29 21:38:20 CET 2026
+
+=== FILE ABLD ===
+
+--- abld ---
+-rwxr-xr-x. 1 u0_a747 u0_a747 630 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld: POSIX shell script, ASCII text executable
+#!/bin/sh
+#
+# abld - shell frontend for abld.pl, part of GnuPoc project
+#
+# (c) 2001-2002 Alfred E. Heggestad
+#
+#    This program is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License version 2 as
+#    published by the Free Software Foundation.
+#
+
+#
+# note: small tweak to get symlinks working. 'pwd' returns the path as seen
+#       by `pwd` - but 'cwd' returns the real path, as used by the tool chain.
+#       this also works if no symlinks are used:
+#
+#       perl -S abld.pl `pwd`/ "$@"
+    
+perl -S abld.pl `perl -e 'use Cwd; my $cwd = cwd(); print "$cwd/"'` "$@"
+
+--- abld.pl ---
+-rw-------. 1 u0_a747 u0_a747 18594 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld.pl: Perl script text executable
+#!/usr/bin/perl -w
+#
+# ABLD.PL
+#
+# Copyright (c) 1997-2004 Symbian Ltd.  All rights reserved.
+#
+
+
+use FindBin;		# for FindBin::Bin
+use Getopt::Long;
+
+my $PerlLibPath;    # fully qualified pathname of the directory containing our Perl modules
+
+BEGIN {
+# check user has a version of perl that will cope
+	require 5.005_03;
+# establish the path to the Perl libraries: currently the same directory as this script
+	$PerlLibPath = $FindBin::Bin;	# X:/epoc32/tools
+	$PerlLibPath .= "\/";
+}
+
+use lib $PerlLibPath;
+use e32env;
+
+# command data structure
+my %Commands=(
+	BUILD=>{
+		build=>1,
+		program=>1,
+		what=>1,
+		function=>'Combines commands EXPORT,MAKEFILE,LIBRARY,RESOURCE,TARGET,FINAL',
+		subcommands=>['EXPORT','MAKEFILE', 'LIBRARY', 'RESOURCE', 'TARGET', 'FINAL'],
+		savespace=>1,
+        instructionset=>1,
+	},
+	CLEAN=>{
+		build=>1,
+		program=>1,
+		function=>'Removes everything built with ABLD TARGET',
+		what=>1,
+	},
+	CLEANALL=>{
+		program=>1,
+		function=>'Removes everything built with ABLD TARGET',
+		what=>1,
+
+--- bldmake ---
+-rwxr-xr-x. 1 u0_a747 u0_a747 333 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake: POSIX shell script, ASCII text executable
+#!/bin/sh
+#
+# bldmake - bash interface for bldmake.pl, part of GnuPoc project
+#
+# (c) 2001 Alfred E. Heggestad
+#
+#    This program is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License version 2 as
+#    published by the Free Software Foundation.
+#
+
+perl -S bldmake.pl "$@"
+
+--- bldmake.pl ---
+-rwxr-xr-x. 1 u0_a747 u0_a747 44768 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl: Perl script text executable
+#!/usr/bin/perl -w
+#
+# BLDMAKE.PL
+#
+# Copyright (c) 1997-2005 Symbian Ltd.  All rights reserved.
+#
+
+
+# all variables called *Path* are set up to end with a backslash
+# all variables called *Path or *File are stored as absolute (file)paths within makmake
+# all variables called UpPath* are stored as relative paths within makmake
+
+
+use FindBin;		# for FindBin::Bin
+use Getopt::Long;
+
+my $PerlLibPath;    # fully qualified pathname of the directory containing our Perl modules
+
+BEGIN {
+# check user has a version of perl that will cope
+	require 5.005_03;
+# establish the path to the Perl libraries: currently the same directory as this script
+	$PerlLibPath = $FindBin::Bin;	# X:/epoc32/tools
+	$PerlLibPath .= "/";
+}
+sub ExportDirs ($);
+
+use lib $PerlLibPath;
+use e32env;
+use e32plat;
+use modload;
+use output;
+use pathutl;
+use e32variant;
+use armutl;
+use bpabiutl;
+
+my %Options;
+my %KeepGoing;
+my @DefaultPlats=('WINSCW', 'GCCXML', 'EDG', 'GCCE');
+my @BaseDefaultPlats=('ARM4', 'ARM4T', 'WINSCW', 'GCCXML', 'EDG', 'GCCE');
+my @OptionalPlats=('VS6', 'VS2003');
+my @PlatsReq;
+
+# Need to add ARMV4 and ARMV5 if RVCT compiler is present
+
+--- makmake ---
+-rwxr-xr-x. 1 u0_a747 u0_a747 337 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/makmake
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/makmake: POSIX shell script, ASCII text executable
+#!/bin/sh
+#
+# makmake - bash frontend for makmake.pl, part of GnuPoc project
+#
+# (c) 2001-2002 Alfred E. Heggestad
+#
+#    This program is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License version 2 as
+#    published by the Free Software Foundation.
+#
+
+perl -S makmake.pl "$@"
+
+--- makmake.pl ---
+-rw-------. 1 u0_a747 u0_a747 27198 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/makmake.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/makmake.pl: Perl script text executable
+#!/usr/bin/perl -w
+#
+# MAKMAKE.PL
+#
+# Copyright (c) 1997-2005 Symbian Software Ltd.  All rights reserved.
+#
+
+
+# all variables called *Path* are set up to end with a backslash
+# all variables called *Path or *File are stored as absolute (file)paths within makmake
+# all variables called UpPath* are stored as relative paths within makmake
+
+
+use FindBin;		# for FindBin::Bin
+use Getopt::Long;
+use Cwd;
+
+my $PerlLibPath;    # fully qualified pathname of the directory containing our Perl modules
+
+BEGIN {
+# check user has a version of perl that will cope
+	require 5.005_03;
+# establish the path to the Perl libraries: currently the same directory as this script
+	$PerlLibPath = $FindBin::Bin;	# X:/epoc32/tools
+	$PerlLibPath .= "\/";
+}
+
+use lib $PerlLibPath;
+use e32env;
+use e32plat;
+use e32variant;
+use genutl;
+use modload;
+use pathutl;
+use trgtype;
+
+# THE MAIN PROGRAM SECTION
+##########################
+
+{
+	Load_SetModulePath($PerlLibPath);
+	Plat_Init($PerlLibPath);
+}
+
+my $MAKEFILE;
+
+=== RICERCA ERRORE NEL FRONTEND ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld:3:# abld - shell frontend for abld.pl, part of GnuPoc project
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld:17:#       perl -S abld.pl `pwd`/ "$@"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld:19:perl -S abld.pl `perl -e 'use Cwd; my $cwd = cwd(); print "$cwd/"'` "$@"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld.pl:3:# ABLD.PL
+
+=== SINTASSI PERL ===
+Use of uninitialized value $BldInfDir in concatenation (.) or string at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld.pl line 148.
+ABLD ERROR: "/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/buildplatform.pm" not yet created
+BEGIN failed--compilation aborted at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld.pl line 160.
+ABLD_PL_SYNTAX_EXIT=2
+
+=== MODULI RICHIESTI ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32env.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/platform.pm
+
+FINE AUDIT
