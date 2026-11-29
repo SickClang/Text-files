@@ -1,0 +1,257 @@
+=== GNUPoc WRAPPER CHECK ===
+Sun Nov 29 19:06:47 CET 2026
+
+=== WRAPPER.SH ===
+     1	#!/bin/sh
+     2	
+     3	. gnupoc-common.sh
+     4	
+     5	TOOL=`basename $0`
+     6	if [ "`which $TOOL`" != "$0" ] && [ -x "`which $TOOL`" ]; then
+     7		exec $TOOL "$@"
+     8	else
+     9		if command -v wine >/dev/null 2>&1; then
+    10			exec wine "${EPOCROOT}epoc32/tools/$TOOL.exe" "$@"
+    11		fi
+    12		echo "GnuPoc: $TOOL non disponibile come tool nativo; Wine non è installato." >&2
+    13		exit 127
+    14	fi
+    15	
+
+=== GNUPoc COMMON ===
+     1	#!/bin/sh
+     2	
+     3	EKA1TOOLS=~/symbian-gcc/bin
+     4	EKA2TOOLS=~/csl-gcc/bin
+     5	
+     6	if [ -f ${EPOCROOT}/epoc32/tools/elf2e32.exe ]; then
+     7		export PATH=${EKA2TOOLS}:${EPOCROOT}/epoc32/tools:${PATH}
+     8	else
+     9		export PATH=${EKA1TOOLS}:${EPOCROOT}/epoc32/tools:${PATH}
+    10	fi
+    11	
+    12	# winc tools (such as cshlpwtr) use hal.dll from epoc which
+    13	# shouldn't be overridden by the ordinary windows hal.dll
+    14	# provided by wine
+    15	OVERRIDES="hal=n"
+    16	
+    17	if [ -z "$WINEDLLOVERRIDES" ]; then
+    18		export WINEDLLOVERRIDES="$OVERRIDES"
+    19	else
+    20		export WINEDLLOVERRIDES="$OVERRIDES;$WINEDLLOVERRIDES"
+    21	fi
+    22	
+
+=== GNUPoc DIRECTORY ===
+total 36
+drwx------.  2 u0_a747 u0_a747  3488 Nov 27 23:40 .
+drwx------. 48 u0_a747 u0_a747 20480 Nov 29 19:06 ..
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 abld -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 bldmake -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 bmconv -> wrapper.sh
+-rwx------.  1 u0_a747 u0_a747    70 Nov 27 23:32 cshlpcmp
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 elf2e32 -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 elftran -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 epoc -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 eshell -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 gendirective -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 genstubs -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 getexports -> wrapper.sh
+-rwx------.  1 u0_a747 u0_a747   539 Nov 27 23:32 gnupoc-common.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 makekeys -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 makesis -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 makmake -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 mifconv -> wrapper.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 rcomp -> wrapper.sh
+-rwx------.  1 u0_a747 u0_a747   145 Nov 27 23:32 sign.sh
+lrwxrwxrwx.  1 u0_a747 u0_a747    18 Nov 27 23:32 signsis -> wrapper.sh
+-rwx------.  1 u0_a747 u0_a747   332 Nov 27 23:32 wrapper.sh
+
+=== EPOCROOT CANDIDATES ===
+drwx------. 18 u0_a747 u0_a747 3488 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30
+drwx------. 10 u0_a747 u0_a747 3488 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32
+drwx------. 10 u0_a747 u0_a747 3488 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32
+
+=== SDK CONFIGURATION REFERENCES ===
+/data/data/com.termux/files/home/gnupoc/wrapper.sh:3:. gnupoc-common.sh
+/data/data/com.termux/files/home/gnupoc/wrapper.sh:10:		exec wine "${EPOCROOT}epoc32/tools/$TOOL.exe" "$@"
+/data/data/com.termux/files/home/gnupoc/gnupoc-common.sh:6:if [ -f ${EPOCROOT}/epoc32/tools/elf2e32.exe ]; then
+/data/data/com.termux/files/home/gnupoc/gnupoc-common.sh:7:	export PATH=${EKA2TOOLS}:${EPOCROOT}/epoc32/tools:${PATH}
+/data/data/com.termux/files/home/gnupoc/gnupoc-common.sh:9:	export PATH=${EKA1TOOLS}:${EPOCROOT}/epoc32/tools:${PATH}
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:609:#				archives relative to EPOCROOT
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:610:				$defpath = $ENV{EPOCROOT};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:1016:						push @list, "$ENV{EPOCROOT}$1";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:1102:			$destdir=$ENV{EPOCROOT} if (!defined($destdir) or ($destdir eq ''));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:1195: 	"DATAx = $ENV{EPOCROOT}epoc32\\data\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:1196: 	"EMULx = $ENV{EPOCROOT}epoc32\\$RealPlat\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:1197: 	"URELx = $ENV{EPOCROOT}epoc32\\release\\$RealPlat\\urel\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl:1198: 	"UDEBx = $ENV{EPOCROOT}epoc32\\release\\$RealPlat\\udeb\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bpabiutl.pm:25:# and in the directory $EPOCROOT\epoc32\tools\compilation_config
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bpabiutl.pm:35:	push @CompilerConfigPath, "$ENV{EPOCROOT}epoc32\\tools\\compilation_config\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bpabiutl.pm:79:    my $extractvars = "$ENV{EPOCROOT}epoc32\\tools\\compilation_config\\extractvars.make";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:83:my $epocroot = $ENV{EPOCROOT};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:84:die "ERROR: Must set the EPOCROOT environment variable\n" if (!defined($epocroot));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:85:$epocroot =~ s-/-\\-go;	# for those working with UNIX shells
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:86:die "ERROR: EPOCROOT must not include a drive letter\n" if ($epocroot =~ /^.:/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:87:die "ERROR: EPOCROOT must be an absolute path without a drive letter\n" if ($epocroot !~ /^\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:88:die "ERROR: EPOCROOT must not be a UNC path\n" if ($epocroot =~ /^\\\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:89:die "ERROR: EPOCROOT must end with a backslash\n" if ($epocroot !~ /\\$/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:90:die "ERROR: EPOCROOT must specify an existing directory\n" if (!-d $epocroot);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:92:my $epoc32 = relative_path("${epocroot}epoc32");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:270:#   EPOCROOT taken from the environment
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:275:$substitutionData{"EPOCROOT"} = $epocroot;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl:276:@substitutionOrder = ("TODAY", "RIGHT_NOW", "EPOCROOT");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:31:my $epocroot = $ENV{EPOCROOT};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:32:$epocroot=~ s-\\$--;            # chop trailing \\
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:40:	my $RelPath="$epocroot\\EPOC32\\RELEASE";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:45:	my $DPath = &main::Path_RltToWork($epocroot);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:178:	my $Gxpurel="$epocroot\\epoc32\\release\\edg\\urel";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:179:	my $Gxpudeb="$epocroot\\epoc32\\release\\edg\\udeb";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:44:my $epocroot = $ENV{EPOCROOT};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:45:$epocroot=~ s-\\$--;            # chop trailing \\
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:53:	my $RelPath="$epocroot\\EPOC32\\RELEASE";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:58:	my $DPath = &main::Path_RltToWork($epocroot);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:196:	my $Gxpurel="$epocroot\\epoc32\\release\\gccxml\\urel";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:197:	my $Gxpudeb="$epocroot\\epoc32\\release\\gccxml\\udeb";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_generic.pm:770:		my $epocroot=$ENV{"EPOCROOT"};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_generic.pm:772:		my $sub_match = "\Q${epocroot}\EEPOC32\\\\BUILD";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:151:			"PATH=$ENV{EPOCROOT}epoc32\\tools\\;$ENV{PATH}",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:159:			"COMPILER_PATH=\"$ENV{EPOCROOT}epoc32\\tools\\nokia_compiler\\Symbian_Tools\\Command_Line_Tools\\\"",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:188:	my $CompilerLibPath="$ENV{EPOCROOT}epoc32\\tools\\nokia_compiler\\Symbian_Support\\Runtime\\Runtime_x86\\Runtime_Win32\\Libs;$ENV{EPOCROOT}epoc32\\tools\\nokia_compiler\\Symbian_Support\\Win32-x86 Support\\Libraries\\Win32 SDK";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:1121:		"# PROP Cmd_Line \"\"$ENV{EPOCROOT}epoc32\\tools\\MAKE.exe\" -r -f ",&main::BaseMak,"_$Bld.mak \"\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:1165:		"\t\t\t\tBuildCommandLine=\"\&quot;$ENV{EPOCROOT}epoc32\\tools\\make.exe\&quot; -r -f ",&main::BaseMak,".mak $Bld\"\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:1166:		"\t\t\t\tReBuildCommandLine=\"\&quot;$ENV{EPOCROOT}epoc32\\tools\\make.exe\&quot; -r -f ",&main::BaseMak,".mak CLEAN $Bld \"\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:1167:		"\t\t\t\tCleanCommandLine=\"\&quot;$ENV{EPOCROOT}epoc32\\tools\\make.exe\&quot; -r -f ",&main::BaseMak,".mak CLEAN$Bld\"\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:61:my $epocroot = &getEpocroot;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:71:		system( "$drive\\$epocroot\\epoc32\\release\\$target\\$variant\\ceddump -dtextshell --" ) == 0 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:73:		system( "move $drive\\$epocroot\\epoc32\\$target\\c\\cedout.cfg $drive\\$epocroot\\epoc32\\$target\\c\\nonethernetced.cfg" ) == 0
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:75:		system( "$drive\\$epocroot\\epoc32\\release\\$target\\$variant\\ced -dtextshell -- -i c:\\EthernetCed.xml") == 0
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:79:	system( "$drive\\$epocroot\\epoc32\\tools\\netcards $interface" ) == 0
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:86:	   	open ( ETHERMAC, ">$drive\\$epocroot\\epoc32\\$target\\c\\system\\data\\ethermac.dat" ) or die "Can't open $drive\\$epocroot\\epoc32\\$target\\c\\system\\data\\ethermac.dat!\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:87:	   	open ( ETHERDRV, ">$drive\\$epocroot\\epoc32\\$target\\c\\system\\data\\etherdriver.dat" ) or die "Can't open $drive\\$epocroot\\epoc32\\$target\\c\\system\\data\\etherdriver.dat!\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:143:	if( -f "$drive\\$epocroot\\epoc32\\$target\\c\\nonethernetced.cfg" )
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:145:		system( "$drive\\$epocroot\\epoc32\\release\\$target\\$variant\\ced -i c:\\nonethernetced.cfg" ) == 0
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:147:		system( "move $drive\\$epocroot\\epoc32\\$target\\c\\nonethernetced.cfg $drive\\$epocroot\\epoc32\\$target\\c\\cedout.cfg") == 0
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:160:# Determines, validates, and returns EPOCROOT.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:162:sub getEpocroot
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:164:    my $epocroot = $ENV{EPOCROOT};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:165:    die "ERROR: Must set the EPOCROOT environment variable.\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:166:	if (!defined($epocroot));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:167:    $epocroot =~ s-/-\\-go;	# for those working with UNIX shells
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:168:    die "ERROR: EPOCROOT must be an absolute path, " .
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:169:	"not containing a drive letter.\n" if ($epocroot !~ /^\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:170:    die "ERROR: EPOCROOT must not be a UNC path.\n" if ($epocroot =~ /^\\\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:171:    die "ERROR: EPOCROOT must end with a backslash.\n" if ($epocroot !~ /\\$/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:172:    die "ERROR: EPOCROOT must specify an existing directory.\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:173:	if (!-d $epocroot);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:174:    return $epocroot;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:204:	if ( -e "$drive\\$epocroot\\epoc32\\data\\epoc.ini" )
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:207: 	   open( EPOCINI, "+<$drive\\$epocroot\\epoc32\\data\\epoc.ini" );
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:255:	   	  	open( EPOCINI, ">>$drive\\$epocroot\\epoc32\\data\\epoc.ini" ) or die "Can't open epoc.ini!\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl:261:	   	  	open( EPOCINI, ">$drive\\$epocroot\\epoc32\\data\\epoc.ini" );
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:15:	my $epocroot = $ENV{EPOCROOT};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:16:	die "ERROR: Must set the EPOCROOT environment variable\n" if (!defined($epocroot));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:17:	$epocroot =~ s-/-\\-go;	# for those working with UNIX shells
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:18:	die "ERROR: EPOCROOT must not include a drive letter\n" if ($epocroot =~ /^.:/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:19:	die "ERROR: EPOCROOT must be an absolute path without a drive letter\n" if ($epocroot !~ /^\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:20:	die "ERROR: EPOCROOT must not be a UNC path\n" if ($epocroot =~ /^\\\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:21:	die "ERROR: EPOCROOT must end with a backslash\n" if ($epocroot !~ /\\$/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:22: 	open PIPE, "set EPOCROOT |";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:25:		if (/^EPOCROOT=.*/) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:31:	die "EPOCROOT environment variable must be capitalised\n" if (!$found);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:32:	print "WARNING: EPOCROOT does not specify an existing directory\n" if (!-d $epocroot);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:34:	$epocroot=~ s-\\$--;		# chop trailing \\
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:36:	$Data{EPOCPath} = $epocroot."\\EPOC32\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:38:	$Data{EPOCDataPath} = $epocroot."\\EPOC32\\DATA\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:39:	$Data{EPOCIncPath} = $epocroot."\\EPOC32\\INCLUDE\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:40:	$Data{BldPath} = $epocroot."\\EPOC32\\BUILD\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:42:#	$Data{LinkPath} = $epocroot."\\EPOC32\\LIBRARY\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:43:	$Data{LinkPath} = $epocroot."\\EPOC32\\RELEASE\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:45:	$Data{RelPath} = $epocroot."\\EPOC32\\RELEASE\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:46:	$Data{EPOCToolsPath} = $epocroot."\\EPOC32\\TOOLS\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:47:	$Data{RomPath} = $epocroot."\\EPOC32\\ROM\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:16:# IDE doesn't understand env{EPOCROOT}
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:26:# get epocroot if it is set
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:27:my $epocroot = $ENV{EPOCROOT};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:30:#if epocroot is not set figure it out
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:31:if(!$epocroot){
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:32:    $epocroot = $PerlBinPath . "\\..\\..\\" ; #infer epocroot
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:35:    $toolspath = $epocroot . "epoc32\\tools\\";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:38:$epocroot=~s/^(.:)//io;    # remove drive letter
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:39:$epocroot=&Path_Strip($epocroot); # collapse
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:68:	$file = Path_MakeEAbs($epocroot."EPOC32\\", $epocroot, $file); # assume relative to EPOCROOT
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:3:# functionality to read the $ENV{EPOCROOT}epoc32\data\BuildInfo.txt
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:108:    my $epocroot = &getEpocroot;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:110:    my $emu = $drive . $epocroot . "epoc32" . "\\" 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:114:	    "The EPOCROOT environment variable does not identify\n" .
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:116:		"EPOCROOT must be an absolute path to an existing\n" .
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:137:    my $epocroot = &getEpocroot;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:140:    my $binfo = $drive . $epocroot . "epoc32" . "\\" 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:201:# Determines, validates, and returns EPOCROOT.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:203:sub getEpocroot
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:205:    my $epocroot = $ENV{EPOCROOT};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:206:    die "ERROR: Must set the EPOCROOT environment variable.\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:207:	if (!defined($epocroot));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:208:    $epocroot =~ s-/-\\-go;	# for those working with UNIX shells
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:209:    die "ERROR: EPOCROOT must be an absolute path, " .
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:210:	"not containing a drive letter.\n" if ($epocroot !~ /^\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:211:    die "ERROR: EPOCROOT must not be a UNC path.\n" if ($epocroot =~ /^\\\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:212:    die "ERROR: EPOCROOT must end with a backslash.\n" if ($epocroot !~ /\\$/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:213:    die "ERROR: EPOCROOT must specify an existing directory.\n" 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:214:	if (!-d $epocroot);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl:215:    return $epocroot;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:14:my $epocroot = $ENV{EPOCROOT};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:15:die "ERROR: Must set the EPOCROOT environment variable\n" if (!defined($epocroot));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:16:$epocroot =~ s-/-\\-go;	# for those working with UNIX shells
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:17:die "ERROR: EPOCROOT must not include a drive letter\n" if ($epocroot =~ /^.:/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:18:die "ERROR: EPOCROOT must be an absolute path without a drive letter\n" if ($epocroot !~ /^\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:19:die "ERROR: EPOCROOT must not be a UNC path\n" if ($epocroot =~ /^\\\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:20:die "ERROR: EPOCROOT must end with a backslash\n" if ($epocroot !~ /\\$/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:21:die "ERROR: EPOCROOT must specify an existing directory\n" if (!-d $epocroot);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:23:$epocroot=~ s-\\$--;		# chop trailing \\
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:11:my $epocroot;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:108:sub Epocroot_Check
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:110:	$epocroot = $ENV{EPOCROOT};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:111:	die "ERROR: Must set the EPOCROOT environment variable\n" if (!defined($epocroot));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:112:	$epocroot =~ s-/-\\-go;	# for those working with UNIX shells
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:113:	die "ERROR: EPOCROOT must not include a drive letter\n" if ($epocroot =~ /^.:/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:114:	die "ERROR: EPOCROOT must be an absolute path without a drive letter\n" if ($epocroot !~ /^\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:115:	die "ERROR: EPOCROOT must not be a UNC path\n" if ($epocroot =~ /^\\\\/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:116:	die "ERROR: EPOCROOT must end with a backslash\n" if ($epocroot !~ /\\$/);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:117:	die "ERROR: EPOCROOT must specify an existing directory\n" if (!-d $epocroot);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl:118:	$epocroot=~ s-\\$--;		# chop trailing \\
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:215:my $epocrc_config = $ENV{EPOCROOT}. "epoc32\\tools\\epocrc.config";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:219:	print "Opening configuration file " . $ENV{EPOCROOT} . "epoc32\\tools\\epocrc.config.\n" if ($opt_v);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:220:	open EPOCRC_CONFIG, $ENV{EPOCROOT}. "epoc32\\tools\\epocrc.config" or die $ENV{EPOCROOT} . "epoc32\\tools\\epocrc.config";
+
+=== TOOL TARGETS ===
+--- bldmake ---
+lrwxrwxrwx. 1 u0_a747 u0_a747 18 Nov 27 23:32 /data/data/com.termux/files/home/gnupoc/bldmake -> wrapper.sh
+wrapper.sh
+--- abld ---
+lrwxrwxrwx. 1 u0_a747 u0_a747 18 Nov 27 23:32 /data/data/com.termux/files/home/gnupoc/abld -> wrapper.sh
+wrapper.sh
+--- makmake ---
+lrwxrwxrwx. 1 u0_a747 u0_a747 18 Nov 27 23:32 /data/data/com.termux/files/home/gnupoc/makmake -> wrapper.sh
+wrapper.sh
+--- rcomp ---
+lrwxrwxrwx. 1 u0_a747 u0_a747 18 Nov 27 23:32 /data/data/com.termux/files/home/gnupoc/rcomp -> wrapper.sh
+wrapper.sh
+--- bmconv ---
+lrwxrwxrwx. 1 u0_a747 u0_a747 18 Nov 27 23:32 /data/data/com.termux/files/home/gnupoc/bmconv -> wrapper.sh
+wrapper.sh
+
+=== PROJECT SOURCE DIRECTORY ===
+total 31
+drwx------. 2 u0_a747 u0_a747 3488 May 23  2006 .
+drwx------. 9 u0_a747 u0_a747 3488 May 23  2006 ..
+-rw-------. 1 u0_a747 u0_a747  768 Dec 20  2005 helloworldbasic.cpp
+-rw-------. 1 u0_a747 u0_a747 1771 Dec 20  2005 helloworldbasicapplication.cpp
+-rw-------. 1 u0_a747 u0_a747 5623 Dec 20  2005 helloworldbasicappui.cpp
+-rw-------. 1 u0_a747 u0_a747 3775 Dec 20  2005 helloworldbasicappview.cpp
+-rw-------. 1 u0_a747 u0_a747 3473 Dec 20  2005 helloworldbasicdocument.cpp
+
+=== MMP BACKUP STATUS ===
+-rw-------. 1 u0_a747 u0_a747 1562 Dec 20  2005 /data/data/com.termux/files/home/symbian-sdks/s60-30-zip/examples/S60Ex/helloworldbasic/group/helloworldbasic.mmp
+
+=== END ===
