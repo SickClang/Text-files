@@ -1,0 +1,36 @@
+GNUPOC BLDMAKE GCCE TEST
+Sun Nov 29 21:21:21 CET 2026
+
+=== AMBIENTE ===
+SDK=/data/data/com.termux/files/home/symbian-sdks/S60_30
+TOOLS=/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools
+GROUP=/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group
+
+=== BACKEND GCCE ===
+-rw-------. 1 u0_a747 u0_a747 44767 Nov 29 19:57 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cl_bpabi.pm
+-rw-------. 1 u0_a747 u0_a747 27348 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/cl_gcc.pm
+
+=== BLDMAKE GCCE ===
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 43.
+Use of uninitialized value $1 in lc at /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm line 68.
+Reading "/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/bld.inf" for platforms and exports
+Platforms: "WINSCW GCCXML EDG GCCE ARMV5_ABIV2 GCCE ARMV6_ABIV2 VS6 VS2003 CW_IDE"
+Reading "/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/bld.inf" for GCCE 
+Creating "/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/platform.pm"
+Creating "/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/export.make"
+Creating "/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/exporttest.make"
+Creating "/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/helloworldbasic.mmp.make"
+Creating "/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/gccetest.make"
+Creating test batch files in "/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/build/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/" for GCCE
+BLDMAKE_EXIT=0
+
+=== FILE NEL GROUP ===
+Icons_scalable_dc.mk (1092 bytes)
+bld.inf (626 bytes)
+helloworldbasic.mmp (1496 bytes)
+
+=== FILE IN EPOC32/BUILD ===
+
+=== MAKEFILE GENERATI ===
+
+FINE TEST
