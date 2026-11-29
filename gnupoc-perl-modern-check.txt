@@ -1,0 +1,631 @@
+GNUPOC PERL MODERN CHECK
+Data: Sun Nov 29 20:44:31 CET 2026
+
+=== e32plat.pm: DICHIARAZIONE E UTILIZZI DI Plat ===
+17-@ISA=qw(Exporter);
+18-
+19-@EXPORT=qw(
+20:	Plat_SetVerbose
+21:	Plat_Init
+22:	Plat_GetL
+23:	Plat_List
+24:	Plat_AssocIDE
+25:	Plat_Customizations
+26:	Plat_Customizes
+27-);
+28-
+29-use winutl;
+--
+35-);
+36-my $ModulePath;
+37-
+38:sub Plat_SetVerbose () {
+39-	$Mode{Verbose}=1;
+40-}
+41-
+--
+55-#Added SERIES60 macros
+56-my @EpocMacros=('__SYMBIAN32__','__SERIES60_30__','__SERIES60_3X__');
+57-
+58:my @BPABIPlats = &BPABIutl_Plat_List;
+59-
+60:my %Plat=(
+61-	ARM4=>{
+62-		ABI=>'ARM4',
+63-		ASSP=>'MARM',
+--
+173-		Real=>'WINSCW',
+174-		DefFile=>'WINS',	# use the MSVC def files
+175-		UsrHdrsOnly=>1,
+176:		SupportsMultiplePlatforms=>1,	# supports more than one real platform
+177-	},
+178-	X86=>{
+179-		ABI=>'X86',
+--
+256-	# Do not add additional ASSP platforms to this file.
+257-);
+258-
+259:sub Plat_Customizations($) {
+260-        my ($plat) = @_;
+261-	my @empty = ();
+262:	return @{$Plat{$plat}{'CUSTOMIZATIONS'}} if $Plat{$plat}{'CUSTOMIZATIONS'};
+263-	return @empty;
+264-      }
+265-
+266:sub Plat_Customizes($) {
+267-	my ($plat) = @_;
+268:	return $Plat{$plat}{'CUSTOMIZES'};
+269-}
+270-
+271:sub Init_BSFs($) {
+272-	my ($Path)=@_;  
+273-#	get a list of modules
+274-	opendir DIR, $Path;
+--
+279-	foreach $BSF (@BSFs) {
+280-		my $File=$Path . lc $BSF . '.bsf';
+281-#		check whether the assp is already defined
+282:		if (defined %{$Plat{$BSF}}) {
+283-			warn(
+284:				"$File : warning: Platform \"$BSF\" already defined\n",
+285-				" ... skipping this spec\n"
+286-			);
+287:			delete $Plat{$BSF};
+288-			next;
+289-		}
+290-#		open the module
+291-		unless (open FILE, $File) {
+292:			delete $Plat{$BSF};
+293-			warn "warning: Can't open BSF specification \"$File\"\n";
+294-			next;
+295-		}
+--
+297-		$line1 = uc($line1);
+298-		unless ($line1 =~ /^\#\<BSF\>\#/) {
+299-			warn "warning: \"$File\" Invalid BSF specification - missing #<bsf>#\n";
+300:			delete $Plat{$BSF};
+301-			close FILE;
+302-                  next;
+303-            }
+--
+305-            while ($custom = <FILE>) {
+306-                	$custom =~ s/\r$//; # skip trailing cr
+307-                	#skip blank lines and comments
+308:			delete $Plat{$BSF};
+309-                	last unless ($custom =~ /^$|^\#/);
+310-            }
+311-            $custom = uc $custom;
+312-            unless ($custom =~ /^\s*CUSTOMIZES\s+(\S+)/) {
+313-            	warn "warning: \"$File\" Invalid BSF specification - 'customizes' missing\n";
+314:            	delete $Plat{$BSF};
+315-            	close FILE;
+316-			next;
+317-            }
+--
+319-		unless ($root =~ /^ARMV5/ || $root =~ /^ARMV5_ABIV2/) {
+320-			warn "warning: \"$File\" Invalid BSF specification - customization restricted to ARMV5\n";
+321-			close FILE;
+322:			delete $Plat{$BSF};
+323-			next;
+324-		}
+325-
+326-		my ( $key, $value);
+327:		while (($key, $value) = each %{$Plat{$root}}) {
+328:			$Plat{$BSF}{$key}=$value;
+329-		}
+330:		push @{$Plat{$root}{'CUSTOMIZATIONS'}}, $BSF;
+331:		$Plat{$BSF}{'CUSTOMIZES'} = $root;
+332-		while (<FILE>) {
+333-			next if (/^$|^\#/);		        
+334:			push @{$Plat{$BSF}{'CUSTOMIZATION_DATA'}}, $_;
+335-		}
+336-		close FILE;
+337-	}
+338-	1;
+339-}
+340-
+341:sub Plat_Init ($) { # takes path to ASSP modules
+342-	my ($Path)=@_;
+343-
+344:	my %PlatHashKeys=(
+345-		ABI=>1,
+346-		ASSPABI=>1,
+347-		SINGLE=>1,
+--
+354-		ASSP=>1,
+355-	);
+356-
+357:	Init_BSFs($Path);
+358-
+359-#	get a list of modules
+360-	opendir DIR, $Path;
+--
+386-	foreach $ASSP (@ASSPs) {
+387-		my $File=$Path.$ASSP.'.assp';
+388-#		check whether the assp is already defined
+389:		if (defined %{$Plat{$ASSP}}) {
+390-			warn(
+391-				"$File : warning: ASSP \"$ASSP\" already defined\n",
+392-				" ... skipping this module\n"
+--
+418-				next;
+419-			}
+420-			my ($Key, $Val)=($1, $2);
+421:			if ($PlatHashKeys{$Key}!=1) {
+422-				push @Errors, "$File($.) : warning: unrecognized keyword - $Key\n";
+423-				next;
+424-			}
+--
+442-# hack -  Allow ASSPs to pick up all the options of the ABI they specify, 
+443-# in particular the compiler they need.
+444-	        $Data{'ASSP'} = $ASSP unless $Data{'ASSP'};
+445:	        if ($Plat{$Data{'ABI'}}) {
+446:		    foreach (keys %{$Plat{$Data{'ABI'}}}) {
+447:			$Data{$_} = $Plat{$Data{'ABI'}}{$_} unless ($_ =~ /^GENERIC$/i) or $Data{$_};
+448-		    }
+449-		}
+450-
+451:		%{$Plat{$ASSP}}=%Data;
+452-		if ($MatchingSingle ne "") {
+453-		    foreach (keys %Data) {
+454-			$SingleData{$_} = $Data{$_} unless ($_ =~ /^GENERIC$/i) or $SingleData{$_};
+455-		    }
+456:		    %{$Plat{$MatchingSingle}}=%SingleData;
+457-		}		    
+458-	}
+459-}
+460-
+461:sub Plat_GetL ($$$) { # takes Platform name, ref to plat hash, ref to bldmacrohash
+462:	my ($Candidate,$PlatHash_ref,$BldMacrosHash_ref)=@_;
+463-
+464-	$Candidate = uc $Candidate;
+465-
+466-# is platform in our list?
+467:	unless (defined $Plat{$Candidate}) {
+468-
+469-		# is platform BPABI compliant one?
+470:		if (not(grep /^$Candidate$/i, @BPABIPlats))
+471-		{
+472:			die "ERROR: Platform \"$Candidate\" not supported\n";
+473-		}
+474-	}
+475-
+476:	my $BPABIPlat;
+477:	my %PlatHash=();
+478-
+479-# check the data
+480:	if (grep /^$Candidate$/i, @BPABIPlats) 
+481-	{
+482:		$BPABIPlat='ABIV2';
+483:		%PlatHash=%{$Plat{$BPABIPlat}};
+484-	}
+485-	else
+486-	{
+487:		%PlatHash=%{$Plat{$Candidate}};
+488-	}
+489-
+490-# set the defaults
+491:	$PlatHash{Name}=$Candidate;
+492:	$PlatHash{Real}=$PlatHash{Name} unless $PlatHash{Real};
+493:	$PlatHash{Ext}=".$PlatHash{Real}" unless $PlatHash{Ext};
+494:	$PlatHash{ASSP}=$PlatHash{Real} unless $PlatHash{ASSP};
+495-
+496:	if ($BPABIPlat) {
+497-		if ($Candidate eq 'ARMV5_ABIV2') {  
+498:			$PlatHash{Compiler}='ARMCC';
+499:			$PlatHash{Toolchain}='rvct22';
+500-		}
+501-		else {
+502:			$PlatHash{Compiler}=$Candidate;
+503:			$PlatHash{Toolchain}=$Candidate;
+504-		}
+505-	}
+506-	else {
+507:		$PlatHash{Compiler}='GCC32' unless $PlatHash{Compiler};
+508-	}
+509:	$PlatHash{OS}='EPOC32' unless $PlatHash{OS};
+510:	$PlatHash{MakeMod}='cl_gcc' unless $PlatHash{MakeMod};
+511:	$PlatHash{MakeCmd}='make' unless $PlatHash{MakeCmd};
+512:	$PlatHash{CPU}='MARM' unless $PlatHash{CPU};
+513:	$PlatHash{Single}=0 unless $PlatHash{Single};
+514:	$PlatHash{UsrHdrsOnly}=0 unless $PlatHash{UsrHdrsOnly};
+515:	$PlatHash{Generic}=0 unless $PlatHash{Generic}; # generic means "for a target device but no particular ASSP"
+516:	$PlatHash{SupportsMultiplePlatforms}=0 unless $PlatHash{SupportsMultiplePlatforms};
+517-
+518:	$PlatHash{ABI}='ARMI' unless $PlatHash{ABI};
+519:	$PlatHash{ASSPABI}='ARM4' unless defined $PlatHash{ASSPABI};
+520-
+521:	unless (defined $PlatHash{DefFile}) {
+522:		if ($PlatHash{Compiler} eq 'VC32') {
+523:		    $PlatHash{DefFile}='WINS';
+524-		} else {
+525:		    $PlatHash{DefFile}='MARM';
+526-		}
+527-	}
+528-	
+529-# .MMP macros - keeping the order is useful
+530:	@{$PlatHash{MmpMacros}}=$PlatHash{Compiler};
+531:	push @{$PlatHash{MmpMacros}}, $PlatHash{OS};
+532:	push @{$PlatHash{MmpMacros}}, $PlatHash{CPU} unless $PlatHash{CPU} eq $PlatHash{OS};
+533:	push @{$PlatHash{MmpMacros}}, $PlatHash{ASSP} unless $PlatHash{ASSP}=~/^($PlatHash{CPU}|$PlatHash{OS})$/;
+534:	if ($PlatHash{Single}) {
+535:		push @{$PlatHash{MmpMacros}}, 'SINGLE';
+536-	}
+537:	if ($PlatHash{EABI}) {
+538:		push @{$PlatHash{MmpMacros}}, 'EABI';
+539-	}
+540:	if ($PlatHash{Compiler} eq 'VC32') {
+541-		my $MSVCVer = &Winutl_MSVCVer;
+542-		my $MSVCSubVer = &Winutl_MSVCSubVer;
+543:		push @{$PlatHash{MmpMacros}}, 'MSVC'.$MSVCVer;
+544:		push @{$PlatHash{MmpMacros}}, 'MSVC'.$MSVCVer.$MSVCSubVer;
+545-		if ($MSVCVer > 6) {
+546:			push @{$PlatHash{MmpMacros}}, 'MSVCDOTNET';
+547-		}
+548-	}
+549:	if ($PlatHash{Compiler} eq 'ARMCC') {
+550-		my $MajVer = &Armutl_RVCTMajorVersion;
+551-		my $MinVer = &Armutl_RVCTMinorVersion;
+552:		push @{$PlatHash{MmpMacros}}, 'ARMCC_'.$MajVer;
+553:		push @{$PlatHash{MmpMacros}}, 'ARMCC_'.$MajVer.'_'.$MinVer;
+554-	}
+555-
+556-    # add GCCXML to the mmp macro list, so we can filter out stuff in bld.inf files and mmps.
+557-    # note that this mean that __GCCXML__ is automacally routed to makefile, so we can take out explicit call. 
+558:    if( $PlatHash{Name} eq "GCCXML") {
+559:        push @{$PlatHash{MmpMacros}}, 'GCCXML';
+560-    }
+561-	
+562-# add specific platform macros for platforms customising others.
+563:	if (Plat_Customizes($PlatHash{Name})) {
+564:		push @{$PlatHash{MmpMacros}}, $PlatHash{Name} unless grep /$PlatHash{Name}/, @{$PlatHash{MmpMacros}};
+565-	}
+566-
+567-# compilation macros
+568:	@{$PlatHash{Macros}}=@EpocMacros;
+569:	foreach (@{$PlatHash{MmpMacros}}) {
+570:		push @{$PlatHash{Macros}}, '__'.$_.'__';
+571-	}
+572-
+573-#	extra special .MMP macros which aren't applied for compilation
+574:	if ($PlatHash{Generic}) {
+575:		push @{$PlatHash{MmpMacros}}, "GENERIC_$PlatHash{CPU}";
+576:		if ($PlatHash{CPU} eq 'MARM') {
+577-#			we can't define this for ASSP platforms because we won't be sure what
+578-#			the ABI is until we've processed the .MMP file
+579:			push @{$PlatHash{MmpMacros}}, "MARM_$PlatHash{ABI}";
+580-		}
+581-	}
+582-
+583-# builds
+584:	@{$PlatHash{Blds}}=@{$BldLists{$PlatHash{OS}}};
+585-
+586-# output some information
+587-	if ($Mode{Verbose}) {
+588-		print
+589:			"Platform         $PlatHash{Name}\n",
+590:			"Real Name        $PlatHash{Real}\n",
+591:			"Compiler         $PlatHash{Compiler}\n",
+592:			"OS               $PlatHash{OS}\n",
+593:			"CPU              $PlatHash{CPU}\n",
+594:			"ASSP             $PlatHash{ASSP}\n",
+595:			"ABI              $PlatHash{ABI}\n",
+596:			"ASSPABI          $PlatHash{ASSPABI}\n",
+597:			"Makefile Module  $PlatHash{MakeMod}\n",
+598:			"Makefile Type    $PlatHash{MakeCmd}\n",
+599:			"MMP Macros       @{$PlatHash{MmpMacros}}\n",
+600:			"Macros           @{$PlatHash{Macros}}\n",
+601:			"Blds             @{$PlatHash{Blds}}\n"
+602-		;
+603-	}
+604-
+605:	%{$PlatHash_ref}=%PlatHash;
+606-	%{$BldMacrosHash_ref}=%BldMacros;
+607-}
+608-
+609:sub Plat_List () {
+610-#	return list of supported platforms
+611-
+612:	sort keys %Plat;
+613-}
+614-
+615:sub Plat_AssocIDE ($$) {
+616-#	return the IDE associated with a "Real" platform if there is one
+617-	my ($Candidate, $AssocIDEs)=@_;
+618-
+619-	$Candidate = uc $Candidate;
+620-
+621:	unless (defined $Plat{$Candidate}) {
+622:		die "ERROR: Platform \"$Candidate\" not supported\n";
+623-	}
+624-
+625-	my $Key;
+626:	foreach $Key (keys %Plat) {
+627:		if (${Plat{$Key}}{Real}) {
+628:			if (${Plat{$Key}}{Real} eq $Candidate) {
+629-				push @$AssocIDEs, $Key;
+630-			}
+631-		}
+
+=== e32plat.pm: INIZIO FILE ===
+#!/usr/bin/perl -w
+#
+# E32PLAT.PM
+#
+# Copyright (c) 1997-2005 Symbian Ltd.  All rights reserved.
+#
+
+
+# Module providing platform details for platforms supported
+# by Symbian OS
+#
+# all data is uppercase
+
+package e32plat;
+
+require Exporter;
+@ISA=qw(Exporter);
+
+@EXPORT=qw(
+	Plat_SetVerbose
+	Plat_Init
+	Plat_GetL
+	Plat_List
+	Plat_AssocIDE
+	Plat_Customizations
+	Plat_Customizes
+);
+
+use winutl;
+use armutl;
+use bpabiutl;
+
+my %Mode=(
+	Verbose=>0
+);
+my $ModulePath;
+
+sub Plat_SetVerbose () {
+	$Mode{Verbose}=1;
+}
+
+my %BldLists=(
+	EPOC32=>['UREL','UDEB'],
+	WINS=>['UDEB','UREL'],
+	TOOLS=>['DEB','REL'],
+	linux=>['UDEB','UREL']
+);
+
+my %BldMacros=(
+	DEB=>['_DEBUG'],
+	REL=>['NDEBUG'],
+	UDEB=>['_DEBUG','_UNICODE'],
+	UREL=>['NDEBUG','_UNICODE']
+);
+#Added SERIES60 macros
+my @EpocMacros=('__SYMBIAN32__','__SERIES60_30__','__SERIES60_3X__');
+
+my @BPABIPlats = &BPABIutl_Plat_List;
+
+my %Plat=(
+	ARM4=>{
+		ABI=>'ARM4',
+		ASSP=>'MARM',
+		ASSPABI=>'',
+		Generic=>1,
+	},
+	ARM4T=>{
+		ABI=>'ARM4T',
+		ASSP=>'MARM',
+		ASSPABI=>'',
+		Generic=>1,
+	},
+	ARMI=>{
+		ASSP=>'MARM',
+		Generic=>1,
+		ASSPABI=>'',
+	},
+	SARM4=>{
+		ABI=>'ARM4',
+		ASSP=>'MARM',
+		ASSPABI=>'',
+		Generic=>1,
+		Single=>1,
+	},
+	SARMI=>{
+		ASSP=>'MARM',
+		ASSPABI=>'',
+		Generic=>1,
+		Single=>1,
+	},
+	STHUMB=>{
+		ABI=>'THUMB',
+		ASSP=>'MARM',
+		ASSPABI=>'',
+		Generic=>1,
+		Single=>1,
+	},
+	THUMB=>{
+		ABI=>'THUMB',
+		ASSP=>'MARM',
+		ASSPABI=>'',
+		Generic=>1,
+	},
+	TOOLS=>{
+		ABI=>'TOOLS',
+		ASSPABI=>'',
+		Compiler=>'VC32',
+		CPU=>'TOOLS',
+		OS=>'TOOLS',
+		MakeMod=>'Cl_win',
+		MakeCmd=>'nmake',
+	},
+	CWTOOLS=>{
+ 		ABI=>'TOOLS',
+ 		ASSPABI=>'',
+ 		Compiler=>'CW32',
+ 		CPU=>'TOOLS',
+ 		OS=>'TOOLS',
+ 		MakeMod=>'Cl_tools',
+ 		MakeCmd=>'make',
+
+=== e32plat.pm: INIT_BSFs COMPLETA ===
+	# ASSP platforms should be described using .ASSP files
+	# Do not add additional ASSP platforms to this file.
+);
+
+sub Plat_Customizations($) {
+        my ($plat) = @_;
+	my @empty = ();
+	return @{$Plat{$plat}{'CUSTOMIZATIONS'}} if $Plat{$plat}{'CUSTOMIZATIONS'};
+	return @empty;
+      }
+
+sub Plat_Customizes($) {
+	my ($plat) = @_;
+	return $Plat{$plat}{'CUSTOMIZES'};
+}
+
+sub Init_BSFs($) {
+	my ($Path)=@_;  
+#	get a list of modules
+	opendir DIR, $Path;
+	my @BSFs=grep s/^([^\.].*)\.BSF$/$1/, map { uc $_ } readdir DIR;
+	closedir DIR;
+
+	my $BSF;
+	foreach $BSF (@BSFs) {
+		my $File=$Path . lc $BSF . '.bsf';
+#		check whether the assp is already defined
+		if (defined %{$Plat{$BSF}}) {
+			warn(
+				"$File : warning: Platform \"$BSF\" already defined\n",
+				" ... skipping this spec\n"
+			);
+			delete $Plat{$BSF};
+			next;
+		}
+#		open the module
+		unless (open FILE, $File) {
+			delete $Plat{$BSF};
+			warn "warning: Can't open BSF specification \"$File\"\n";
+			next;
+		}
+		my $line1 = <FILE>;
+		$line1 = uc($line1);
+		unless ($line1 =~ /^\#\<BSF\>\#/) {
+			warn "warning: \"$File\" Invalid BSF specification - missing #<bsf>#\n";
+			delete $Plat{$BSF};
+			close FILE;
+                  next;
+            }
+            my $custom;
+            while ($custom = <FILE>) {
+                	$custom =~ s/\r$//; # skip trailing cr
+                	#skip blank lines and comments
+			delete $Plat{$BSF};
+                	last unless ($custom =~ /^$|^\#/);
+            }
+            $custom = uc $custom;
+            unless ($custom =~ /^\s*CUSTOMIZES\s+(\S+)/) {
+            	warn "warning: \"$File\" Invalid BSF specification - 'customizes' missing\n";
+            	delete $Plat{$BSF};
+            	close FILE;
+			next;
+            }
+		my $root = $1;
+		unless ($root =~ /^ARMV5/ || $root =~ /^ARMV5_ABIV2/) {
+			warn "warning: \"$File\" Invalid BSF specification - customization restricted to ARMV5\n";
+			close FILE;
+			delete $Plat{$BSF};
+			next;
+		}
+
+		my ( $key, $value);
+		while (($key, $value) = each %{$Plat{$root}}) {
+			$Plat{$BSF}{$key}=$value;
+		}
+		push @{$Plat{$root}{'CUSTOMIZATIONS'}}, $BSF;
+
+=== e32variant.pm: RIGHE 1-75 ===
+# e32variant.pm
+#
+# Copyright (c) 2004 Symbian Ltd.  All rights reserved.
+#
+package e32variant;
+
+require Exporter;
+
+@ISA = qw(Exporter);
+
+@EXPORT = qw(Variant_GetMacroList Variant_GetMacroHRHFile);
+
+use pathutl;
+
+# using $FindBin::Bin to figure out the location of the epoc32\tools directory as 
+# IDE doesn't understand env{EPOCROOT}
+
+my $PerlBinPath;	# fully qualified pathname of the directory containing this script
+
+BEGIN {
+	require 5.005_03;		# check user has a version of perl that will cope
+	$PerlBinPath = $FindBin::Bin;	# X:/epoc32/tools
+#	$PerlBinPath =~ s/\//\//g;	# X:\epoc32\tools
+}
+
+# get epocroot if it is set
+my $epocroot = $ENV{EPOCROOT};
+my $toolspath;
+
+#if epocroot is not set figure it out
+if(!$epocroot){
+    $epocroot = $PerlBinPath . "/../../" ; #infer epocroot
+    $toolspath = $PerlBinPath;
+}else{
+    $toolspath = $epocroot . "epoc32/tools/";
+}
+
+$epocroot=~s/^(.:)//io;    # remove drive letter
+$epocroot=&Path_Strip($epocroot); # collapse
+
+my $cfgFile =  $toolspath . "variant/variant.cfg"; # default location
+$cfgFile =~ /^(.:)/i; # match the drive
+my $MacroHRHLocation_Drive = lc($1); # save the drive 
+
+sub Variant_GetMacroHRHFile{
+    my $file;
+    if(-e $cfgFile){
+	open(FILE, $cfgFile) || die "\nCould not open: " . $cfgFile ."\n";
+	while (<FILE>) {
+	    # strip comments
+	    s/^([^#]*)#.*$/$1/o;
+	    s/\r$//;
+	    # skip blank lines
+	    if (/^\s*$/o) {
+		next;
+	    }
+	    # get the hrh file
+	    if($_ =~ /\.hrh/xi){
+		$file = lc $_; # gnupoc has all files in lowercase
+		$file =~ s/\\/\//g;
+		last;
+	    }
+	}
+	close FILE;
+	die "\nERROR: No variant file specified in $cfgFile!\n" unless $file;
+	$file =~ s/\s+//g;
+	$file=~s/^(.:)//io;    # remove drive letter
+	my $paths_drive = lc($1);
+
+	$file = Path_MakeEAbs($epocroot."epoc32/", $epocroot, $file); # assume relative to EPOCROOT
+
+	if($paths_drive){
+	    die "\nERROR: Variant file specified in $cfgFile is not on the same drive as /epoc32/\n" 
+		unless ($paths_drive eq $MacroHRHLocation_Drive);
+	}
+
+=== ALTRI USI DI defined SU HASH ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32plat.pm:282:		if (defined %{$Plat{$BSF}}) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32plat.pm:389:		if (defined %{$Plat{$ASSP}}) {
+
+FINE REPORT
