@@ -1,0 +1,88 @@
+=== SYMBIAN MACROLIST FLOW ===
+Sun Nov 29 17:56:33 CET 2026
+
+=== DEFINIZIONE E RICHIAMI MACROLIST ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:251:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:394:		my @ml = &main::MacroList($_);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:135:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:419:		my @ml = &main::MacroList($_);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:129:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:258:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:42:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:115:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:125:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:306:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:55:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:136:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_tools.pm:65:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_tools.pm:196:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:140:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:307:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:91:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:275:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm:64:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm:172:		foreach (&main::MacroList($_)) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:1556:	@MacroList = &main::MacroList();			
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_vc6.pm:309:	my @MacroList=&main::MacroList();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl:1039:sub MacroList ($) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/exportinfo.pm:218:    my $macros = join(' ', map('-D'.$_, Variant_GetMacroList()));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sourceinfo.pm:26:    my @macros = Symbian::E32Variant::Variant_GetMacroList();
+
+=== DEFINIZIONI MACRO E OPZIONI -D ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm:369:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:391:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm:231:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:92:		"GCCDEFS = -D __MARM_THUMB__ -D __MARM_INTERWORK__ -D __ARMCC__ -D __EPOC32__ -D __MARM__ -D __EABI__ -D __ARMCC_2__ -D __ARMCC_2_2__ -D __SUPPORT_CPP_EXCEPTIONS__ -D __softfp="
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:103:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm:122:			" \$(GCCDEFS)\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:271:		"GCCDEFS ="
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:279:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm:312:			" \$(GCCDEFS)\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:106:		"GCCDEFS ="
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:114:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm:143:			" \$(GCCDEFS)\n"
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_tools.pm:175:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm:269:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm:213:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm:137:		" \$(USERDEFS)\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:516:	push @{$PlatHash{MmpMacros}}, $PlatHash{OS};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:517:	push @{$PlatHash{MmpMacros}}, $PlatHash{CPU} unless $PlatHash{CPU} eq $PlatHash{OS};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:518:	push @{$PlatHash{MmpMacros}}, $PlatHash{ASSP} unless $PlatHash{ASSP}=~/^($PlatHash{CPU}|$PlatHash{OS})$/;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:520:		push @{$PlatHash{MmpMacros}}, 'SINGLE';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:523:		push @{$PlatHash{MmpMacros}}, 'EABI';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:528:		push @{$PlatHash{MmpMacros}}, 'MSVC'.$MSVCVer;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:529:		push @{$PlatHash{MmpMacros}}, 'MSVC'.$MSVCVer.$MSVCSubVer;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:531:			push @{$PlatHash{MmpMacros}}, 'MSVCDOTNET';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:537:		push @{$PlatHash{MmpMacros}}, 'ARMCC_'.$MajVer;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:538:		push @{$PlatHash{MmpMacros}}, 'ARMCC_'.$MajVer.'_'.$MinVer;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:544:        push @{$PlatHash{MmpMacros}}, 'GCCXML';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:549:		push @{$PlatHash{MmpMacros}}, $PlatHash{Name} unless grep /$PlatHash{Name}/, @{$PlatHash{MmpMacros}};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:554:	foreach (@{$PlatHash{MmpMacros}}) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:555:		push @{$PlatHash{Macros}}, '__'.$_.'__';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:560:		push @{$PlatHash{MmpMacros}}, "GENERIC_$PlatHash{CPU}";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:564:			push @{$PlatHash{MmpMacros}}, "MARM_$PlatHash{ABI}";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm:97:		push @macros, $3;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm:3150:			$cppCommandLine .= '-D'.$_.' ';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makdeps.pm:117:	foreach $Flag (@PlatMacros) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makdeps.pm:152:	foreach $MacroFlag (@BldMacros) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl:714:		push @{$Plat{Macros}}, "__MARM_${ABI}__";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl:718:		push @{$Plat{Macros}},'__'.$TrgType{Basic}.'__';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl:722:	push @{$Plat{Macros}}, &Mmp_Macros;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl:815:	push @{$Plat{Macros}},@_;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/mmp.pm:515:			foreach $MmpMacro (@{$$Plat_ref{MmpMacros}}) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/mmp.pm:933:					push @Macros, $Candidate;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/prepfile.pm:56:	foreach $Macro (@Macros) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/prepfile.pm:111:		foreach $Macro (@Macros) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:245:		foreach my $macro (@macros) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/e32variant.pm:42:        push(@$macros, $1) if /#define\s+(.*?)\s*$/;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/exportinfo.pm:218:    my $macros = join(' ', map('-D'.$_, Variant_GetMacroList()));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sourceinfo.pm:28:    push @macros, @$macros if ref($macros);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sourceinfo.pm:30:    $self->{macros} = join(' ', map('-D'.$_, @macros));
+
+=== FILE PRINCIPALI PRESENTI ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/abld.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/mmp.pm
+
+=== END ===
