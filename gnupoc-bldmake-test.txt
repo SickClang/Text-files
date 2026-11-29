@@ -1,0 +1,121 @@
+GNUPOC BLDMAKE TEST
+Data: Sun Nov 29 20:37:51 CET 2026
+
+=== AMBIENTE ===
+EPOCROOT=/data/data/com.termux/files/home/symbian-sdks/S60_30/
+GROUP=/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group
+PATH=/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools:/data/data/com.termux/files/home/csl-gcc/bin:/data/data/com.termux/files/usr/bin:/data/data/com.termux/files/home/csl-gcc/bin:/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/gcc/bin:/data/data/com.termux/files/usr/bin
+
+=== FILE DI INGRESSO ===
+PRESENTE: bld.inf
+/*
+* ==============================================================================
+*  name        : bld.inf
+*  part of     : helloworldbasic
+*  interface   : 
+*  description : 
+*  version     : 
+*
+*  copyright (c) 2005-2006 nokia corporation.
+*  this material, including documentation and any related 
+*  computer programs, is protected by copyright controlled by 
+*  nokia corporation.
+* ==============================================================================
+*/
+
+prj_platforms
+
+prj_exports
+..\inc\hello.txt ..\winscw\c\private\a000017f\hello.txt
+
+prj_mmpfiles
+
+gnumakefile icons_scalable_dc.mk
+
+helloworldbasic.mmp
+
+
+PRESENTE: helloworldbasic.mmp
+/*
+* ==============================================================================
+*  name        : helloworldbasic.mmp
+*  part of     : helloworldbasic
+*  interface   : 
+*  description : 
+*  version     : 
+*
+*  copyright (c) 2005-2006 nokia corporation.
+*  this material, including documentation and any related 
+*  computer programs, is protected by copyright controlled by 
+*  nokia corporation.
+* ==============================================================================
+*/
+
+target            helloworldbasic.exe
+targettype        exe
+uid		  0x100039ce 0xa000017f
+
+secureid	  0xa000017f
+epocstacksize	  0x5000
+
+sourcepath        ..\src
+source            helloworldbasic.cpp
+source            helloworldbasicapplication.cpp
+source            helloworldbasicappview.cpp
+source            helloworldbasicappui.cpp
+source            helloworldbasicdocument.cpp
+
+sourcepath        ..\data
+
+start resource    helloworldbasic.rss
+header
+targetpath resource\apps
+end //resource
+
+start resource    helloworldbasic_reg.rss
+#ifdef winscw
+targetpath 	  \private\10003a3f\apps
+#else
+targetpath 	  \private\10003a3f\import\apps
+#endif
+end //resource
+
+
+
+userinclude       ..\inc
+
+systeminclude     \epoc32\include
+
+library           euser.lib
+library           apparc.lib
+library           cone.lib
+library           eikcore.lib
+library           avkon.lib
+library           commonengine.lib
+library		  efsrv.lib 
+library           estor.lib
+
+lang sc
+
+vendorid	  	  0
+capability	none
+
+// end of file
+
+
+=== BLDMAKE BLD FILES ===
+Can't execute /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/bldmake.pl.
+
+BLDMAKE_EXIT=25
+
+=== FILE GENERATI NEL GROUP ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/Icons_scalable_dc.mk (1092 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/bld.inf (626 bytes)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/s60ex/helloworldbasic/group/helloworldbasic.mmp (1496 bytes)
+
+=== DIRECTORY BUILD ===
+epoc32/build non ancora creata.
+
+=== FILE ABLD GENERATI ===
+
+FINE TEST
