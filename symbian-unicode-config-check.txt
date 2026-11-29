@@ -1,0 +1,1078 @@
+=== SYMBIAN GCCE UNICODE CONFIGURATION CHECK ===
+Sun Nov 29 17:39:41 CET 2026
+
+=== SDK CONFIGURATION FILES ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/abld.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/alp2csh.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/alp2csh/perl/alp2csh.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/alp2csh/perl/custfile.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/alp2csh/perl/mltag.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/alp2csh/perl/projfile.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/alp2csh/perl/strlist.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/appgen.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/armasm2as.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/armutl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bldmake.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bpabiutl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/buildclient.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/buildclient.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/buildserver.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/buildserver.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/genbuild.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/genxml.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/genxml.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/date/manip.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/freezethaw/freezethaw.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/parse/yapp.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/parse/yapp/driver.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/parse/yapp/grammar.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/parse/yapp/lalr.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/parse/yapp/options.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/parse/yapp/output.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/parse/yapp/parse.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/checker.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/checker/dom.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/checker/parser.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/dom.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/dom/domexception.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/dom/namednodemap.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/dom/nodelist.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/dom/perlsax.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/dom/valparser.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/filter/detectws.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/filter/reindent.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/filter/saxt.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/handler/builddom.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/handler/canonxmlwriter.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/handler/composer.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/handler/printevents.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/handler/sample.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/handler/subs.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/handler/xmlwriter.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/regexp.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/um.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/xql.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/xql/date.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/xql/debug.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/xql/dirxql.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/xql/dom.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/xql/parser.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/xql/plus.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/lib/xml/xql/strict.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/msg.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/build/parsexml.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/buildrom.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/capcheck.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/capimportcheck.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/capsearch.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/capcheck.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/capimportcheck.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/capimporterror.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/capsearch.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/captoolsutils.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/dynamicimportsanalyser.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/ecl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/htmlutils.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/importsanalyser.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/romlog.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/scl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/staticimportsanalyser.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/symbin.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/captools/symplugin.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/checkgcc.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_arm.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi_rvct.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_codewarrior.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_edg.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcc.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gcce.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_gccxml.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_generic.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_tools.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_vscw.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_win.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_x86.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compare_summary.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/armv5_abiv2.mk
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/compilation_config/gcce.mk
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/complog.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/configchange.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/copy_instance.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/createsis.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/asptmlfl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/charstyle.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/coll.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/conv.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/convmbm.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/cshlpfl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/csptmlfl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/custfile.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/parastyle.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/projfile.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/ptmlfile.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cshlpcmp/perl/rtffile.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/defutl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/depcheck/depcheck.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/depcheck/depcheckd.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/depcheck/depchecks.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/depcheck/essential.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/depcheck/expecteddeps.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/depcheck/metadata.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/depcheck/nucleus.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/depcheck/sysdepcheck.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32tpver.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32variant.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ecmt/resolution/176x208_wsini.ini
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ecmt/resolution/208x176_wsini.ini
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ecmt/resolution/240x320_wsini.ini
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ecmt/resolution/320x240_wsini.ini
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ecmt/resolution/352x416_wsini.ini
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ecmt/resolution/416x352_wsini.ini
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ecopyfile.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/efreeze.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/elf2inf.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/emkdir.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoc.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocaif.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocmbm.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ermdir.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/err_formatter.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/eshell.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/evalid.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/evalidcompare.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/evalidmd5.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/extractlog.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/findimp.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/fixupsym.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/fixviafile.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/genbuild.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/generatelibdb.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/genutl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/h2inc.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/hpsym.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/htmlscanlog.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_cw.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/ide_vc6.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/importsanalyser.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/instcol.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/j2me/findj2meroot.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/j2me/invertslashes.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/j2me/whatcheck/whatcheck.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/linkdeps.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/lockit_info.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makdeps.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makedef.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makhelp.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makmake.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/maksym.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/maksymrofs.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/memtrace.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/metabld.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/migrationcheck.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/mmp.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/modload.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/output.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/parser.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/pathutl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/args.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/device.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/devices.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/devtools.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/findjava.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/log.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/params.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/readwritedevicefile.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/stack.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/xml/dom.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/xml/regexp.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/prepdef.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/prepfile.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/preprocessor.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/s60localiser.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/scanlog.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/scanlog.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/filtertool.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/makeinstaller.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/nsis/thirdpartycomponentspage.ini
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/config/basic.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/distributionpolicy.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/distributionpolicy/reader.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/e32variant.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/exportinfo.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/file/list.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/logger.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/logger/singleton.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/contentdefinitionfile.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/contentdefinitionfile/file.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/contentdefinitionfile/group.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/contentdefinitionfile/sdkcomponent.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/contentdefinitionfile/sdkcustompage.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/contentdefinitionfile/sdkexecute.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/contentdefinitionfile/sdkfile.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/contentdefinitionfile/sdkmetadata.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/contentdefinitionfile/sdkstartmenu.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/contentdefinitionfile/sdkwriteini.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/contentdefinitionfile/sdkwritereg.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/doxybldinf.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/doxydocstats.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/filecategorisation.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/filtertool.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/filtertool/configvalidator.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/filtertool/filterfilelist.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/filtertool/filterfiles.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/filtertool/userfilterrules.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/filtertool/userrule.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/filtertool/writesdk.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/libsource.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/makensis.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/sdkcontent.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/sdkdef.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/substit.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/utils.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/logger/optype.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/logger/testout.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/logger/testoutdefaults.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/parser/commandelement.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/parser/tdfparseblock.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/parser/tdfparser.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/parser/testparser.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/runner/checkoutput.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/runner/commandimplementation.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/runner/manualdialog.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/runner/tdfbatchfuncs.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/runner/tdffuncs.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/utility/settings.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sdk/validate/utility/testhandler.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/sourceinfo.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/systemdefinition/sysdefcollector.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/systemdefinition/sysdefparser.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/xml/simple.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/perl/lib/symbian/xml/simple/object.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/sdkval.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/updatedevices.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/sdkbuilder/updatemanifest.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/selectbootmak.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/snmtool.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/spitool.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/spitool.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/stringtable.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/swicertstoretobin.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/trgtype.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/tz/tzcompiler.ini
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/tz/tzidentities.ini
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/util.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/writer.pm
+
+=== UNICODE REFERENCES IN GCCE CONFIGURATION ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/aiftool.bat:3:echo AIF tool - Unicode build
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:31:my $unicodeByteOrder = 0;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:34:my %foreignCharacters = (); # Hash with the foreign Character code as the value, unicode as key 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:35:my %unicodeCharacters = (); # Hash with the Unicode Character code as the value, foreign as key 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:40:ReadParameters(\@ARGV,\$outputByteOrderMark,\$unicodeByteOrder,\$inputEncoding,\$outputEncoding,\$inputFile,\$outputFile);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:41:HandleByteOrderMarks($outputByteOrderMark,\$unicodeByteOrder, \$inputEncoding,\$outputEncoding, $inputFile, $outputFile);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:42:DoConversion(\$unicodeByteOrder, \$inputEncoding, \$outputEncoding, $inputFile, $outputFile, \%foreignCharacters, \%unicodeCharacters);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:74:	print "format     :=  unicode|utf8|big5|gb2312...\n\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:135:	my $unicodebyteorder = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:157:			Assert(($$unicodebyteorder==0),"the byte order of unicode text (i.e. \"-big\"/\"-little\") is specified more than once");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:158:			$$unicodebyteorder = 1;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:162:			Assert(($$unicodebyteorder==0),"the byte order of unicode text (i.e. \"-big\"/\"-little\") is specified more than once");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:163:			$$unicodebyteorder = 2;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:212:	my $unicodebyteorder = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:218:	if ($$inputencoding =~ /unicode/i) 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:220:		my $firstUnicodeCharacter = 0; 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:221:		ReadFromFile(\$firstUnicodeCharacter, 2, $inputhandle);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:223:		if (length($firstUnicodeCharacter) == 2)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:225:			my @firstUnicodeCharacter = unpack "C*", $firstUnicodeCharacter;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:226:			if (($firstUnicodeCharacter[0]==0xff) && ($firstUnicodeCharacter[1]==0xfe))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:230:			elsif (($firstUnicodeCharacter[0]==0xfe) && ($firstUnicodeCharacter[1]==0xff))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:242:			if (($$unicodebyteorder!=0) && ($byteOrderSpecifiedByByteOrderMark!=$$unicodebyteorder))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:244:				PrintWarning ("the byte order specified by the byte-order mark in the unicode input is different from the byte order specified by the parameter - taking the byte-order specified by the byte-order mark in the unicode input");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:246:			$$unicodebyteorder = $byteOrderSpecifiedByByteOrderMark;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:251:		if ($$outputencoding ne "unicode") 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:253:			PrintWarning("\"-byteordermark\" is only relevant for unicode output");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:257:			Assert($$unicodebyteorder!=0, "the byte order must be specified if a byte-order mark is to be added to the unicode output");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:258:			my $firstUnicodeCharacter=($$unicodebyteorder==1)? "\xfe\xff": "\xff\xfe";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:259:			WriteToFile(\$firstUnicodeCharacter, $outputhandle);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:274:	my $unicodebyteorder = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:280:	my $unicodeCharacters = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:286:	ReverseByteOrderIfUnicodeAndBigEndian($unicodebyteorder, $inputencoding, \($arrayOfBuffers[$currentBuffer]));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:289:		if ($$inputencoding !~ /^unicode$/i)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:292:			OtherToUnicode ($inputencoding, \($arrayOfBuffers[$nextBuffer]), ($arrayOfBuffers[$currentBuffer]), $foreignCharacters, $unicodeCharacters, 'v');
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:295:		if ($$outputencoding !~ /^unicode$/i)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:298:			UnicodeToOther($outputencoding, \($arrayOfBuffers[$nextBuffer]), ($arrayOfBuffers[$currentBuffer]), $foreignCharacters, $unicodeCharacters, 'v');
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:302:	ReverseByteOrderIfUnicodeAndBigEndian($unicodebyteorder, $outputencoding, \($arrayOfBuffers[$currentBuffer]));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:306:sub ReverseByteOrderIfUnicodeAndBigEndian
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:308:	my $unicodebyteorder = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:313:	if ($$encoding =~ /^unicode$/i)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:315:		Assert(length($$buffer)%2==0, "internal error (bad number of bytes in unicode buffer)");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:316:		if ($$unicodebyteorder==0)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:318:			PrintWarning("the byte order of unicode text is unspecified - defaulting to little-endian");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:319:			$$unicodebyteorder = 2;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:321:		if ($$unicodebyteorder==1)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:331:	my $unicodeCharacters = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:401:			$unicodeCharacters->{$unpackeddata[$i]}=$unpackeddata[$i+1];
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:411:sub OtherToUnicode
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:414:	my $unicode = shift;  
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:417:	my $unicodeCharacters = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:418:	my $unicodetemplate = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:420:	my $unicodeReplacementCharacter = pack($unicodetemplate, 0xfffd);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:431:		return &Utf8ToUnicode($unicode, $other, $unicodetemplate);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:434:	FillInHashes($foreignCharacters,$unicodeCharacters, $inputencoding, \$replacementCharacter,\@ranges,\$bigEndian);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:466:		if (exists $unicodeCharacters->{$tempByte})
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:468:			$$unicode .= pack $unicodetemplate , $unicodeCharacters->{$tempByte};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:472:			$$unicode .= $unicodeReplacementCharacter;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:477:sub UnicodeToOther
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:481:	my $unicode = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:483:	my $unicodeCharacters = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:484:	my $unicodetemplate = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:488:	my $unicodeIndex= 0;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:489:	my $numOfBytes = length($unicode);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:490:	my @UnicodeUnpacked = ();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:495:		return &UnicodeToUtf8($other, $unicode, $unicodetemplate);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:498:	FillInHashes($foreignCharacters,$unicodeCharacters, $outputencoding, \$replacementCharacter,\@ranges,\$bigEndian);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:500:	@UnicodeUnpacked = unpack "$unicodetemplate*", $unicode;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/charconv.pl:501:	foreach $key (@UnicodeUnpacked)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:366:		"CCDEFS = \$(COMPILER_DEFINES) "
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:372:		" \$(PLATFORM_DEFINES) "
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cl_bpabi.pm:1580:	my $preinclude_file = getConfigVariable('PREINCLUDE_OPTION');
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:22:	die("\nVersion 021\n\nCharacter-set conversion-table generating tool\nCopyright (c) 2000 Symbian Ltd\n\nUsage:\n\n\tcnvtool <control-file> <source-file> <output-file> [options]\n\nwhere the following options are available (each has a short form and a long form which are shown below separated by a '|'):\n\n\t-s | -generateSourceCode\n\t-c | -columns(<a>: <b>, <c>)\n\t-r | -omitReplacementForUnconvertibleUnicodeCharacters\n\t-p | -cutOutAnyPrivateUseUnicodeCharacterSlotsBeingUsed\n\t-u | -sourceFilesToSubtract(<a>, <b>, ...)\n\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:26:my $omitReplacementForUnconvertibleUnicodeCharacters=0;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:27:my $cutOutAnyPrivateUseUnicodeCharacterSlotsBeingUsed=0;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:30:&extractCommandLineFlags(\$generateSourceCode, \@columns, \$omitReplacementForUnconvertibleUnicodeCharacters, \$cutOutAnyPrivateUseUnicodeCharacterSlotsBeingUsed, \@sourceFilesToSubtract, \$flattenHashAndSave);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:31:(!$omitReplacementForUnconvertibleUnicodeCharacters || $generateSourceCode) or die("Error: bad combination of flags\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:39:my $replacementForUnconvertibleUnicodeCharacters='';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:41:my @foreignToUnicodeData=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:42:my @unicodeToForeignData=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:44:my %unicodeCharacterCodes=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:46:my %preferredUnicodeCharacterCodesForConflictResolution=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:48:my %privateUseUnicodeCharacterSlotsUsed=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:52:&readHeaderFromControlFile(\*CONTROL_FILE, $controlFile, $generateSourceCode, \$uid, \$endiannessAsText, \$endianness, \$replacementForUnconvertibleUnicodeCharacters, $flattenHashAndSave);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:54:&readOneDirectionDataFromControlFile(\*CONTROL_FILE, $controlFile, \@foreignToUnicodeData, \%preferredUnicodeCharacterCodesForConflictResolution, \%additionalSubsetTables, 1);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:55:&readOneDirectionDataFromControlFile(\*CONTROL_FILE, $controlFile, \@unicodeToForeignData, \%preferredForeignCharacterCodesForConflictResolution, \%additionalSubsetTables, 0);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:60:&readSourceFile(\*SOURCE_FILE, $sourceFile, \%foreignCharacterCodes, \%unicodeCharacterCodes, \@columns, $cutOutAnyPrivateUseUnicodeCharacterSlotsBeingUsed, \%privateUseUnicodeCharacterSlotsUsed, 0);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:68:	&readSourceFile(\*SOURCE_FILE_TO_SUBTRACT, $sourceFileToSubtract, \%foreignCharacterCodes, \%unicodeCharacterCodes, \@columns, $cutOutAnyPrivateUseUnicodeCharacterSlotsBeingUsed, \%privateUseUnicodeCharacterSlotsUsed, 1);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:72:&warnIfAnyPrivateUseUnicodeCharacterSlotsBeingUsed(\%privateUseUnicodeCharacterSlotsUsed);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:73:&resolveConflictsAndFlattenArraysToScalars(\%foreignCharacterCodes, \%preferredForeignCharacterCodesForConflictResolution, 'Unicode', 'foreign');
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:74:&resolveConflictsAndFlattenArraysToScalars(\%unicodeCharacterCodes, \%preferredUnicodeCharacterCodesForConflictResolution, 'foreign', 'Unicode');
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:75:&checkForeignVariableByteData($endianness, \@foreignVariableByteData, \@foreignToUnicodeData);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:81:	my @sourceCodeOfForeignToUnicodeIndexedTables16=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:82:	my @sourceCodeOfForeignToUnicodeKeyedTables1616=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:83:	my @sourceCodeOfForeignToUnicodeKeyedTables16OfIndexedTables16_indexedEntries=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:84:	my @sourceCodeOfForeignToUnicodeKeyedTables16OfIndexedTables16_keyedEntries=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:85:	my @sourceCodeOfUnicodeToForeignIndexedTables16=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:86:	my @sourceCodeOfUnicodeToForeignKeyedTables1616=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:87:	my @sourceCodeOfUnicodeToForeignKeyedTables16OfIndexedTables16_indexedEntries=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:88:	my @sourceCodeOfUnicodeToForeignKeyedTables16OfIndexedTables16_keyedEntries=();
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:90:	&writeSourceCodeHeader(\*OUTPUT_FILE, $outputFile, $replacementForUnconvertibleUnicodeCharacters);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:92:	&writeSourceCodeOneDirectionData(\@sourceCodeOfTopLevelStructures, \@sourceCodeOfForeignToUnicodeIndexedTables16, \@sourceCodeOfForeignToUnicodeKeyedTables1616, \@sourceCodeOfForeignToUnicodeKeyedTables16OfIndexedTables16_indexedEntries, \@sourceCodeOfForeignToUnicodeKeyedTables16OfIndexedTables16_keyedEntries, \@foreignToUnicodeData, \%unicodeCharacterCodes, 1);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:93:	&writeSourceCodeOneDirectionData(\@sourceCodeOfTopLevelStructures, \@sourceCodeOfUnicodeToForeignIndexedTables16, \@sourceCodeOfUnicodeToForeignKeyedTables1616, \@sourceCodeOfUnicodeToForeignKeyedTables16OfIndexedTables16_indexedEntries, \@sourceCodeOfUnicodeToForeignKeyedTables16OfIndexedTables16_keyedEntries, \@unicodeToForeignData, \%foreignCharacterCodes, 0);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:94:	&writeSourceCodeFinalStuff(\*OUTPUT_FILE, \@sourceCodeOfForeignToUnicodeIndexedTables16, \@sourceCodeOfForeignToUnicodeKeyedTables1616, \@sourceCodeOfForeignToUnicodeKeyedTables16OfIndexedTables16_indexedEntries, \@sourceCodeOfForeignToUnicodeKeyedTables16OfIndexedTables16_keyedEntries, \@sourceCodeOfUnicodeToForeignIndexedTables16, \@sourceCodeOfUnicodeToForeignKeyedTables1616, \@sourceCodeOfUnicodeToForeignKeyedTables16OfIndexedTables16_indexedEntries, \@sourceCodeOfUnicodeToForeignKeyedTables16OfIndexedTables16_keyedEntries, \@sourceCodeOfTopLevelStructures, $endiannessAsText, \%additionalSubsetTables);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:102:	&write8(\*OUTPUT_FILE, length($replacementForUnconvertibleUnicodeCharacters));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:103:	&writeString(\*OUTPUT_FILE, $replacementForUnconvertibleUnicodeCharacters);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:105:	#choose %unicodeCharacterCodes and write the data as keypair
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:109:	foreach $key (keys(%unicodeCharacterCodes))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:112:		&write16(\*OUTPUT_FILE,$unicodeCharacterCodes{$key});
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:118:	&writeBinaryHeader(\*OUTPUT_FILE, $uid, $endianness, $replacementForUnconvertibleUnicodeCharacters);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:120:	&writeBinaryOneDirectionData(\*OUTPUT_FILE, \@foreignToUnicodeData, \%unicodeCharacterCodes, 1);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:121:	&writeBinaryOneDirectionData(\*OUTPUT_FILE, \@unicodeToForeignData, \%foreignCharacterCodes, 0);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:130:	my $omitReplacementForUnconvertibleUnicodeCharacters=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:131:	my $cutOutAnyPrivateUseUnicodeCharacterSlotsBeingUsed=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:164:		elsif (($ARGV[$i]=~/^-r$/i) || ($ARGV[$i]=~/^-omitReplacementForUnconvertibleUnicodeCharacters$/i))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:167:			$$omitReplacementForUnconvertibleUnicodeCharacters=1;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:169:		elsif (($ARGV[$i]=~/^-p$/i) || ($ARGV[$i]=~/^-cutOutAnyPrivateUseUnicodeCharacterSlotsBeingUsed$/i))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:172:			$$cutOutAnyPrivateUseUnicodeCharacterSlotsBeingUsed=1;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:263:	my $unicodeCharacterCodes=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:265:	my $cutOutAnyPrivateUseUnicodeCharacterSlotsBeingUsed=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:266:	my $privateUseUnicodeCharacterSlotsUsed=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:292:			my $unicodeCharacterCode=hex(${$columns->[2]});
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:299:			if ((($unicodeCharacterCode>=0xe000) && ($unicodeCharacterCode<=0xf8ff)) || (($unicodeCharacterCode>=0xf0000) && ($unicodeCharacterCode<=0x10ffff)))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:301:				if ($cutOutAnyPrivateUseUnicodeCharacterSlotsBeingUsed)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:309:						delete $privateUseUnicodeCharacterSlotsUsed->{$unicodeCharacterCode};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:313:						$privateUseUnicodeCharacterSlotsUsed->{$unicodeCharacterCode}=1;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:321:					if (!defined($foreignCharacterCodes->{$unicodeCharacterCode}->{$foreignCharacterCode}))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:324:						die('Error: cannot subtract conversion pair ['.sprintf('foreign 0x%x, Unicode 0x%04x', $foreignCharacterCode, $unicodeCharacterCode)."] as it does not occur in \"$fileName\"\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:326:					if (!defined($unicodeCharacterCodes->{$foreignCharacterCode}->{$unicodeCharacterCode}))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:329:						die('Error: cannot subtract conversion pair ['.sprintf('Unicode 0x%04x, foreign 0x%x', $unicodeCharacterCode, $foreignCharacterCode)."] as it does not occur in \"$fileName\"\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:331:					delete $foreignCharacterCodes->{$unicodeCharacterCode}->{$foreignCharacterCode};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:332:					if (keys(%{$foreignCharacterCodes->{$unicodeCharacterCode}})==0)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:334:						delete $foreignCharacterCodes->{$unicodeCharacterCode};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:336:					delete $unicodeCharacterCodes->{$foreignCharacterCode}->{$unicodeCharacterCode};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:337:					if (keys(%{$unicodeCharacterCodes->{$foreignCharacterCode}})==0)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:339:						delete $unicodeCharacterCodes->{$foreignCharacterCode};
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:344:					if (defined($foreignCharacterCodes->{$unicodeCharacterCode}->{$foreignCharacterCode}))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:347:						die('Error: same conversion pair ['.sprintf('foreign 0x%x, Unicode 0x%04x', $foreignCharacterCode, $unicodeCharacterCode)."] occurs more than once in \"$fileName\"\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:349:					if (defined($unicodeCharacterCodes->{$foreignCharacterCode}->{$unicodeCharacterCode}))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:352:						die('Error: same conversion pair ['.sprintf('Unicode 0x%04x, foreign 0x%x', $unicodeCharacterCode, $foreignCharacterCode)."] occurs more than once in \"$fileName\"\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:354:					$foreignCharacterCodes->{$unicodeCharacterCode}->{$foreignCharacterCode}=1;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:355:					$unicodeCharacterCodes->{$foreignCharacterCode}->{$unicodeCharacterCode}=1;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:375:	my $replacementForUnconvertibleUnicodeCharacters=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:426:	if ($strippedDownLine!~/^ReplacementForUnconvertibleUnicodeCharacters\s+(.*?)$/i)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:429:		die("Error: unexpected line in \"$fileName\" (\"ReplacementForUnconvertibleUnicodeCharacters\" keyword expected):\n    $line\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:431:	$$replacementForUnconvertibleUnicodeCharacters='';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:440:		$$replacementForUnconvertibleUnicodeCharacters.=pack("C", hex($1));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:508:	my $outputIsUnicode=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:509:	my $source=$outputIsUnicode? 'foreign': 'Unicode';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:510:	my $target=$outputIsUnicode? 'Unicode': 'foreign';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:511:	my $middlePortionOfKeyWords=$outputIsUnicode? "ForeignToUnicode": "UnicodeToForeign";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:512:	my $extraPatternToMatch=$outputIsUnicode? '()': '\s+(\d+)';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:549:			if (!$outputIsUnicode)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:586:			if (!$outputIsUnicode)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:596:sub warnIfAnyPrivateUseUnicodeCharacterSlotsBeingUsed
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:598:	my $privateUseUnicodeCharacterSlotsUsed=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:599:	my @sortedPrivateUseUnicodeCharacterSlotsUsed=sort({$a<=>$b} keys(%$privateUseUnicodeCharacterSlotsUsed));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:600:	if (@sortedPrivateUseUnicodeCharacterSlotsUsed>0)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:602:		my $lastPrivateUseUnicodeCharacterSlotUsed=$sortedPrivateUseUnicodeCharacterSlotsUsed[0];
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:603:		my $asText=sprintf('0x%04x', $lastPrivateUseUnicodeCharacterSlotUsed);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:606:		for ($i=1; $i<@sortedPrivateUseUnicodeCharacterSlotsUsed; ++$i) # this loop starts from 1 not 0 as we have already dealt with $sortedPrivateUseUnicodeCharacterSlotsUsed[0]
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:608:			($sortedPrivateUseUnicodeCharacterSlotsUsed[$i]>$lastPrivateUseUnicodeCharacterSlotUsed) or die("Error: internal error 1\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:609:			if ($sortedPrivateUseUnicodeCharacterSlotsUsed[$i]>$lastPrivateUseUnicodeCharacterSlotUsed+1)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:611:				$asText=sprintf('0x%04x', $lastPrivateUseUnicodeCharacterSlotUsed);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:616:				push(@asText, sprintf('0x%04x', $sortedPrivateUseUnicodeCharacterSlotsUsed[$i]));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:618:			$lastPrivateUseUnicodeCharacterSlotUsed=$sortedPrivateUseUnicodeCharacterSlotsUsed[$i];
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:620:		$asText=sprintf('0x%04x', $lastPrivateUseUnicodeCharacterSlotUsed);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:625:		print(STDERR 'Warning: the following private-use Unicode character slots were used: ['.join(', ', @asText)."]\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:683:	my $foreignToUnicodeData=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:700:#		foreach $rangeData (@$foreignToUnicodeData)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:731:	my $replacementForUnconvertibleUnicodeCharacters=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:738:	if (!$omitReplacementForUnconvertibleUnicodeCharacters)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:740:		print($fileHandle "_LIT8(KLit8ReplacementForUnconvertibleUnicodeCharacters, \"".&hexadecimalify($replacementForUnconvertibleUnicodeCharacters)."\");\n\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:741:		print($fileHandle "GLDEF_C const TDesC8& ReplacementForUnconvertibleUnicodeCharacters_internal()\n\t{\n\treturn KLit8ReplacementForUnconvertibleUnicodeCharacters;\n\t}\n\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:785:	my $outputIsUnicode=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:786:	push(@$sourceCodeOfTopLevelStructures, 'LOCAL_D const SCnvConversionData::SOneDirectionData::SRange '.($outputIsUnicode? 'foreignToUnicodeDataRanges': 'unicodeToForeignDataRanges')."[]=\n\t\{\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:787:	my $formatForInputCharacters=$outputIsUnicode? '0x%02x': '0x%04x';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:788:	my $formatForOutputCharacters=$outputIsUnicode? '0x%04x': '0x%02x';
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:795:		if (scalar(@$rangeData)!=($outputIsUnicode? 6: 7))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:806:		my $sizeOfOutputCharacterCodeInBytesIfForeign=$outputIsUnicode? 0: $rangeData->[5];
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:807:		my $parameters=$rangeData->[$outputIsUnicode? 5: 6];
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:818:					die("Error: There is no conversion defined for ".($outputIsUnicode? 'foreign': 'Unicode')." character code ".sprintf("0x%08x", $characterCode)."\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:822:					die("Error: the conversion from ".($outputIsUnicode? 'foreign': 'Unicode')." character code ".sprintf("0x%08x", $characterCode)." to ".($outputIsUnicode? 'Unicode': 'foreign')." character code ".sprintf("0x%08x", $characterCodes->{$characterCode})." is not a direct conversion\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:837:					die("Error: There is no conversion defined for ".($outputIsUnicode? 'foreign': 'Unicode')." character code ".sprintf("0x%08x (0x%08x-0x%08x)", $characterCode, $firstInputCharacterCodeInRange, $lastInputCharacterCodeInRange)."\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:841:					die("Error: the conversion from ".($outputIsUnicode? 'foreign': 'Unicode')." character code ".sprintf("0x%08x", $characterCode)." to ".($outputIsUnicode? 'Unicode': 'foreign')." character code ".sprintf("0x%08x", $characterCodes->{$characterCode})." has a different offset from the previous one in the range\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:850:			my $nameOfNextOneDirectionIndexedTable16='indexedTable16_'.($outputIsUnicode? 'foreignToUnicode': 'unicodeToForeign').'_'.($#$sourceCodeOfOneDirectionIndexedTables16+2);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:858:					die("Error: There is no conversion defined for ".($outputIsUnicode? 'foreign': 'Unicode')." character code ".sprintf("0x%08x", $characterCode)."\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:875:			my $nameOfNextOneDirectionKeyedTable1616='keyedTable1616_'.($outputIsUnicode? 'foreignToUnicode': 'unicodeToForeign').'_'.($#$sourceCodeOfOneDirectionKeyedTables1616+2);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:881:				die("Error: There are no ".($outputIsUnicode? 'foreign': 'Unicode').'-to-'.($outputIsUnicode? 'Unicode': 'foreign')." characters to convert using KeyedTable1616 (range ".sprintf("$formatForInputCharacters-$formatForInputCharacters", $firstInputCharacterCodeInRange, $lastInputCharacterCodeInRange).").\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:885:				print(STDERR 'Warning: the specified start of the '.($outputIsUnicode? 'foreign': 'Unicode').' range '.sprintf("$formatForInputCharacters-$formatForInputCharacters", $firstInputCharacterCodeInRange, $lastInputCharacterCodeInRange).' could actually be '.sprintf("$formatForInputCharacters", $characterCodes[0])."\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:889:				print(STDERR 'Warning: the specified end of the '.($outputIsUnicode? 'foreign': 'Unicode').' range '.sprintf("$formatForInputCharacters-$formatForInputCharacters", $firstInputCharacterCodeInRange, $lastInputCharacterCodeInRange).' could actually be '.sprintf("$formatForInputCharacters", $characterCodes[-1])."\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:912:			my $nameOfNextOneDirectionKeyedTables16OfIndexedTables16_keyedEntries='keyedTables16OfIndexedTables16_keyedEntries_'.($outputIsUnicode? 'foreignToUnicode': 'unicodeToForeign').'_'.($#$sourceCodeOfOneDirectionKeyedTables16OfIndexedTables16_keyedEntries+2);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:918:				die("Error: There are no ".($outputIsUnicode? 'foreign': 'Unicode').'-to-'.($outputIsUnicode? 'Unicode': 'foreign')." characters to convert using KeyedTable16OfIndexedTables16 (range ".sprintf("$formatForInputCharacters-$formatForInputCharacters", $firstInputCharacterCodeInRange, $lastInputCharacterCodeInRange).").\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:922:				print(STDERR 'Warning: the specified start of the '.($outputIsUnicode? 'foreign': 'Unicode').' range '.sprintf("$formatForInputCharacters-$formatForInputCharacters", $firstInputCharacterCodeInRange, $lastInputCharacterCodeInRange).' could actually be '.sprintf("$formatForInputCharacters", $characterCodes[0])."\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:926:				print(STDERR 'Warning: the specified end of the '.($outputIsUnicode? 'foreign': 'Unicode').' range '.sprintf("$formatForInputCharacters-$formatForInputCharacters", $firstInputCharacterCodeInRange, $lastInputCharacterCodeInRange).' could actually be '.sprintf("$formatForInputCharacters", $characterCodes[-1])."\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:951:				my $nameOfNextOneDirectionKeyedTables16OfIndexedTables16_indexedEntries='keyedTables16OfIndexedTables16_indexedEntries_'.($outputIsUnicode? 'foreignToUnicode': 'unicodeToForeign').'_'.($#$sourceCodeOfOneDirectionKeyedTables16OfIndexedTables16_indexedEntries+2);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:997:		die('The following '.($outputIsUnicode? 'foreign': 'Unicode').' characters have no conversion algorithm specified: ['.join(', ', map(sprintf($formatForInputCharacters, $_), @characterCodes))."\]\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1005:	my $sourceCodeOfForeignToUnicodeIndexedTables16=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1006:	my $sourceCodeOfForeignToUnicodeKeyedTables1616=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1007:	my $sourceCodeOfForeignToUnicodeKeyedTables16OfIndexedTables16_indexedEntries=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1008:	my $sourceCodeOfForeignToUnicodeKeyedTables16OfIndexedTables16_keyedEntries=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1009:	my $sourceCodeOfUnicodeToForeignIndexedTables16=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1010:	my $sourceCodeOfUnicodeToForeignKeyedTables1616=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1011:	my $sourceCodeOfUnicodeToForeignKeyedTables16OfIndexedTables16_indexedEntries=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1012:	my $sourceCodeOfUnicodeToForeignKeyedTables16OfIndexedTables16_keyedEntries=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1018:	foreach $arrayOfSourceCodeChunks (@$sourceCodeOfForeignToUnicodeIndexedTables16)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1025:	foreach $arrayOfSourceCodeChunks (@$sourceCodeOfForeignToUnicodeKeyedTables1616)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1032:	foreach $arrayOfSourceCodeChunks (@$sourceCodeOfForeignToUnicodeKeyedTables16OfIndexedTables16_indexedEntries)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1039:	foreach $arrayOfSourceCodeChunks (@$sourceCodeOfForeignToUnicodeKeyedTables16OfIndexedTables16_keyedEntries)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1046:	foreach $arrayOfSourceCodeChunks (@$sourceCodeOfUnicodeToForeignIndexedTables16)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1053:	foreach $arrayOfSourceCodeChunks (@$sourceCodeOfUnicodeToForeignKeyedTables1616)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1060:	foreach $arrayOfSourceCodeChunks (@$sourceCodeOfUnicodeToForeignKeyedTables16OfIndexedTables16_indexedEntries)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1067:	foreach $arrayOfSourceCodeChunks (@$sourceCodeOfUnicodeToForeignKeyedTables16OfIndexedTables16_keyedEntries)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1078:	print($fileHandle "GLDEF_D const SCnvConversionData conversionData=\n\t\{\n\tSCnvConversionData::E$endiannessAsText,\n\t\t\{\n\t\tARRAY_LENGTH(foreignVariableByteDataRanges),\n\t\tforeignVariableByteDataRanges\n\t\t\},\n\t\t\{\n\t\tARRAY_LENGTH(foreignToUnicodeDataRanges),\n\t\tforeignToUnicodeDataRanges\n\t\t\},\n\t\t\{\n\t\tARRAY_LENGTH(unicodeToForeignDataRanges),\n\t\tunicodeToForeignDataRanges\n\t\t\},\n\tNULL,\n\tNULL\n\t\};\n\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1085:		print($fileHandle "GLDEF_D const SCnvConversionData $additionalSubsetTableName=\n\t\{\n\tSCnvConversionData::E$endiannessAsText,\n\t\t\{\n\t\tARRAY_LENGTH(foreignVariableByteDataRanges),\n\t\tforeignVariableByteDataRanges\n\t\t\},\n\t\t\{\n\t\t$additionalSubsetTableData->[1]-$additionalSubsetTableData->[0],\n\t\tforeignToUnicodeDataRanges+$additionalSubsetTableData->[0]\n\t\t\},\n\t\t\{\n\t\t$additionalSubsetTableData->[3]-$additionalSubsetTableData->[2],\n\t\tunicodeToForeignDataRanges+$additionalSubsetTableData->[2]\n\t\t\}\n\t\};\n\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1094:	my $replacementForUnconvertibleUnicodeCharacters=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1098:	&write8($fileHandle, 0); # number of Unicode characters in the name (which is now derived from the file-name, hence why this is zero)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1100:	&write8($fileHandle, length($replacementForUnconvertibleUnicodeCharacters));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1101:	&writeString($fileHandle, $replacementForUnconvertibleUnicodeCharacters);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1133:	my $outputIsUnicode=shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1139:		if (scalar(@$rangeData)!=($outputIsUnicode? 6: 7))
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1153:		if (!$outputIsUnicode)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1164:					die("Error: There is no conversion defined for ".($outputIsUnicode? 'foreign': 'Unicode')." character code ".sprintf("0x%08x", $characterCode)."\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1168:					die("Error: the conversion from ".($outputIsUnicode? 'foreign': 'Unicode')." character code ".sprintf("0x%08x", $characterCode)." to ".($outputIsUnicode? 'Unicode': 'foreign')." character code ".sprintf("0x%08x", $characterCodes->{$characterCode})." is not a direct conversion\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1182:					die("Error: There is no conversion defined for ".($outputIsUnicode? 'foreign': 'Unicode')." character code ".sprintf("0x%08x (0x%08x-0x%08x)", $characterCode, $firstInputCharacterCodeInRange, $lastInputCharacterCodeInRange)."\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1186:					die("Error: the conversion from ".($outputIsUnicode? 'foreign': 'Unicode')." character code ".sprintf("0x%08x", $characterCode)." to ".($outputIsUnicode? 'Unicode': 'foreign')." character code ".sprintf("0x%08x", $characterCodes->{$characterCode})." has a different offset from the previous one in the range\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1199:					die("Error: There is no conversion defined for ".($outputIsUnicode? 'foreign': 'Unicode')." character code ".sprintf("0x%08x", $characterCode)."\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1222:				die("Error: no conversion is specified for the first ".($outputIsUnicode? 'foreign': 'Unicode')." character code in the KeyedTable1616 range ".sprintf("0x%08x to 0x%08x", $firstInputCharacterCodeInRange, $lastInputCharacterCodeInRange)."\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/cnvtool.pl:1256:		die('The following '.($outputIsUnicode? 'foreign': 'Unicode').'characters have no conversion algorithm specified: ['.join(', ', map({sprintf('0x%x', $_)} @characterCodes))."\]\n");
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:49:	UDEB=>['_DEBUG','_UNICODE'],
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:50:	UREL=>['NDEBUG','_UNICODE']
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocaif.pl:180:$cpp_spec .= "-D_UNICODE ";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epoccnf.pl:132:$cpp_spec .= "-D_UNICODE ";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:42:   -u                -- compile for use with Unicode EPOC
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:79:my $unicode=0;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:157:		$unicode =1;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:297:	$cpp_spec .= "-D_UNICODE " if ($unicode);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/epocrc.pl:408:$rcomp_spec .= "-u " if ($unicode);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/evalidcompare.pm:261:	||  ($uid1==0x10003b0b && $uid2==0x1000006d && $checksum==0x75e21a1d)  # unicode
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/makhelp.pm:153:#	Furthermore, build macros _UNICODE, _DEBUG or _NDEBUG aren't listed - the _UNICODE
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:12:@UTF::EXPORT=qw(Utf8ToUnicode UnicodeToUtf8);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:16:sub Utf8ToUnicode
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:18:	my $Unicode = shift;  
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:20:	my $UnicodeTemplate = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:22:	my $UnicodeIndex = 0;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:25:	my @UnicodeUnpacked = (); 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:38:			$UnicodeUnpacked[$UnicodeIndex] = $currentUtf8Byte;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:43:			my $currentUnicodeCharacter=(($currentUtf8Byte&0x1f)<<6);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:50:			$currentUnicodeCharacter|=($currentUtf8Byte&0x3f);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:51:			$UnicodeUnpacked[$UnicodeIndex] = $currentUnicodeCharacter;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:56:			my $currentUnicodeCharacter=(($currentUtf8Byte&0x0f)<<12);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:63:			$currentUnicodeCharacter|=(($currentUtf8Byte&0x3f)<<6);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:70:			$currentUnicodeCharacter|=($currentUtf8Byte&0x3f);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:71:			$UnicodeUnpacked[$UnicodeIndex] = $currentUnicodeCharacter;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:76:			my $currentUnicodeCharacter=(($currentUtf8Byte&0x07)<<8);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:83:			$currentUnicodeCharacter|=(($currentUtf8Byte&0x3f)<<2);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:84:			if ($currentUnicodeCharacter<0x0040)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:88:			$currentUnicodeCharacter-=0x0040;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:89:			if ($currentUnicodeCharacter>=0x0400)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:99:			$currentUnicodeCharacter|=(($currentUtf8Byte&0x30)>>4);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:100:			$UnicodeUnpacked[$UnicodeIndex] = (0xd800|$currentUnicodeCharacter);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:101:			$currentUnicodeCharacter=(($currentUtf8Byte&0x0f)<<6);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:108:			$currentUnicodeCharacter|=($currentUtf8Byte&0x3f);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:109:			++$UnicodeIndex;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:110:			$UnicodeUnpacked[$UnicodeIndex] = (0xdc00|$currentUnicodeCharacter);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:116:		++$UnicodeIndex;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:119:	$$Unicode = (); 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:120:	$$Unicode = pack "$UnicodeTemplate*", @UnicodeUnpacked;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:121:	return $UnicodeIndex;  
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:124:sub UnicodeToUtf8
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:127:	my $Unicode = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:128:	my $UnicodeTemplate = shift;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:130:	my $UnicodeIndex = 0;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:131:	my $numOfBytes = length($Unicode);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:132:	my @UnicodeUnpacked = unpack "$UnicodeTemplate*", $Unicode;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:137:		# exit the loop if no more in the UnicodeUnpacked
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:138:		if ($UnicodeIndex > $#UnicodeUnpacked)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:143:		my $currentUnicodeCharacter=$UnicodeUnpacked[$UnicodeIndex];
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:144:		if (($currentUnicodeCharacter&0xff80)==0x0000)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:146:			$Utf8Unpacked[$Utf8Index]= $currentUnicodeCharacter;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:148:		elsif (($currentUnicodeCharacter&0xf800)==0x0000)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:151:			$Utf8Unpacked[$Utf8Index]= (0xc0 | $currentUnicodeCharacter >> 6);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:153:			$Utf8Unpacked[$Utf8Index]= (0x80 | $currentUnicodeCharacter&0x3f);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:155:		elsif (($currentUnicodeCharacter&0xfc00)==0xd800)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:157:			$currentUnicodeCharacter+=0x0040;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:158:			$Utf8Unpacked[$Utf8Index]= (0xf0|(($currentUnicodeCharacter>>8)&0x07));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:160:			$Utf8Unpacked[$Utf8Index]= (0x80|(($currentUnicodeCharacter>>2)&0x3f));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:161:			my $currentUtf8Byte=(0x80|(($currentUnicodeCharacter&0x03)<<4));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:162:			++$UnicodeIndex;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:163:			$currentUnicodeCharacter=$UnicodeUnpacked[$UnicodeIndex];
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:164:			if (($currentUnicodeCharacter&0xfc00)!=0xdc00)
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:168:			$currentUtf8Byte|=(($currentUnicodeCharacter>>6)&0x0f);
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:172:			$Utf8Unpacked[$Utf8Index]= (0x80| ($currentUnicodeCharacter&0x3f));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:176:			$Utf8Unpacked[$Utf8Index]= (0xe0|($currentUnicodeCharacter>>12));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:178:			$Utf8Unpacked[$Utf8Index]= (0x80|(($currentUnicodeCharacter>>6)&0x3f));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:180:			$Utf8Unpacked[$Utf8Index]= (0x80| ($currentUnicodeCharacter&0x3f));
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/utf.pm:183:		++$UnicodeIndex;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/xml/dom.pm:213:# Converts an integer (Unicode - ISO/IEC 10646) to a UTF-8 encoded character 
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/xml/dom.pm:242:    croak "number is too large for Unicode [$n] in &XmlUtf8Encode";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/xml/dom.pm:4835:Characters with Unicode values > 127 are now also supported.
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/perllib/xml/dom.pm:4911:Appendix C.3 of [UNICODE] and Amendment 1 of [ISO-10646]).
+
+=== GCCE MAKEFILE ===
+# GCCE.mk
+#
+# Copyright (c) 1997-2005 Symbian Software Ltd.  All rights reserved.
+#
+
+# This file provides the definition of variables that are used by the component specific makefile
+# This is for the BPABI (Base Platform ABI) platform using the GCCE compiler.
+
+#---------------
+# Path Settings
+#---------------
+
+# Compiler Installation Location
+CC_INSTALL_PATH=
+
+#----------------------------------
+# Programs used from the ToolChain
+#----------------------------------
+
+# C++ Compiler
+CC=arm-none-symbianelf-g++
+
+# Linker
+LD=arm-none-symbianelf-ld
+
+# Assembler
+ASM=arm-none-symbianelf-as
+
+# Archiver
+AR=arm-none-symbianelf-ar
+ARCHIVER=$(AR)
+
+# Translator to translate the GCC inline assembler code
+TRANASM=tranasm
+
+
+#------------------
+# Compiler Options
+#------------------
+
+#-------------------
+# Debug Mode Options
+#-------------------
+
+# Optimization Level in DEBUG mode
+DEBUG_OPTIMISATION=
+
+# Option to produce debug information
+DEBUG_OPTION=-g
+
+# Option to ensure that the debug format is of DWARF3 format
+DEBUG_FORMAT=
+
+# Specific compiler options for a UDEB build
+SYMBIAN_UDEB_CCFLAGS= $(DEBUG_OPTION) $(DEBUG_FORMAT) $(DEBUG_OPTIMISATION)
+
+#-------------------------
+# Target Processor Options 
+#-------------------------
+
+# Option to select the appropriate target processor
+TARGET_ARCH_OPTION=-march=armv5t
+
+# Option to generate the approproate ARM instruction set.
+ARM_INSTRUCTION_SET=
+
+# Option to generate the approproate thumb instruction set.
+THUMB_INSTRUCTION_SET=
+
+# Compiler define for thumb instruction set
+COMPILER_THUMB_DEFINES=
+
+# Compiler define for interwork
+COMPILER_INTERWORK_DEFINES=
+
+# Option to specify the floating point conformance. 
+FPMODE_OPTION=
+
+# Compiler option to select softvfp mode
+SOFTVFPMODE_OPTION=-msoft-float
+
+# Compiler option to select hardware floating point unit
+VFP2MODE_OPTION=
+
+# Option to force all enumerations to be stored in as integers. 
+ENUM_OPTION=
+
+#---------------------------------
+# Options controlling C++ Features
+#---------------------------------
+
+# Option for handling Virtual functions and Virtual Tables
+EXPORT_VTBL_OPTION=
+
+# Disables unused virtual function elimination (VFE) in C++ mode. --vfe is the default
+VFE_OPTION= 
+
+# Option to turn on exception handling
+EXCEPTIONS=-fexceptions
+
+#-------------------------------------------------------------------------
+# Options controlling the ARM Architecture Procedure Call Standard (AAPCS)
+#-------------------------------------------------------------------------
+
+# This Option is for ARM Architecture Procedure Call Standard with the 
+# qualifier to support calls between the ARM and Thumb instruction sets.
+AAPCS_OPTION=-mapcs
+
+#-----------------------------------------------------------
+# Options controlling generation of Compiler Warnings/Errors 
+#-----------------------------------------------------------
+
+# Option to control the Compiler warnings
+CC_WARNINGS_CONTROL_OPTION=-Wall -Wno-ctor-dtor-privacy -Wno-unknown-pragmas
+
+# Option to suppress the Compiler errors
+CC_ERRORS_CONTROL_OPTION=
+
+# Option to modify the Compiler warnings and errors for Symbian OS
+SYMBIAN_CC_MESSAGE_OPTION=$(CC_WARNINGS_CONTROL_OPTION) $(CC_ERRORS_CONTROL_OPTION)
+
+#-----------------
+# Optional Options
+#-----------------
+
+# Compiler option to avoid the generation of the intermediate files. (Optional)
+TEMP_FILES_OPTION=-pipe
+
+# Library Option
+OWN_LIBRARY_OPTION=
+
+# Option to generate the Object File
+COMPILE_ONLY_OPTION=-c
+
+# Other additional Options to be passed to the compiler
+EXTRA_CC_OPTION=
+
+#---------------------
+# Preprocessor Options
+#---------------------
+
+# Prefix Header File passed to the preprocessor
+PREFIXFILE=$(EPOCROOT)EPOC32\INCLUDE\GCCE\GCCE.h
+
+# For .cpp Source files
+CPP_LANG_OPTION=-x c++
+
+# For .c Source files
+C_LANG_OPTION=-x c
+
+# For .cia Source files
+CIA_LANG_OPTION=-x c++ -S -Wa,-adln
+
+#-------------------
+# Assembler Options
+#-------------------
+
+# Option to generate the Assembler instructions
+ASSEMBLER_LISTING_OPTION=-S
+
+#------------------
+# Translator Options
+#------------------
+
+# Flags to be passed to the translator
+TRANASM_FLAGS=-n -s 
+
+# Output option used to pass the output file name
+TRANASM_OUTPUT_OPTION=-o=
+
+# Input option used to pass the input file name
+TRANASM_INPUT_OPTION=
+
+#---------------------------
+# Include Options and Files
+#---------------------------
+
+# Option to specify the location of the header files
+INCLUDE_OPTION=-I
+
+# Preinclude file for that compiler that contains all the compiler specific definitions
+# required by the Symbian OS source code.
+PREINCLUDE_OPTION=-include $(EPOCROOT)EPOC32/INCLUDE/GCCE/GCCE.h
+
+# Option to control the search for the header files. For example, if we do not want to do a search in the
+# standard include directory of C++, then can restrict it by providing the appropriate option.
+HEADER_FILES_CONTROL_OPTION=-nostdinc
+
+# Path to pick the header files from the Compiler installation directory
+COMPILER_INCLUDE_PATH=$(CC_INSTALL_PATH)\lib\gcc\arm-none-symbianelf\3.4.3\include
+
+#---------------------
+# Release Mode Options
+#---------------------
+
+# Optimization Level in RELEASE mode
+REL_OPTIMISATION=
+
+# Specific compiler options for a UREL build
+SYMBIAN_UREL_CCFLAGS=$(REL_OPTIMISATION)
+
+#---------------------------------
+# Symbol Attribute Setting Options
+#---------------------------------
+
+# Option to set the visibility of runtime symbols as DEFAULT (instead of HIDDEN)
+RUNTIME_SYMBOL_VISIBILITY_OPTION=
+
+# Option to specify the output of the toolchain
+OUTPUT_OPTION=-o
+
+# Common compiler options for compiling programs targeted at Symbian OS
+CCFLAGS=$(SYMBIAN_CC_MESSAGE_OPTION) $(EXCEPTIONS) $(TARGET_ARCH_OPTION) $(ENUM_OPTION) $(OWN_LIBRARY_OPTION) $(FPMODE_OPTION) $(EXPORT_VTBL_OPTION) $(VFE_OPTION) $(AAPCS_OPTION) $(TEMP_FILES_OPTION) $(HEADER_FILES_CONTROL_OPTION) $(COMPILE_ONLY_OPTION) $(EXTRA_CC_OPTION)
+
+#------------------
+# Linker Options
+#------------------
+
+#--------------------------------------------------------------
+# Options to generate executables conforming to BPABI standards
+#--------------------------------------------------------------
+
+# Option to generate an executable conforming to the Base Platform ABI for the ARM Architecture
+BPABI_OPTION=
+
+# The `R_ARM_TARGET1' relocation is typically used for entries in the `.init_array' section. It is
+# interpreted as either `R_ARM_REL32' or `R_ARM_ABS32', depending on the target. The following option
+# override the default export relocations.
+TARGET_RELOCATION_OPTION=--target1-abs
+
+#-------------------------------------
+# Options to specify the output format
+#-------------------------------------
+
+# Option to create a relocatable ELF image. A relocatable image has a dynamic segment that contains 
+# relocations that can be used to relocate the image post link-time.
+RELOCATABLE_IMAGE_OPTION=
+
+# Option to create an ELF shared object.
+SHARED_OBJECT_OPTION=-shared
+
+#-------------------------------------------
+# Options to set the Start of RO/RW sections
+#-------------------------------------------
+
+# Option to set the start of the code section (RO Region)
+CODE_SEGMENT_START=-Ttext
+
+# Option to split object into RO and RW sections
+SPLIT_OPTION=
+
+# Option to set the start of the Data section (RW region)
+RW_BASE_OPTION=-Tdata
+
+# Option to be passed to the linker to set the start of the data section (RW region)
+DATA_SEGMENT_START=$(SPLIT_OPTION) $(RW_BASE_OPTION)
+
+#---------------------------------------------------------
+# Options controlling generation of Linker Warnings/Errors 
+#---------------------------------------------------------
+
+# Option to control the Linker warnings
+LD_WARNINGS_CONTROL_OPTION=
+
+# Option to suppress the Linker errors
+LD_ERRORS_CONTROL_OPTION=
+
+# Option to modify the Linker warnings and errors for Symbian OS
+SYMBIAN_LD_MESSAGE_OPTION=$(LD_WARNINGS_CONTROL_OPTION) $(LD_ERRORS_CONTROL_OPTION)
+
+# Option to specify whether unresolved symbol references from regular object files can be allowed or not.
+UNRESOLVED_SYMBOL_REF_OPTION=--no-undefined
+
+# Option to specify the undefined reference
+UNDEFINED_SYMBOL_REF_OPTION=-u
+
+# Other additional Options to be passed to the Linker
+EXTRA_LD_OPTION=
+
+#-------------------
+#Entry Point Options
+#-------------------
+
+# Option to pass the explicit symbol for beginning execution of the program
+LINKER_ENTRY_OPTION=--entry
+
+# Symbol used to denote the Start of the gouped archives.
+START_GROUP_SYMBOL=
+
+# Symbol used to denote the End of the gouped archives.
+END_GROUP_SYMBOL=
+
+#-------------------------	
+# Library Specific Options
+#-------------------------
+
+# Option to control the search in the standard libraries
+STDLIB_OPTION=-nostdlib
+
+# Additional static libraries that should be supplied to the linker to be linked with
+STATIC_LIBS_LIST=-lsupc++ -lgcc
+
+# Option to pass the path from where the runtime libraries should be picked up
+STATIC_LIBS_PATH=-L
+
+# Additional runtime libraries that should be supplied to the linker to be linked with
+# Provide the libraries separated by space, scppnwdl.dso should come before drtrvct2_2.dso
+RUNTIME_LIBS_LIST=dfpaeabi.dso dfprvct2_2.dso drtaeabi.dso scppnwdl.dso drtrvct2_2.dso
+
+# Option to pass the path from where the runtime libraries should be picked up
+RUNTIME_LIBS_PATH=
+
+# Option to turn on implicit symbol versioning
+SYMVER_OPTION=--default-symver
+
+# Option to specify the shared object name that is stored in the executable
+SO_NAME_OPTION=-soname
+
+# Option to generate the map file that provides information about the linking
+LINKER_SYMBOLS_OPTION=-Map
+
+# Option to specify the Symbols file
+LINKER_SYMBOLS_FILE_OPTION=
+
+# Option to produce the Map file that provides information about linking
+LINKER_SYMBOLS_MAP_OPTION=$(LINKER_SYMBOLS_OPTION) $(LINKER_SYMBOLS_FILE_OPTION)
+
+# Option to specify the linker script file
+LINKER_SCRIPT_FILE_OPTION=-T
+
+# option to take object file names from other file
+COMMANDFILE_OPTION=
+
+# Linker option common to all link commands for UREL build
+SYMBIAN_UREL_LINK_FLAGS=$(SYMBIAN_LD_MESSAGE_OPTION) $(BPABI_OPTION) $(RELOCATABLE_IMAGE_OPTION) $(TARGET_RELOCATION_OPTION) $(UNRESOLVED_SYMBOL_REF_OPTION) $(STDLIB_OPTION) $(EXTRA_LD_OPTION)
+
+# Linker option common to all link commands for UDEB build
+SYMBIAN_UDEB_LINK_FLAGS=$(SYMBIAN_LD_MESSAGE_OPTION) $(BPABI_OPTION) $(RELOCATABLE_IMAGE_OPTION) $(TARGET_RELOCATION_OPTION) $(UNRESOLVED_SYMBOL_REF_OPTION) $(STDLIB_OPTION) $(EXTRA_LD_OPTION)
+
+#-----------------
+# Archiver Options
+#-----------------
+
+ARCHIVER_CREATE_OPTION=cr
+
+#--------------------------------------
+# Compiler and Platform specific macros
+#--------------------------------------
+
+# Macro definitions required to identify the compiler. Allows for conditional compilation based on compiler
+PLATFORM_DEFINES=-D__MARM_ARMV5__
+
+COMPILER_DEFINES=-D__GCCE__
+
+
+#-----------------------------------------------------------------------------------------------------
+#This section defines the interface with Symbian tools 
+#This SHOULD NOT be changed as any changes in this section will not be picked up by the tools back end
+#-----------------------------------------------------------------------------------------------------
+
+# Programs used from the ToolChain
+export  CC
+export  LD
+export  ASM
+export  AR
+export  TRANASM
+
+# Preprocessor Options
+export  PREFIXFILE
+export  CPP_LANG_OPTION
+export  C_LANG_OPTION
+export  CIA_LANG_OPTION
+
+# Compiler Options
+export  ASSEMBLER_LISTING_OPTION
+export  INCLUDE_OPTION
+export  PREINCLUDE_OPTION
+export  HEADER_FILES_CONTROL_OPTION
+export  COMPILER_INCLUDE_PATH
+export  SYMBIAN_UREL_CCFLAGS
+export  SYMBIAN_UDEB_CCFLAGS
+export  ARM_INSTRUCTION_SET
+export  THUMB_INSTRUCTION_SET
+export  COMPILER_THUMB_DEFINES
+export  COMPILER_INTERWORK_DEFINES
+export  SOFTVFPMODE_OPTION
+export  VFP2MODE_OPTION
+export  RUNTIME_SYMBOL_VISIBILITY_OPTION
+export  OUTPUT_OPTION
+export  CCFLAGS
+
+# Linker Options
+export  CODE_SEGMENT_START
+export  DATA_SEGMENT_START
+export  UNDEFINED_SYMBOL_REF_OPTION
+export  LINKER_ENTRY_OPTION
+export  START_GROUP_SYMBOL
+export  END_GROUP_SYMBOL
+export  SHARED_OBJECT_OPTION
+export  STDLIB_OPTION
+export  STATIC_LIBS_LIST
+export  STATIC_LIBS_PATH
+export  RUNTIME_LIBS_LIST
+export  RUNTIME_LIBS_PATH
+export  SYMVER_OPTION
+export  SO_NAME_OPTION
+export  LINKER_SYMBOLS_MAP_OPTION
+export  COMMANDFILE_OPTION
+export  SYMBIAN_UREL_LINK_FLAGS
+export  SYMBIAN_UDEB_LINK_FLAGS
+
+# Archiver Options
+export  ARCHIVER
+export  ARCHIVER_CREATE_OPTION
+
+# Compiler Specific Defines
+export  COMPILER_DEFINES
+
+# Platform Specific Defines
+export  PLATFORM_DEFINES
+
+# Translator Options
+export  TRANASM_FLAGS
+export  TRANASM_OUTPUT_OPTION
+export  TRANASM_INPUT_OPTION
+#-----------------------------------------------------------------------------------------------------
+
+
+=== GCCE PREINCLUDE HEADER ===
+14:#if defined(__PRODUCT_INCLUDE__)
+19:#define __NO_CLASS_CONSTS__
+20:#define __NORETURN__ __declspec(noreturn)
+21:#define __NORETURN_TERMINATOR()
+22:#define IMPORT_C __declspec(dllimport) 
+23:#define EXPORT_C __declspec(dllexport)
+24:#define NONSHARABLE_CLASS(x) class __declspec(notshared) x
+25:#define NONSHARABLE_STRUCT(x) struct __declspec(notshared) x
+26:#define __NO_THROW throw ()
+27:#define __THROW(t) throw (t)
+28:#define TEMPLATE_SPECIALIZATION template<>
+30:#define __int64  long long
+32:#define __VALUE_IN_REGS__
+33:#define	I64LIT(x)	x##LL
+34:#define	UI64LIT(x)	x##ULL
+35:#define __SOFTFP
+40:#define __wchar_t_defined
+44:#define __TText_defined
+47:#define __NAKED__ __asm
+48:#define ____ONLY_USE_NAKED_IN_CIA____ __asm
+72:#define va_start(ap, parmN) __builtin_va_start(ap.__ap, parmN)
+73:#define va_arg(ap, type) __builtin_va_arg(ap.__ap, type)
+74:#define va_end(ap) __builtin_va_end(ap.__ap)
+77:#define VA_LIST va_list
+78:#define _VA_LIST_DEFINED //To deal with stdarg.h
+79:#define __VA_LIST_defined //To deal with e32def.h
+82:#define VA_START(ap,pn) va_start(ap, pn)
+83:#define VA_ARG(ap,type) va_arg(ap,type)
+84:#define VA_END(ap)      va_end(ap)
+86:#define _STDARG_H
+90:#define _STDARG_E_H
+94:#define __EABI__
+101:#define __EABI_CTORS__
+104://#define __EARLY_DEBUG__
+113:#define	__EH_FRAME_ADDRESS(reg,offset)	FRAME ADDRESS reg, offset
+114:#define __EH_FRAME_PUSH2(reg1,reg2) FRAME PUSH {reg1, reg2}
+115:#define __EH_FRAME_SAVE1(reg,offset) FRAME SAVE {reg}, offset
+
+=== E32DEF UNICODE CONDITIONS ===
+1060-#define _LIT16(name,s) const static TLitC16<sizeof(L##s)/2> name={sizeof(L##s)/2-1,L##s}
+1061-
+1062-
+1063-
+1064-
+1065:#if defined(_UNICODE) && !defined(__KERNEL_MODE__)
+1066-/**
+1067-@publishedAll
+1068-@released
+1069-
+1070-Build independent general text character.
+1071-
+1072-In non-Unicode builds, this is mapped to TText8. In Unicode builds, this is 
+1073-mapped to TText16. Use the classes with explicit width only when you wish 
+--
+2592-#define __ASSERT_OPT(c,p) (void)((c)||(p,0))
+2593-#else
+2594-#define __ASSERT_OPT(c,p)
+2595-#endif
+2596-
+2597:#if defined(_UNICODE)
+2598-#if !defined(UNICODE)
+2599-/**
+2600-@publishedAll
+2601-@deprecated
+2602-*/
+2603-#define UNICODE
+2604-#endif
+2605-#endif
+
+=== END ===
+Sun Nov 29 17:39:42 CET 2026
