@@ -1,0 +1,512 @@
+=== TERMUX PATH COMPATIBILITY AUDIT ===
+Sun Nov 29 19:17:48 CET 2026
+
+=== PATHUTL REMAINING FUNCTIONS ===
+   260		return wantarray ? @List : $List[0];
+   261	}
+   262	
+   263	sub Path_MakeEAbs ($@) {	#args: $_[0] Start EPOCPath Abs FilePath/Path $_[1]... list of (Abs/Rel FilePath/Path)
+   264	# Variant of MakAbs which also maps "+\\" to "${EPOCPath}"
+   265		return undef unless $_[0]=~m-^\\-o;
+   266		my ($EPOCPath,$Path,@List)=@_;
+   267		my $BasePath=&Path_Split("Path",$Path);
+   268		undef $Path;
+   269		my $p;
+   270		foreach $p (@List) {
+   271	#regression hack
+   272			if ($p=~m-^\\epoc32\\(.*)$-io) {	# hack - special case for existing \\epoc32 references
+   273				$p=$EPOCPath.$1;
+   274				next;
+   275			}
+   276	#regression hack end
+   277			if ($p=~m-\+\\(.*)$-o) {
+   278				$p=$EPOCPath.$1;
+   279				next;
+   280			}
+   281			if ($p=~m-^\.{2}-o) {
+   282				$p=&Path_Strip($BasePath.$p);
+   283				next;
+   284			}
+   285			if ($p=~m-^[^\.\\]-o) {
+   286				$p=$BasePath.$p;
+   287				next;
+   288			}
+   289			if ($p=~m-^\\-o) {
+   290				next;
+   291			}
+   292			if ($p=~m-^\.\\(.*)$-o) {
+   293				$p=&Path_Strip($BasePath.$1);
+   294				next;
+   295			}
+   296			return undef;
+   297		}
+   298		return wantarray ? @List : $List[0];
+   299	}
+   300	
+   301	sub Path_Chop (@) {
+   302	# remove the terminating backslash from a path, or list of paths, if there is one
+   303		my @List=@_;
+   304		my $Path;
+   305		foreach $Path (@List) {
+   306			$Path=~s-^(.*)\\$-$1-o;
+   307		}
+   308		return wantarray ? @List : $List[0];
+   309	}
+   310	
+   311	sub Path_Quote ($) {
+   312	# Quote name for use in GNU makefiles
+   313		my @List=@_;
+   314		my $Path;
+   315		foreach $Path (@List) {
+   316			$Path=~s- -\\ -go if (defined($Path));
+   317		}
+   318		return wantarray ? @List : $List[0];
+   319	}
+   320	
+   321	
+   322	BEGIN {
+   323	# get the current working directory
+   324		$WorkPath=cwd;
+   325		$WorkPath=~s-/-\\-go; # separator from Perl 5.005_02+ is forward slash
+   326		$WorkPath=~s/^(.:)//o;    # remove drive letter
+   327		$Drive=$1;
+   328		$WorkPath=~s-^(.*[^\\])$-$1\\-o;        # ensure workpath ends with a backslash
+   329		@WorkPathList=&Path_Dirs($WorkPath);
+   330	}
+   331	
+   332	1;
+
+=== WINUTL MODULE ===
+FILE=/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm
+     1	
+     2	# WINUTL.PM
+     3	#
+     4	# Copyright (c) 1997-1999 Symbian Ltd.  All rights reserved.
+     5	#
+     6	
+     7	
+     8	# this package does various ancillary things for windows modules
+     9	
+    10	package Winutl;
+    11	
+    12	my $BaseAddress='';
+    13	my @Win32LibList=();
+    14	my $Win32Resrc='';
+    15	my $CopyForStaticLinkage=0;
+    16	my $Win32StdHeaders=0;
+    17	my $MSVCVer=0;
+    18	my $MSVCSubVer=0;
+    19	
+    20	require Exporter;
+    21	@ISA=qw(Exporter);
+    22	@EXPORT=qw(
+    23		Winutl_Help_Mmp
+    24	
+    25		Winutl_DoMmp_Parse
+    26		Winutl_DoMmp
+    27	
+    28		Winutl_BaseAddress
+    29		Winutl_Win32LibList
+    30		Winutl_Win32Resrc
+    31		Winutl_CopyForStaticLinkage
+    32		Winutl_Win32StdHeaders
+    33	
+    34		Winutl_AdjustTargetPath
+    35	
+    36		Winutl_MSVCVer
+    37		Winutl_MSVCSubVer
+    38	);
+    39	
+    40	use Genutl;
+    41	use E32Variant;
+    42	
+    43	sub Winutl_Help_Mmp {
+    44	# provide the help text for START <windows platforms> END blocks
+    45	
+    46		print
+    47			"BASEADDRESS    [base address for dll loading]\n",
+    48			"WIN32_LIBRARY  [win32 libraries]\n",
+    49			"WIN32_RESOURCE  [win32 resource]\n",
+    50			"COPY_FOR_STATIC_LINKAGE   // copy dll from emulated Z drive\n",
+    51			"WIN32_HEADERS // instruct compiler to look into standard header directories\n",
+    52			"              // (implied by WIN32_LIBRARY)\n"
+    53		;
+    54	}
+    55	
+    56	sub Winutl_DoMmp_Parse ($$) {
+    57		# takes reference to platform text and semicolon-separated list
+    58		# of compiler-specific include directories
+    59		my @PlatTxt=@{$_[0]};
+    60		my $CompilerIncPaths=$_[1];
+    61	
+    62	# process the START <windows platforms> END blocks
+    63	
+    64		my $BaseTrg=&main::BaseTrg;
+    65		my $BasicTrgType=&main::BasicTrgType;
+    66		my $MakeFilePath=&main::MakeFilePath;
+    67		my $MMPFILE=&main::MmpFile;
+    68	
+    69		# set up START WINS ... END block module variables
+    70		my @MmpWarn=();
+    71		my $Line;
+    72		LINE: foreach $Line (@PlatTxt) {
+    73			my $LineInfo=shift @$Line;
+    74			$_=shift @$Line;
+    75			if (/^BASEADDRESS$/oi) {
+    76				if (@$Line) {
+    77					$BaseAddress=shift @$Line;
+    78					$BaseAddress=~s/X/x/o;
+    79					next LINE;
+    80				}
+    81				push @MmpWarn, "$LineInfo : No base address specified for keyword BASEADDRESS\n";
+    82				next LINE;
+    83			}
+    84			if (/^WIN32_LIBRARY$/oi) {
+    85				if (push @Win32LibList, @$Line) {
+    86					$Win32StdHeaders = 1;
+    87					next LINE;
+    88				}
+    89				push @MmpWarn, "$LineInfo : No libraries specified for keyword WIN32_LIBRARY\n";
+    90				next LINE;
+    91			}
+    92			if (/^WIN32_RESOURCE$/oi) {
+    93				if (@$Line) {
+    94					$Win32Resrc=shift @$Line;
+    95					$Win32Resrc=&main::Path_MakeAbs($MMPFILE, $Win32Resrc);
+    96					next LINE;
+    97				}
+    98				push @MmpWarn, "$LineInfo : No resource specified for keyword WIN32_RESOURCE\n";
+    99				next LINE;
+   100			}
+   101			if (/^COPY_FOR_STATIC_LINKAGE$/oi) {
+   102				if ($BasicTrgType!~/^DLL$/oi) {
+   103					push @MmpWarn, "$LineInfo : COPY_FOR_STATIC_LINKAGE only applies to DLLs\n";
+   104					next LINE;
+   105				}
+   106				if (&main::TrgPath eq "") {
+   107					push @MmpWarn, "$LineInfo : COPY_FOR_STATIC_LINKAGE requires TARGETPATH\n";
+   108					next LINE;
+   109				}
+   110				$CopyForStaticLinkage=1;
+   111				next LINE;
+   112			}
+   113			if (/^WIN32_HEADERS$/oi) {
+   114				$Win32StdHeaders = 1;
+   115				next LINE;
+   116			}
+   117			
+   118			push @MmpWarn, "$LineInfo : Unrecognised Keyword \"$_\"\n";
+   119		}
+   120	
+   121		undef $Line;
+   122		if (@MmpWarn) {
+   123			warn
+   124				"\nMMPFILE \"",$MMPFILE,"\"\n",
+   125				"START .. END BLOCK WARNINGS(S)\n",
+   126				@MmpWarn,
+   127				"\n"
+   128			;
+   129		}
+   130		undef @MmpWarn;
+   131	
+   132		# if Win32 Libraries required - set the Windows standard include paths
+   133	# tools hack in line below
+   134		if ($Win32StdHeaders || $Win32Resrc || &main::Plat eq 'TOOLS' || &main::Plat eq 'CWTOOLS') {	# show where to find win32 libraries
+   135			# include env variable takes everything between ';', including spaces and '"', as part of path
+   136			my @StdIncPaths=split ';', $CompilerIncPaths;
+   137			my $path;
+   138			foreach $path (@StdIncPaths) {
+   139				$path =~ s-/-\\-go;	# for those working with UNIX shells
+   140				if ($path =~ /^\+/) {
+   141					# expand CodeWarrior "recursive" entries
+   142					$path =~ s-^\+--go;		# remove the + from the current entry
+   143					if (opendir DIR, $path) {
+   144						my @list = grep !/^\.\.?$/, readdir DIR;
+   145						closedir DIR;
+   146						foreach (@list) {
+   147							my $newpath="$path\\$_";
+   148							if (-d $newpath) {
+   149								push @StdIncPaths,"+$newpath";	# add subdirs for later expansion
+   150							}
+   151						}
+   152					}
+   153				}
+   154			}
+   155			&main::SetStdIncPaths(@StdIncPaths);
+   156			&main::AddPlatMacros('WIN32','_WINDOWS');
+   157		}
+   158	}
+   159	
+   160	sub Winutl_DoMmp ($$) {
+   161		# takes reference to platform text and semicolon-separated list
+   162		# of compiler-specific include directories
+   163		my @PlatTxt=@{$_[0]};
+   164		my $CompilerIncPaths=$_[1];
+   165	
+   166		my $Plat=&main::Plat;
+   167		if ($Plat ne "WINSCW" and $Plat ne "CWTOOLS") {
+   168			#	check that we're using VC6 SP3
+   169			&Winutl_MSVCVer();
+   170		}
+   171	
+   172		&Winutl_DoMmp_Parse(\@PlatTxt, $CompilerIncPaths);
+   173		
+   174		my $BaseTrg=&main::BaseTrg;
+   175		my $BasicTrgType=&main::BasicTrgType;
+   176		my $MakeFilePath=&main::MakeFilePath;
+   177		my $MMPFILE=&main::MmpFile;
+   178		my @UidList=&main::UidList;
+   179		
+   180		if ($BasicTrgType=~/^(EXE|DLL)$/oi) {
+   181			# create the UID source file
+   182			my $priority = "EPriorityForeground";
+   183			if (&main::ProcessPriority) {
+   184				$priority="EPriority".&main::ProcessPriority;
+   185			}
+   186	
+   187			my $UidText=join(
+   188				"\n",
+   189				'// Makmake-generated uid source file',
+   190				'#include <e32cmn.h>',
+   191				'#pragma data_seg(".SYMBIAN")',
+   192				'__EMULATOR_IMAGE_HEADER2('
+   193			);
+   194			foreach (@UidList) {
+   195				$UidText.="$_,";
+   196			}
+   197			my $vstr = "0x".&Genutl_VersionToHexString(&main::Version);
+   198			my $vid = &main::VendorId;
+   199			if(!$vid) { $vid="0"; }
+   200			$UidText.="$priority,".(&main::CapabilityFlags)[0]."u,".(&main::CapabilityFlags)[1]."u,".&main::SecureId.",".$vid.",$vstr,";	# second capability word always 0 for now
+   201			if (&main::AllowDllData) {
+   202				$UidText.="1,";
+   203			} else {
+   204				$UidText.="0,";
+   205			}
+   206			chop $UidText;
+   207			$UidText.=")\n";
+   208			$UidText.="#pragma data_seg()\n";
+   209	# tools hack
+   210			unless (&main::Plat eq 'TOOLS' || &main::Plat eq 'CWTOOLS') {
+   211				&main::AddSrc("$MakeFilePath$BaseTrg.UID.CPP", $UidText);
+   212			};
+   213	# tools hack end
+   214		}
+   215	
+   216	}
+   217	
+   218	sub Winutl_BaseAddress () {
+   219		$BaseAddress;
+   220	}
+   221	
+   222	sub Winutl_Win32LibList () {
+   223		@Win32LibList;
+   224	}
+   225	
+   226	sub Winutl_Win32Resrc () {
+   227		$Win32Resrc;
+   228	}
+   229	
+   230	sub Winutl_CopyForStaticLinkage () {
+   231		$CopyForStaticLinkage;
+   232	}
+   233	
+   234	sub Winutl_Win32StdHeaders () {
+   235		$Win32StdHeaders;
+   236	}
+   237	
+   238	sub Winutl_AdjustTargetPath () {
+   239		my ($TrgPathRef) = @_;
+   240	
+   241		if (&main::EPOCSecurePlatform) {
+   242	
+   243			my $plan=1;
+   244			my @macros = &Variant_GetMacroList;
+   245			foreach my $macro (@macros) {
+   246				if ($macro =~ m/^SYMBIAN_IGNORE_BIN_TARGETPATH.*/) {
+   247					$plan = 2;
+   248					last;
+   249				}
+   250			}
+   251	
+   252			if ($plan == 1) {
+   253				# Intermediate step: TARGETPATH => COPY_FOR_STATIC_LINKAGE
+   254				$CopyForStaticLinkage = 1 if ($$TrgPathRef ne "");
+   255			} else {
+   256				# Finally: Ignore TARGETPATH and COPY_FOR_STATIC_LINKAGE
+   257				# unless it's a subdir of sys\bin
+   258				if (&main::TrgPath !~ /^Z\\sys\\bin\\.+/i) {
+   259					$$TrgPathRef = "";
+   260					$CopyForStaticLinkage = 0;
+   261				}
+   262			}
+   263		}
+   264	}
+   265	
+   266	sub Winutl_MSVCVer () {
+   267		open PIPE, "LINK.EXE |" or die "ERROR: Can't invoke LINK.EXE\n";
+   268		my $DoneCheck=0;
+   269		while (<PIPE>) {
+   270			unless ($DoneCheck) {
+   271				if (/^.+\s+Version\s+(\d)\.(\d{2})\.((\d{4})|(\d{5})(.\d{2}))\s*$/o) {
+   272					if (($1<6) or ($1==6 and $2<0) or ($1==6 and $2==0 and $3<8447)) {
+   273						warn "WARNING: Should install MSVC6 Service Pack 3\n";
+   274					}
+   275					$MSVCVer = $1;
+   276					$MSVCSubVer = $2;
+   277					$DoneCheck=1;
+   278				}
+   279			}
+   280		}
+   281		close PIPE;
+   282		if (!$DoneCheck) {
+   283			# Couldn't find version information? Might not have link.exe at all
+   284			die "ERROR: failed to find version information for LINK.EXE\n";
+   285		}
+   286	
+   287		$MSVCVer;
+   288	}
+   289	
+   290	sub Winutl_MSVCSubVer () {
+   291		&Winutl_MSVCVer();
+   292	
+   293		$MSVCSubVer;
+   294	}
+   295	
+   296	1;
+
+=== E32PLAT BPABI CONFIGURATION ===
+   447	sub Plat_GetL ($$$) { # takes Platform name, ref to plat hash, ref to bldmacrohash
+   448		my ($Candidate,$PlatHash_ref,$BldMacrosHash_ref)=@_;
+   449		$Candidate=uc $Candidate;
+   450	
+   451	# is platform in our list?
+   452		unless (defined $Plat{$Candidate}) {
+   453	
+   454			# is platform BPABI compliant one?
+   455			if (not(grep /^$Candidate$/i, @BPABIPlats))
+   456			{
+   457				die "ERROR: Platform \"$Candidate\" not supported\n";
+   458			}
+   459		}
+   460	
+   461		my $BPABIPlat;
+   462		my %PlatHash=();
+   463	
+   464	# check the data
+   465		if (grep /^$Candidate$/i, @BPABIPlats) 
+   466		{
+   467			$BPABIPlat='ABIV2';
+   468			%PlatHash=%{$Plat{$BPABIPlat}};
+   469		}
+   470		else
+   471		{
+   472			%PlatHash=%{$Plat{$Candidate}};
+   473		}
+   474	
+   475	# set the defaults
+   476		$PlatHash{Name}=$Candidate;
+   477		$PlatHash{Real}=$PlatHash{Name} unless $PlatHash{Real};
+   478		$PlatHash{Ext}=".$PlatHash{Real}" unless $PlatHash{Ext};
+   479		$PlatHash{ASSP}=$PlatHash{Real} unless $PlatHash{ASSP};
+   480	
+   481		if ($BPABIPlat) {
+   482			if ($Candidate eq 'ARMV5_ABIV2') {  
+   483				$PlatHash{Compiler}='ARMCC';
+   484				$PlatHash{Toolchain}='rvct22';
+   485			}
+   486			else {
+   487				$PlatHash{Compiler}=$Candidate;
+   488				$PlatHash{Toolchain}=$Candidate;
+   489			}
+   490		}
+   491		else {
+   492			$PlatHash{Compiler}='GCC32' unless $PlatHash{Compiler};
+   493		}
+   494		$PlatHash{OS}='EPOC32' unless $PlatHash{OS};
+   495		$PlatHash{MakeMod}='Cl_gcc' unless $PlatHash{MakeMod};
+   496		$PlatHash{MakeCmd}='make' unless $PlatHash{MakeCmd};
+   497		$PlatHash{CPU}='MARM' unless $PlatHash{CPU};
+   498		$PlatHash{Single}=0 unless $PlatHash{Single};
+   499		$PlatHash{UsrHdrsOnly}=0 unless $PlatHash{UsrHdrsOnly};
+   500		$PlatHash{Generic}=0 unless $PlatHash{Generic}; # generic means "for a target device but no particular ASSP"
+   501		$PlatHash{SupportsMultiplePlatforms}=0 unless $PlatHash{SupportsMultiplePlatforms};
+   502	
+   503		$PlatHash{ABI}='ARMI' unless $PlatHash{ABI};
+   504		$PlatHash{ASSPABI}='ARM4' unless defined $PlatHash{ASSPABI};
+   505	
+   506		unless (defined $PlatHash{DefFile}) {
+   507			if ($PlatHash{Compiler} eq 'VC32') {
+   508			    $PlatHash{DefFile}='WINS';
+   509			} else {
+   510			    $PlatHash{DefFile}='MARM';
+   511			}
+   512		}
+   513		
+   514	# .MMP macros - keeping the order is useful
+   515		@{$PlatHash{MmpMacros}}=$PlatHash{Compiler};
+   516		push @{$PlatHash{MmpMacros}}, $PlatHash{OS};
+   517		push @{$PlatHash{MmpMacros}}, $PlatHash{CPU} unless $PlatHash{CPU} eq $PlatHash{OS};
+   518		push @{$PlatHash{MmpMacros}}, $PlatHash{ASSP} unless $PlatHash{ASSP}=~/^($PlatHash{CPU}|$PlatHash{OS})$/;
+   519		if ($PlatHash{Single}) {
+   520			push @{$PlatHash{MmpMacros}}, 'SINGLE';
+   521		}
+   522		if ($PlatHash{EABI}) {
+   523			push @{$PlatHash{MmpMacros}}, 'EABI';
+   524		}
+   525		if ($PlatHash{Compiler} eq 'VC32') {
+   526			my $MSVCVer = &Winutl_MSVCVer;
+   527			my $MSVCSubVer = &Winutl_MSVCSubVer;
+   528			push @{$PlatHash{MmpMacros}}, 'MSVC'.$MSVCVer;
+   529			push @{$PlatHash{MmpMacros}}, 'MSVC'.$MSVCVer.$MSVCSubVer;
+   530			if ($MSVCVer > 6) {
+   531				push @{$PlatHash{MmpMacros}}, 'MSVCDOTNET';
+   532			}
+   533		}
+   534		if ($PlatHash{Compiler} eq 'ARMCC') {
+   535			my $MajVer = &Armutl_RVCTMajorVersion;
+   536			my $MinVer = &Armutl_RVCTMinorVersion;
+   537			push @{$PlatHash{MmpMacros}}, 'ARMCC_'.$MajVer;
+   538			push @{$PlatHash{MmpMacros}}, 'ARMCC_'.$MajVer.'_'.$MinVer;
+   539		}
+   540	
+   541	    # add GCCXML to the mmp macro list, so we can filter out stuff in bld.inf files and mmps.
+   542	    # note that this mean that __GCCXML__ is automacally routed to makefile, so we can take out explicit call. 
+   543	    if( $PlatHash{Name} eq "GCCXML") {
+   544	        push @{$PlatHash{MmpMacros}}, 'GCCXML';
+   545	    }
+   546		
+   547	# add specific platform macros for platforms customising others.
+   548		if (Plat_Customizes($PlatHash{Name})) {
+   549			push @{$PlatHash{MmpMacros}}, $PlatHash{Name} unless grep /$PlatHash{Name}/, @{$PlatHash{MmpMacros}};
+   550		}
+
+=== FILESYSTEM PATH OPERATIONS ===
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/pathutl.pm:104:		if (unlink $File) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32env.pm:22: 	open PIPE, "set EPOCROOT |";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/bpabiutl.pm:42:		opendir DIR, "$ConfigDir";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:271:	opendir DIR, $Path;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:287:#		open the module
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:288:		unless (open FILE, $File) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:290:			warn "warning: Can't open BSF specification \"$File\"\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:356:	opendir DIR, $Path;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:372:#	open each module in turn, and add it to the array
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:385:#		open the module
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:386:		unless (open FILE, $File) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/e32plat.pm:387:			warn "warning: Can't open assp module \"$File\"\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:50:		"COPY_FOR_STATIC_LINKAGE   // copy dll from emulated Z drive\n",
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:101:		if (/^COPY_FOR_STATIC_LINKAGE$/oi) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:103:				push @MmpWarn, "$LineInfo : COPY_FOR_STATIC_LINKAGE only applies to DLLs\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:107:				push @MmpWarn, "$LineInfo : COPY_FOR_STATIC_LINKAGE requires TARGETPATH\n";
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:143:				if (opendir DIR, $path) {
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:253:			# Intermediate step: TARGETPATH => COPY_FOR_STATIC_LINKAGE
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:256:			# Finally: Ignore TARGETPATH and COPY_FOR_STATIC_LINKAGE
+/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools/winutl.pm:267:	open PIPE, "LINK.EXE |" or die "ERROR: Can't invoke LINK.EXE\n";
+
+=== WINDOWS PATH ON ANDROID TEST ===
+UNIX_PATH=/data/data/com.termux/files/home/symbian-sdks/S60_30/Epoc32/tools
+WINDOWS_PATH=\\data\\data\\com.termux\\files\\home\\symbian-sdks\\S60_30\\Epoc32\\tools
+UNIX_EXISTS=YES
+WINDOWS_EXISTS=NO
+
+=== END ===
