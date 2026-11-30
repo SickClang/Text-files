@@ -1,0 +1,732 @@
+============================================================
+SYMBIAN CSL-GCC ABI AUDIT V12
+Mon Nov 30 13:13:22 CET 2026
+Linux localhost 4.19.157-perf+ #1 SMP PREEMPT Fri Feb 27 17:21:33 CST 2026 aarch64 Android
+DEST=/data/data/com.termux/files/home/csl-gcc
+GCCSRC=/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm
+LIBGCC=/data/data/com.termux/files/home/csl-gcc/lib/gcc/arm-none-symbianelf/3.4.3/libgcc.a
+============================================================
+
+=== 1. VERIFICA TOOL E ARCHIVIO ===
+-rwxr-xr-x. 1 u0_a747 u0_a747 2577048 Nov 28 00:27 /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-nm
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-nm: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 24, built by NDK r30 (16248370), with debug_info, not stripped
+-rwxr-xr-x. 1 u0_a747 u0_a747 2293752 Nov 28 00:27 /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ar: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 24, built by NDK r30 (16248370), with debug_info, not stripped
+-rw-r--r--. 1 u0_a747 u0_a747 139686 Nov 29 02:13 /data/data/com.termux/files/home/csl-gcc/lib/gcc/arm-none-symbianelf/3.4.3/libgcc.a
+/data/data/com.termux/files/home/csl-gcc/lib/gcc/arm-none-symbianelf/3.4.3/libgcc.a: current ar archive
+
+=== 2. MEMBRI LIBGCC ===
+_bb_init_func.o
+_call_via_rX.o
+_interwork_call_via_rX.o
+_ashldi3.o
+_ashrdi3.o
+_divdi3.o
+_floatdidf.o
+_udivmoddi4.o
+_umoddi3.o
+_udivdi3.o
+_lshrdi3.o
+_moddi3.o
+_muldi3.o
+_negdi2.o
+_cmpdi2.o
+_fixdfdi.o
+_fixsfdi.o
+_fixunsdfdi.o
+_fixunssfdi.o
+_floatdisf.o
+_negdf2.o
+_addsubdf3.o
+_muldivdf3.o
+_cmpdf2.o
+_unorddf2.o
+_fixdfsi.o
+_fixunsdfsi.o
+_truncdfsf2.o
+_negsf2.o
+_addsubsf3.o
+_muldivsf3.o
+_cmpsf2.o
+_unordsf2.o
+_fixsfsi.o
+_fixunssfsi.o
+_ucmpdi2.o
+_fixxfdi.o
+_fixunsxfdi.o
+_floatdixf.o
+_fixunsxfsi.o
+_fixtfdi.o
+_fixunstfdi.o
+_floatditf.o
+_clear_cache.o
+_enable_execute_stack.o
+_trampoline.o
+__main.o
+_absvsi2.o
+_absvdi2.o
+_addvsi3.o
+_addvdi3.o
+_subvsi3.o
+_subvdi3.o
+_mulvsi3.o
+_mulvdi3.o
+_negvsi2.o
+_negvdi2.o
+_ctors.o
+_ffssi2.o
+_ffsdi2.o
+_clz.o
+_clzsi2.o
+_clzdi2.o
+_ctzsi2.o
+_ctzdi2.o
+_popcount_tab.o
+_popcountsi2.o
+_popcountdi2.o
+_paritysi2.o
+_paritydi2.o
+_udiv_w_sdiv.o
+unwind-c.o
+pr-support.o
+_eprintf.o
+__gcc_bcmp.o
+AR_LIST_RC=0
+
+=== 3. SIMBOLI DEFINITI: HELPER DIVISIONE ===
+/data/data/com.termux/files/home/csl-gcc/lib/gcc/arm-none-symbianelf/3.4.3/libgcc.a:_addvdi3.o:0000000000000000 T __addvdi3
+/data/data/com.termux/files/home/csl-gcc/lib/gcc/arm-none-symbianelf/3.4.3/libgcc.a:_subvdi3.o:0000000000000000 T __subvdi3
+/data/data/com.termux/files/home/csl-gcc/lib/gcc/arm-none-symbianelf/3.4.3/libgcc.a:_mulvdi3.o:0000000000000000 T __mulvdi3
+/data/data/com.termux/files/home/csl-gcc/lib/gcc/arm-none-symbianelf/3.4.3/libgcc.a:_udiv_w_sdiv.o:         U __aeabi_unwind_cpp_pr0
+/data/data/com.termux/files/home/csl-gcc/lib/gcc/arm-none-symbianelf/3.4.3/libgcc.a:_udiv_w_sdiv.o:0000000000000000 T __udiv_w_sdiv
+
+=== 4. SIMBOLI UNDEFINED: HELPER DIVISIONE ===
+/data/data/com.termux/files/home/csl-gcc/lib/gcc/arm-none-symbianelf/3.4.3/libgcc.a:_udiv_w_sdiv.o:         U __aeabi_unwind_cpp_pr0
+
+=== 5. SIMBOLI DEGLI OGGETTI RUNTIME PRINCIPALI ===
+
+--- MEMBER: _udivdi3.o ---
+AR_EXTRACT_RC=0
+/data/data/com.termux/files/home/symbian-csl-v12-work/_udivdi3.o: ELF 32-bit LSB relocatable, ARM, EABI4 version 1 (SYSV), not stripped
+0000000000000000 b .bss
+0000000000000000 d .data
+0000000000000000 t .text
+
+--- MEMBER: _udivmoddi4.o ---
+AR_EXTRACT_RC=0
+/data/data/com.termux/files/home/symbian-csl-v12-work/_udivmoddi4.o: ELF 32-bit LSB relocatable, ARM, EABI4 version 1 (SYSV), not stripped
+0000000000000000 b .bss
+0000000000000000 d .data
+0000000000000000 t .text
+
+--- MEMBER: _divdi3.o ---
+AR_EXTRACT_RC=0
+/data/data/com.termux/files/home/symbian-csl-v12-work/_divdi3.o: ELF 32-bit LSB relocatable, ARM, EABI4 version 1 (SYSV), not stripped
+0000000000000000 b .bss
+0000000000000000 d .data
+0000000000000000 t .text
+
+--- MEMBER: _moddi3.o ---
+AR_EXTRACT_RC=0
+/data/data/com.termux/files/home/symbian-csl-v12-work/_moddi3.o: ELF 32-bit LSB relocatable, ARM, EABI4 version 1 (SYSV), not stripped
+0000000000000000 b .bss
+0000000000000000 d .data
+0000000000000000 t .text
+
+--- MEMBER: _umoddi3.o ---
+AR_EXTRACT_RC=0
+/data/data/com.termux/files/home/symbian-csl-v12-work/_umoddi3.o: ELF 32-bit LSB relocatable, ARM, EABI4 version 1 (SYSV), not stripped
+0000000000000000 b .bss
+0000000000000000 d .data
+0000000000000000 t .text
+
+=== 6. SORGENTI GCC: RICERCA ABI EABI ===
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:185:static bool arm_cxx_use_aeabi_atexit (void);
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:309:#define TARGET_CXX_USE_AEABI_ATEXIT arm_cxx_use_aeabi_atexit
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:704:  set_optab_libfunc (add_optab, DFmode, "__aeabi_dadd");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:705:  set_optab_libfunc (sdiv_optab, DFmode, "__aeabi_ddiv");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:706:  set_optab_libfunc (smul_optab, DFmode, "__aeabi_dmul");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:707:  set_optab_libfunc (neg_optab, DFmode, "__aeabi_dneg");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:708:  set_optab_libfunc (sub_optab, DFmode, "__aeabi_dsub");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:711:  set_optab_libfunc (eq_optab, DFmode, "__aeabi_dcmpeq");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:713:  set_optab_libfunc (lt_optab, DFmode, "__aeabi_dcmplt");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:714:  set_optab_libfunc (le_optab, DFmode, "__aeabi_dcmple");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:715:  set_optab_libfunc (ge_optab, DFmode, "__aeabi_dcmpge");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:716:  set_optab_libfunc (gt_optab, DFmode, "__aeabi_dcmpgt");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:717:  set_optab_libfunc (unord_optab, DFmode, "__aeabi_dcmpun");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:720:  set_optab_libfunc (add_optab, SFmode, "__aeabi_fadd");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:721:  set_optab_libfunc (sdiv_optab, SFmode, "__aeabi_fdiv");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:722:  set_optab_libfunc (smul_optab, SFmode, "__aeabi_fmul");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:723:  set_optab_libfunc (neg_optab, SFmode, "__aeabi_fneg");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:724:  set_optab_libfunc (sub_optab, SFmode, "__aeabi_fsub");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:727:  set_optab_libfunc (eq_optab, SFmode, "__aeabi_fcmpeq");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:729:  set_optab_libfunc (lt_optab, SFmode, "__aeabi_fcmplt");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:730:  set_optab_libfunc (le_optab, SFmode, "__aeabi_fcmple");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:731:  set_optab_libfunc (ge_optab, SFmode, "__aeabi_fcmpge");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:732:  set_optab_libfunc (gt_optab, SFmode, "__aeabi_fcmpgt");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:733:  set_optab_libfunc (unord_optab, SFmode, "__aeabi_fcmpun");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:736:  set_conv_libfunc (sfix_optab, SImode, DFmode, "__aeabi_d2iz");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:737:  set_conv_libfunc (ufix_optab, SImode, DFmode, "__aeabi_d2uiz");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:738:  set_conv_libfunc (sfix_optab, DImode, DFmode, "__aeabi_d2lz");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:739:  set_conv_libfunc (ufix_optab, DImode, DFmode, "__aeabi_d2ulz");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:740:  set_conv_libfunc (sfix_optab, SImode, SFmode, "__aeabi_f2iz");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:741:  set_conv_libfunc (ufix_optab, SImode, SFmode, "__aeabi_f2uiz");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:742:  set_conv_libfunc (sfix_optab, DImode, SFmode, "__aeabi_f2lz");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:743:  set_conv_libfunc (ufix_optab, DImode, SFmode, "__aeabi_f2ulz");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:746:  set_conv_libfunc (trunc_optab, SFmode, DFmode, "__aeabi_d2f");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:747:  set_conv_libfunc (sext_optab, DFmode, SFmode, "__aeabi_f2d");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:750:  set_conv_libfunc (sfloat_optab, DFmode, SImode, "__aeabi_i2d");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:751:  set_conv_libfunc (ufloat_optab, DFmode, SImode, "__aeabi_ui2d");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:752:  set_conv_libfunc (sfloat_optab, DFmode, DImode, "__aeabi_l2d");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:753:  set_conv_libfunc (ufloat_optab, DFmode, DImode, "__aeabi_ul2d");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:754:  set_conv_libfunc (sfloat_optab, SFmode, SImode, "__aeabi_i2f");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:755:  set_conv_libfunc (ufloat_optab, SFmode, SImode, "__aeabi_ui2f");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:756:  set_conv_libfunc (sfloat_optab, SFmode, DImode, "__aeabi_l2f");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:757:  set_conv_libfunc (ufloat_optab, SFmode, DImode, "__aeabi_ul2f");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:760:  set_optab_libfunc (smul_optab, DImode, "__aeabi_lmul");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:761:  set_optab_libfunc (sdivmod_optab, DImode, "__aeabi_ldivmod");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:762:  set_optab_libfunc (udivmod_optab, DImode, "__aeabi_uldivmod");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:763:  set_optab_libfunc (ashl_optab, DImode, "__aeabi_llsl");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:764:  set_optab_libfunc (lshr_optab, DImode, "__aeabi_llsr");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:765:  set_optab_libfunc (ashr_optab, DImode, "__aeabi_lasr");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:766:  set_optab_libfunc (cmp_optab, DImode, "__aeabi_lcmp");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:767:  set_optab_libfunc (ucmp_optab, DImode, "__aeabi_ulcmp");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:770:  set_optab_libfunc (sdivmod_optab, SImode, "__aeabi_idivmod");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:771:  set_optab_libfunc (udivmod_optab, SImode, "__aeabi_uidivmod");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:782:  set_optab_libfunc (sdiv_optab, DImode, "__aeabi_ldivmod");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:783:  set_optab_libfunc (udiv_optab, DImode, "__aeabi_uldivmod");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:784:  set_optab_libfunc (sdiv_optab, SImode, "__aeabi_idivmod");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:785:  set_optab_libfunc (udiv_optab, SImode, "__aeabi_uidivmod");
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:13377:  if (ARM_EABI_UNWIND_TABLES && push)
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:14134:      if (ARM_EABI_UNWIND_TABLES)
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:15199:/* The EABI says __aeabi_atexit should be used to register static
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:15203:arm_cxx_use_aeabi_atexit (void)
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:15497:  if (!ARM_EABI_UNWIND_TABLES)
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.c:15550:  if (!ARM_EABI_UNWIND_TABLES)
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:80:	  builtin_define ("__ARM_EABI__");		\
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2187:#ifndef ARM_EABI_CTORS_SECTION_OP
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2188:#define ARM_EABI_CTORS_SECTION_OP \
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2191:#ifndef ARM_EABI_DTORS_SECTION_OP
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2192:#define ARM_EABI_DTORS_SECTION_OP \
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2205:   (TARGET_AAPCS_BASED ? ARM_EABI_CTORS_SECTION_OP : ARM_CTORS_SECTION_OP)
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2207:   (TARGET_AAPCS_BASED ? ARM_EABI_DTORS_SECTION_OP : ARM_DTORS_SECTION_OP)
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2211:# ifdef __ARM_EABI__
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2221:#   define CTOR_LIST_BEGIN asm (ARM_EABI_CTORS_SECTION_OP)
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2223:#   define DTOR_LIST_BEGIN asm (ARM_EABI_DTORS_SECTION_OP)
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2225:# else /* !defined (__ARM_EABI__) */
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2228:# endif /* !defined (__ARM_EABI__) */
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2243:#define ARM_EABI_UNWIND_TABLES \
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.h:2246:#define ARM_EABI_UNWIND_TABLES 0
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/arm.md:10279:  "bl\\t__aeabi_read_tp\\t@ load_tp_soft"
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:42:#ifdef L_aeabi_lcmp
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:44:ARM_FUNC_START aeabi_lcmp
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:50:	FUNC_END aeabi_lcmp
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:52:#endif /* L_aeabi_lcmp */
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:54:#ifdef L_aeabi_ulcmp
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:56:ARM_FUNC_START aeabi_ulcmp
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:66:	FUNC_END aeabi_ulcmp
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:68:#endif /* L_aeabi_ulcmp */
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:70:#ifdef L_aeabi_ldivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:72:ARM_FUNC_START aeabi_ldivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:81:#endif /* L_aeabi_ldivmod */
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:83:#ifdef L_aeabi_uldivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:85:ARM_FUNC_START aeabi_uldivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.S:94:#endif /* L_aeabi_divmod */
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.c:31:extern unsigned long long __udivdi3 (unsigned long long, 
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.c:58:  quotient = __udivdi3 (a, b);
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.h:63:/* Make __aeabi_AEABI_NAME an alias for __GCC_NAME.  */
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.h:65:  __asm__ (".globl\t__aeabi_" #AEABI_NAME "\n"		\
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.h:66:	   RENAME_LIBRARY_SET "\t__aeabi_" #AEABI_NAME 	\
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.h:69:/* Give some libgcc functions an additional __aeabi name.  */
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.h:117:#define INIT_ARRAY_SECTION_ASM_OP ARM_EABI_CTORS_SECTION_OP
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/bpabi.h:118:#define FINI_ARRAY_SECTION_ASM_OP ARM_EABI_DTORS_SECTION_OP
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:62:ARM_FUNC_ALIAS aeabi_dneg negdf2
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:67:	FUNC_END aeabi_dneg
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:74:ARM_FUNC_START aeabi_drsub
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:80:ARM_FUNC_ALIAS aeabi_dsub subdf3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:88:ARM_FUNC_ALIAS aeabi_dadd adddf3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:385:	FUNC_END aeabi_dsub
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:387:	FUNC_END aeabi_dadd
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:391:ARM_FUNC_ALIAS aeabi_ui2d floatunsidf
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:403:	FUNC_END aeabi_ui2d
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:407:ARM_FUNC_ALIAS aeabi_i2d floatsidf
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:420:	FUNC_END aeabi_i2d
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:424:ARM_FUNC_ALIAS aeabi_f2d extendsfdf2
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:449:	FUNC_END aeabi_f2d
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:453:ARM_FUNC_ALIAS aeabi_ul2d floatundidf
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:473:ARM_FUNC_ALIAS aeabi_l2d floatdidf
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:525:	FUNC_END aeabi_l2d
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:527:	FUNC_END aeabi_ul2d
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:534:ARM_FUNC_ALIAS aeabi_dmul muldf3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:820:	FUNC_END aeabi_dmul
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:824:ARM_FUNC_ALIAS aeabi_ddiv divdf3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1034:	FUNC_END aeabi_ddiv
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1114:ARM_FUNC_START aeabi_cdrcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1123:ARM_FUNC_START aeabi_cdcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1124:ARM_FUNC_ALIAS aeabi_cdcmple aeabi_cdcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1135:	FUNC_END aeabi_cdcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1136:	FUNC_END aeabi_cdcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1138:ARM_FUNC_START	aeabi_dcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1140:	ARM_CALL aeabi_cdcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1144:	FUNC_END aeabi_dcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1146:ARM_FUNC_START	aeabi_dcmplt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1148:	ARM_CALL aeabi_cdcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1152:	FUNC_END aeabi_dcmplt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1154:ARM_FUNC_START	aeabi_dcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1156:	ARM_CALL aeabi_cdcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1160:	FUNC_END aeabi_dcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1162:ARM_FUNC_START	aeabi_dcmpge
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1164:	ARM_CALL aeabi_cdrcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1168:	FUNC_END aeabi_dcmpge
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1170:ARM_FUNC_START	aeabi_dcmpgt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1172:	ARM_CALL aeabi_cdrcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1177:	FUNC_END aeabi_dcmpgt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1184:ARM_FUNC_ALIAS aeabi_dcmpun unorddf2
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1205:	FUNC_END aeabi_dcmpun
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1213:ARM_FUNC_ALIAS aeabi_d2iz fixdfsi
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1254:	FUNC_END aeabi_d2iz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1262:ARM_FUNC_ALIAS aeabi_d2uiz fixunsdfsi
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1299:	FUNC_END aeabi_d2uiz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1307:ARM_FUNC_ALIAS aeabi_d2f truncdfsf2
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-df.S:1393:	FUNC_END aeabi_d2f
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:44:ARM_FUNC_ALIAS aeabi_fneg negsf2
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:49:	FUNC_END aeabi_fneg
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:56:ARM_FUNC_START aeabi_frsub
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:62:ARM_FUNC_ALIAS aeabi_fsub subsf3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:70:ARM_FUNC_ALIAS aeabi_fadd addsf3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:272:	FUNC_END aeabi_frsub
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:273:	FUNC_END aeabi_fadd
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:275:	FUNC_END aeabi_fsub
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:279:ARM_FUNC_ALIAS aeabi_ui2f floatunsisf
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:285:ARM_FUNC_ALIAS aeabi_i2f floatsisf
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:313:	FUNC_END aeabi_i2f
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:315:	FUNC_END aeabi_ui2f
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:319:ARM_FUNC_ALIAS aeabi_ul2f floatundisf
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:338:ARM_FUNC_ALIAS aeabi_l2f floatdisf
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:418:	FUNC_END aeabi_l2f
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:420:	FUNC_END aeabi_ul2f
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:427:ARM_FUNC_ALIAS aeabi_fmul mulsf3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:615:	FUNC_END aeabi_fmul
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:619:ARM_FUNC_ALIAS aeabi_fdiv divsf3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:768:	FUNC_END aeabi_fdiv
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:881:ARM_FUNC_START aeabi_cfrcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:887:ARM_FUNC_START aeabi_cfcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:888:ARM_FUNC_ALIAS aeabi_cfcmple aeabi_cfcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:899:	FUNC_END aeabi_cfcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:900:	FUNC_END aeabi_cfcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:902:ARM_FUNC_START	aeabi_fcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:904:	ARM_CALL aeabi_cfcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:908:	FUNC_END aeabi_fcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:910:ARM_FUNC_START	aeabi_fcmplt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:912:	ARM_CALL aeabi_cfcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:916:	FUNC_END aeabi_fcmplt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:918:ARM_FUNC_START	aeabi_fcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:920:	ARM_CALL aeabi_cfcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:924:	FUNC_END aeabi_fcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:926:ARM_FUNC_START	aeabi_fcmpge
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:928:	ARM_CALL aeabi_cfrcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:932:	FUNC_END aeabi_fcmpge
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:934:ARM_FUNC_START	aeabi_fcmpgt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:936:	ARM_CALL aeabi_cfrcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:941:	FUNC_END aeabi_fcmpgt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:948:ARM_FUNC_ALIAS aeabi_fcmpun unordsf2
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:966:	FUNC_END aeabi_fcmpun
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:974:ARM_FUNC_ALIAS aeabi_f2iz fixsfsi
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:1008:	FUNC_END aeabi_f2iz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:1016:ARM_FUNC_ALIAS aeabi_f2uiz fixunssfsi
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ieee754-sf.S:1047:	FUNC_END aeabi_f2uiz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:686:FUNC_START aeabi_uidivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:702:	FUNC_END aeabi_uidivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:824:FUNC_START aeabi_idivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:840:	FUNC_END aeabi_idivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:907:	FUNC_ALIAS aeabi_idiv0 div0
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:908:	FUNC_ALIAS aeabi_ldiv0 div0
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:912:	FUNC_END aeabi_ldiv0
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:913:	FUNC_END aeabi_idiv0
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:958:/* Prevent __aeabi double-word shifts from being produced on SymbianOS.  */
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:964:	FUNC_ALIAS aeabi_llsr lshrdi3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:988:	FUNC_END aeabi_llsr
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:996:	FUNC_ALIAS aeabi_lasr ashrdi3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:1025:	FUNC_END aeabi_lasr
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:1033:	FUNC_ALIAS aeabi_llsl ashldi3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm:1057:	FUNC_END aeabi_llsl
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:3:  __aeabi_cdcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:4:  __aeabi_cdcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:5:  __aeabi_cdrcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:6:  __aeabi_cfcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:7:  __aeabi_cfcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:8:  __aeabi_cfrcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:9:  __aeabi_d2f
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:10:  __aeabi_d2iz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:11:  __aeabi_d2lz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:12:  __aeabi_d2uiz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:13:  __aeabi_d2ulz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:14:  __aeabi_dadd
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:15:  __aeabi_dcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:16:  __aeabi_dcmpge
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:17:  __aeabi_dcmpgt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:18:  __aeabi_dcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:19:  __aeabi_dcmplt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:20:  __aeabi_dcmpun
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:21:  __aeabi_ddiv
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:22:  __aeabi_dmul
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:23:  __aeabi_dneg
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:24:  __aeabi_drsub
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:25:  __aeabi_dsub
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:26:  __aeabi_f2d
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:27:  __aeabi_f2iz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:28:  __aeabi_f2lz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:29:  __aeabi_f2uiz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:30:  __aeabi_f2ulz
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:31:  __aeabi_fadd
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:32:  __aeabi_fcmpeq
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:33:  __aeabi_fcmpge
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:34:  __aeabi_fcmpgt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:35:  __aeabi_fcmple
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:36:  __aeabi_fcmplt
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:37:  __aeabi_fcmpun
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:38:  __aeabi_fdiv
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:39:  __aeabi_fmul
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:40:  __aeabi_fneg
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:41:  __aeabi_frsub
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:42:  __aeabi_fsub
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:43:  __aeabi_i2d
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:44:  __aeabi_i2f
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:45:  __aeabi_idiv0
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:46:  __aeabi_idivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:47:  __aeabi_l2d
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:48:  __aeabi_l2f
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:49:  __aeabi_lasr
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:50:  __aeabi_lcmp
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:51:  __aeabi_ldiv0
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:52:  __aeabi_ldivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:53:  __aeabi_llsl
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:54:  __aeabi_llsr
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:55:  __aeabi_lmul
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:56:  __aeabi_ui2d
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:57:  __aeabi_ui2f
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:58:  __aeabi_uidivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:59:  __aeabi_uldivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:60:  __aeabi_ulcmp
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:61:  __aeabi_ul2d
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:62:  __aeabi_ul2f
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:71:  __aeabi_unwind_cpp_pr0
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:72:  __aeabi_unwind_cpp_pr1
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/libgcc-bpabi.ver:73:  __aeabi_unwind_cpp_pr2
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/symbian.h:87:#undef ARM_EABI_CTORS_SECTION_OP
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/symbian.h:88:#define ARM_EABI_CTORS_SECTION_OP \
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/symbian.h:90:#undef ARM_EABI_DTORS_SECTION_OP
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/symbian.h:91:#define ARM_EABI_DTORS_SECTION_OP \
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-bpabi:2:LIB1ASMFUNCS += _aeabi_lcmp _aeabi_ulcmp _aeabi_ldivmod _aeabi_uldivmod
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-symbian:3:# These functions have __aeabi equivalents and will never be called by GCC.  
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-symbian:9:	_udivdi3 _lshrdi3 _moddi3 _muldi3 _negdi2 _cmpdi2 \
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/unwind-arm.c:160:extern _Unwind_Reason_Code __aeabi_unwind_cpp_pr0 (_Unwind_State,
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/unwind-arm.c:162:extern _Unwind_Reason_Code __aeabi_unwind_cpp_pr1 (_Unwind_State,
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/unwind-arm.c:164:extern _Unwind_Reason_Code __aeabi_unwind_cpp_pr2 (_Unwind_State,
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/unwind-arm.c:445:	UCB_PR_ADDR (ucbp) = (_uw) &__aeabi_unwind_cpp_pr0;
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/unwind-arm.c:447:	UCB_PR_ADDR (ucbp) = (_uw) &__aeabi_unwind_cpp_pr1;
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/unwind-arm.c:449:	UCB_PR_ADDR (ucbp) = (_uw) &__aeabi_unwind_cpp_pr2;
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/unwind-arm.c:823:__aeabi_unwind_cpp_pr0 (_Unwind_State state,
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/unwind-arm.c:831:__aeabi_unwind_cpp_pr1 (_Unwind_State state,
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/unwind-arm.c:839:__aeabi_unwind_cpp_pr2 (_Unwind_State state,
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/libgcc2.c:469:#if (defined (L_udivdi3) || defined (L_divdi3) || \
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/libgcc2.c:478:#if (defined (L_udivdi3) || defined (L_divdi3) || \
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/libgcc2.c:591:#if (defined (L_udivdi3) || defined (L_divdi3) || \
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/libgcc2.c:768:#if (defined (L_udivdi3) || defined (L_divdi3) || \
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/libgcc2.c:773:__udivmoddi4 (UDWtype n, UDWtype d, UDWtype *rp)
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/libgcc2.c:1002:  w = __udivmoddi4 (uu.ll, vv.ll, (UDWtype *) 0);
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/libgcc2.c:1025:  (void) __udivmoddi4 (uu.ll, vv.ll, &w);
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/libgcc2.c:1039:  (void) __udivmoddi4 (u, v, &w);
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/libgcc2.c:1045:#ifdef L_udivdi3
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/libgcc2.c:1047:__udivdi3 (UDWtype n, UDWtype d)
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/libgcc2.c:1049:  return __udivmoddi4 (n, d, (UDWtype *) 0);
+
+=== 7. FILE DI CONFIGURAZIONE ARM RUNTIME ===
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/ecos-elf.h
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/elf.h
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/lib1funcs.asm
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/linux-elf.h
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/netbsd-elf.h
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/rtems-elf.h
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/strongarm-elf.h
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/symbian.h
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-arm
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-arm-coff
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-arm-elf
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-bpabi
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-linux
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-linux-eabi
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-netbsd
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-pe
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-semi
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-strongarm-elf
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-strongarm-pe
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-symbian
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-vxworks
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-wince-pe
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-xscale-coff
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-xscale-elf
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/uclinux-elf.h
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/unknown-elf.h
+/data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/xscale-elf.h
+
+
+--- /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-symbian ---
+LIB1ASMFUNCS = _bb_init_func _call_via_rX _interwork_call_via_rX
+
+# These functions have __aeabi equivalents and will never be called by GCC.  
+# By putting them in LIB1ASMFUNCS, we avoid the standard libgcc2.c code being
+# used -- and we make sure that definitions are not available in lib1funcs.asm,
+# either, so they end up undefined.
+LIB1ASMFUNCS += \
+	_ashldi3 _ashrdi3 _divdi3 _floatdidf _udivmoddi4 _umoddi3 \
+	_udivdi3 _lshrdi3 _moddi3 _muldi3 _negdi2 _cmpdi2 \
+	_fixdfdi _fixsfdi _fixunsdfdi _fixunssfdi _floatdisf \
+	_negdf2 _addsubdf3 _muldivdf3 _cmpdf2 _unorddf2 _fixdfsi _fixunsdfsi \
+	_truncdfsf2 _negsf2 _addsubsf3 _muldivsf3 _cmpsf2 _unordsf2 \
+	_fixsfsi _fixunssfsi
+
+# Inlcude the gcc personality routine
+LIB2ADDEH = $(srcdir)/unwind-c.c $(srcdir)/config/arm/pr-support.c
+LIB2ADDEHDEP = unwind-arm.h
+# Create a multilib for processors with VFP floating-point, and a
+# multilib for those without -- using the soft-float ABI in both
+# cases.  Symbian OS object should be compiled with interworking
+# enabled, so there are no separate thumb-mode libraries.
+MULTILIB_OPTIONS     = mfloat-abi=softfp
+MULTILIB_DIRNAMES    = softfp
+
+# There is no C library to link against on Symbian OS -- at least when 
+# building GCC.
+SHLIB_LC = 
+
+# Symbian OS provides its own startup code.
+EXTRA_MULTILIB_PARTS=
+
+--- /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-arm-elf ---
+LIB1ASMSRC = arm/lib1funcs.asm
+LIB1ASMFUNCS = _udivsi3 _divsi3 _umodsi3 _modsi3 _dvmd_tls _bb_init_func \
+	_call_via_rX _interwork_call_via_rX \
+	_lshrdi3 _ashrdi3 _ashldi3 \
+	_negdf2 _addsubdf3 _muldivdf3 _cmpdf2 _unorddf2 _fixdfsi _fixunsdfsi \
+	_truncdfsf2 _negsf2 _addsubsf3 _muldivsf3 _cmpsf2 _unordsf2 \
+	_fixsfsi _fixunssfsi _floatdidf _floatdisf
+
+MULTILIB_OPTIONS     = marm/mthumb
+MULTILIB_DIRNAMES    = arm thumb
+MULTILIB_EXCEPTIONS  = 
+MULTILIB_MATCHES     =
+
+# MULTILIB_OPTIONS    += mcpu=ep9312
+# MULTILIB_DIRNAMES   += ep9312
+# MULTILIB_EXCEPTIONS += *mthumb/*mcpu=ep9312*
+	
+# MULTILIB_OPTIONS     += mlittle-endian/mbig-endian
+# MULTILIB_DIRNAMES    += le be
+# MULTILIB_MATCHES     += mbig-endian=mbe mlittle-endian=mle
+# 
+# MULTILIB_OPTIONS    += mhard-float/msoft-float
+# MULTILIB_DIRNAMES   += fpu soft
+# MULTILIB_EXCEPTIONS += *mthumb/*mhard-float*
+# 
+# MULTILIB_OPTIONS    += mno-thumb-interwork/mthumb-interwork
+# MULTILIB_DIRNAMES   += normal interwork
+# 
+# MULTILIB_OPTIONS    += fno-leading-underscore/fleading-underscore
+# MULTILIB_DIRNAMES   += elf under
+# 
+# MULTILIB_OPTIONS    += mcpu=arm7
+# MULTILIB_DIRNAMES   += nofmult
+# MULTILIB_EXCEPTIONS += *mthumb*/*mcpu=arm7*
+# # Note: the multilib_exceptions matches both -mthumb and
+# # -mthumb-interwork
+# #
+# # We have to match all the arm cpu variants which do not have the
+# # multiply instruction and treat them as if the user had specified
+# # -mcpu=arm7.  Note that in the following the ? is interpreted as
+# # an = for the purposes of matching command line options.
+# # FIXME: There ought to be a better way to do this.
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm7d
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm7di
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm70
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm700
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm700i
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm710
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm710c
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm7100
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm7500
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm7500fe
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm6
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm60
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm600
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm610
+# MULTILIB_MATCHES    += mcpu?arm7=mcpu?arm620
+
+EXTRA_MULTILIB_PARTS = crtbegin.o crtend.o crti.o crtn.o
+
+# If EXTRA_MULTILIB_PARTS is not defined above then define EXTRA_PARTS here
+# EXTRA_PARTS = crtbegin.o crtend.o crti.o crtn.o
+
+LIBGCC = stmp-multilib
+INSTALL_LIBGCC = install-multilib
+
+# Currently there is a bug somewhere in GCC's alias analysis
+# or scheduling code that is breaking _fpmul_parts in fp-bit.c.
+# Disabling function inlining is a workaround for this problem.
+TARGET_LIBGCC2_CFLAGS = -Dinhibit_libc -fno-inline
+
+# Assemble startup files.
+$(T)crti.o: $(srcdir)/config/arm/crti.asm $(GCC_PASSES)
+	$(GCC_FOR_TARGET) $(GCC_CFLAGS) $(MULTILIB_CFLAGS) $(INCLUDES) \
+	-c -o $(T)crti.o -x assembler-with-cpp $(srcdir)/config/arm/crti.asm
+
+$(T)crtn.o: $(srcdir)/config/arm/crtn.asm $(GCC_PASSES)
+	$(GCC_FOR_TARGET) $(GCC_CFLAGS) $(MULTILIB_CFLAGS) $(INCLUDES) \
+	-c -o $(T)crtn.o -x assembler-with-cpp $(srcdir)/config/arm/crtn.asm
+
+
+--- /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/t-arm ---
+# Rules common to all arm targets
+
+MD_INCLUDES= 	$(srcdir)/config/arm/arm-tune.md \
+		$(srcdir)/config/arm/arm-generic.md \
+		$(srcdir)/config/arm/arm1026ejs.md \
+		$(srcdir)/config/arm/arm1136jfs.md \
+		$(srcdir)/config/arm/arm926ejs.md \
+		$(srcdir)/config/arm/cirrus.md \
+		$(srcdir)/config/arm/fpa.md \
+		$(srcdir)/config/arm/iwmmxt.md \
+		$(srcdir)/config/arm/vfp.md
+
+s-config s-conditions s-flags s-codes s-constants s-emit s-recog \
+	s-opinit s-extract s-peep s-attr s-attrtab s-output: $(MD_INCLUDES)
+
+$(srcdir)/config/arm/arm-tune.md: $(srcdir)/config/arm/gentune.sh \
+	$(srcdir)/config/arm/arm-cores.def
+	$(SHELL) $(srcdir)/config/arm/gentune.sh \
+		$(srcdir)/config/arm/arm-cores.def > \
+		$(srcdir)/config/arm/arm-tune.md
+
+--- /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/gcc/config/arm/symbian.h ---
+/* Configuration file for Symbian OS on ARM processors.
+   Copyright (C) 2004
+   Free Software Foundation, Inc.
+   Contributed by CodeSourcery, LLC   
+
+   This file is part of GCC.
+
+   GCC is free software; you can redistribute it and/or modify it
+   under the terms of the GNU General Public License as published
+   by the Free Software Foundation; either version 2, or (at your
+   option) any later version.
+
+   GCC is distributed in the hope that it will be useful, but WITHOUT
+   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+   or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+   License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with GCC; see the file COPYING.  If not, write to
+   the Free Software Foundation, 59 Temple Place - Suite 330,
+   Boston, MA 02111-1307, USA.  */
+
+/* Do not expand builtin functions (unless explicitly prefixed with
+   "__builtin").  Symbian OS code relies on properties of the standard
+   library that go beyond those guaranteed by the ANSI/ISO standard.
+   For example, "memcpy" works even with overlapping memory, like
+   "memmove".  We cannot simply set flag_no_builtin in arm.c because
+   (a) flag_no_builtin is not declared in language-independent code,
+   and (b) that would prevent users from explicitly overriding the
+   default with -fbuiltin, which may sometimes be useful.
+
+   Make all symbols hidden by default.  Symbian OS expects that all
+   exported symbols will be explicitly marked with
+   "__declspec(dllexport)".  */
+#define CC1_SPEC						\
+  "%{!fbuiltin:%{!fno-builtin:-fno-builtin}} "			\
+  "%{!fvisibility=*:-fvisibility=hidden} "			\
+  "%{!fshort-enums:%{!fno-short-enums:-fno-short-enums}} "	\
+  "%{!fshort-wchar:%{!fno-short-wchar:-fshort-wchar}} "
+#define CC1PLUS_SPEC CC1_SPEC
+
+/* Symbian OS does not use crt*.o, unlike the generic unknown-elf
+   configuration.  */
+#undef STARTFILE_SPEC
+#define STARTFILE_SPEC ""
+
+#undef ENDFILE_SPEC
+#define ENDFILE_SPEC ""
+
+/* Do not link with any libraries by default.  On Symbian OS, the user
+   must supply all required libraries on the command line.  */
+#undef LIB_SPEC
+#define LIB_SPEC ""
+
+/* Support the "dllimport" attribute.  */
+#define TARGET_DLLIMPORT_DECL_ATTRIBUTES 1
+
+/* Symbian OS assumes ARM V5 or above.  Since -march=armv5 is
+   equivalent to making the ARM 10TDMI core the default, we can set
+   SUBTARGET_CPU_DEFAULT and get an equivalent effect.  */
+#undef SUBTARGET_CPU_DEFAULT
+#define SUBTARGET_CPU_DEFAULT TARGET_CPU_arm10tdmi
+
+/* The assembler should assume VFP FPU format, and armv5t.  */
+#undef SUBTARGET_ASM_FLOAT_SPEC
+#define SUBTARGET_ASM_FLOAT_SPEC \
+  "%{!mfpu=*:-mfpu=vfp} %{!mcpu=*:%{!march=*:-march=armv5t}}"
+  
+/* SymbianOS provides the BPABI routines in a separate library.
+   Therefore, we do not need to define any of them in libgcc.  */
+#undef RENAME_LIBRARY
+#define RENAME_LIBRARY(GCC_NAME, AEABI_NAME) /* empty */
+
+/* Define the __symbian__ macro.  */
+#undef TARGET_OS_CPP_BUILTINS
+#define TARGET_OS_CPP_BUILTINS()		\
+  do						\
+    {						\
+      /* Include the default BPABI stuff.  */	\
+      TARGET_BPABI_CPP_BUILTINS ();		\
+      builtin_define ("__symbian__");		\
+    }						\
+  while (false)
+
+/* On SymbianOS, these sections are not writable, so we use "a",
+   rather than "aw", for the section attributes.  */
+#undef ARM_EABI_CTORS_SECTION_OP
+#define ARM_EABI_CTORS_SECTION_OP \
+  "\t.section\t.init_array,\"a\",%init_array"
+#undef ARM_EABI_DTORS_SECTION_OP
+#define ARM_EABI_DTORS_SECTION_OP \
+  "\t.section\t.fini_array,\"a\",%fini_array"
+
+/* SymbianOS cannot merge entities with vague linkage at runtime.  */
+#define TARGET_ARM_DYNAMIC_VAGUE_LINKAGE_P false
+
+=== 8. CONFIGURAZIONE BUILD INSTALLATA ===
+Reading specs from /data/data/com.termux/files/home/csl-gcc/lib/gcc/arm-none-symbianelf/3.4.3/specs
+Configured with: /data/data/com.termux/files/home/toolchain-src/csl-build/gcc-csl-arm/configure --build=aarch64-unknown-linux-android --host=aarch64-unknown-linux-android --target=arm-none-symbianelf --prefix=/data/data/com.termux/files/home/csl-gcc --enable-languages=c,c++ --disable-nls --disable-shared --disable-threads --disable-libmudflap --with-gnu-as --with-gnu-ld --with-as=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-as --with-ld=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-ld
+Thread model: single
+gcc version 3.4.3 (release) (CodeSourcery ARM Q1C 2005)
+
+--- GCC target options ---
+arm-none-symbianelf-gcc: no input files
+
+=== 9. RIEPILOGO PRESENZA SIMBOLI ===
+
+SYMBOL=__aeabi_uldivmod
+NOT_FOUND_IN_LIBGCC
+
+SYMBOL=__aeabi_ldivmod
+NOT_FOUND_IN_LIBGCC
+
+SYMBOL=__udivmoddi4
+NOT_FOUND_IN_LIBGCC
+
+SYMBOL=_udivdi3
+NOT_FOUND_IN_LIBGCC
+
+============================================================
+FINE AUDIT V12
+============================================================
