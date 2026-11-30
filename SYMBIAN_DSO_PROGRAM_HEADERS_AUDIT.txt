@@ -1,0 +1,1547 @@
+==================================================
+AUDIT DSO SYMBIAN - PROGRAM HEADERS E DYNAMIC
+Mon Nov 30 03:58:23 CET 2026
+==================================================
+SDK=/data/data/com.termux/files/home/symbian-sdks/S60_30
+LIB=/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib
+READELF=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf
+OBJDUMP=/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-objdump
+
+===== VERIFICA AMBIENTE =====
+Linux localhost 4.19.157-perf+ #1 SMP PREEMPT Fri Feb 27 17:21:33 CST 2026 aarch64 Android
+-rwxr-xr-x. 1 u0_a747 u0_a747 665392 Nov 28 00:27 /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf
+GNU readelf 2.15.96 20050323
+Copyright 2005 Free Software Foundation, Inc.
+-rwxr-xr-x. 1 u0_a747 u0_a747 3668904 Nov 28 00:27 /data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-objdump
+GNU objdump 2.15.96 20050323
+Copyright 2005 Free Software Foundation, Inc.
+
+
+==================================================
+DSO: apparc{000a0000}.dso
+==================================================
+-rw-------. 1 10747 10747 23184 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apparc{000a0000}.dso
+8b40fd9d25a681cda544bfdee87c2def0788d4b7ea74051de3e932d105a50826  /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apparc{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apparc{000a0000}.dso: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, stripped
+
+--- ELF HEADER ---
+readelf: Warning: Virtual address 0x10f8 not located in any PT_LOAD segment.
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          23120 (bytes into file)
+  Start of section headers:          52 (bytes into file)
+  Flags:                             0x4000004, Version4 EABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+--- PROGRAM HEADERS (-l) ---
+readelf: Warning: Virtual address 0x10f8 not located in any PT_LOAD segment.
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 2 program headers, starting at offset 23120
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x00019c 0x00000000 0x00000000 0x00538 0x00538   E 0x4
+  DYNAMIC        0x0006d4 0x00000000 0x00000000 0x00050 0x00000 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     ER_RO 
+   01     .dynamic 
+
+--- DYNAMIC SECTION (-d) ---
+readelf: Warning: Virtual address 0x10f8 not located in any PT_LOAD segment.
+
+Dynamic section at offset 0x6d4 contains 10 entries:
+  Tag        Type                         Name/Value
+ 0x0000000e (SONAME)                     Library soname: [APPARC{000a0000}.dso]
+ 0x00000006 (SYMTAB)                     0x452c
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000005 (STRTAB)                     0x10f8
+ 0x0000000a (STRSZ)                      13364 (bytes)
+ 0x6ffffff0 (VERSYM)                     0xe5c
+ 0x6ffffffc (VERDEF)                     0xe24
+ 0x6ffffffd (VERDEFNUM)                  2
+ 0x00000004 (HASH)                       0x724
+ 0x00000000 (NULL)                       0x0
+
+--- DYNAMIC SYMBOLS: PRIME 25 ---
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf: unrecognized option `--dyn-syms'
+Usage: readelf <option(s)> elf-file(s)
+ Display information about the contents of ELF format files
+ Options are:
+  -a --all               Equivalent to: -h -l -S -s -r -d -V -A -I
+  -h --file-header       Display the ELF file header
+  -l --program-headers   Display the program headers
+     --segments          An alias for --program-headers
+  -S --section-headers   Display the sections' header
+     --sections          An alias for --section-headers
+  -g --section-groups    Display the section groups
+  -e --headers           Equivalent to: -h -l -S
+  -s --syms              Display the symbol table
+      --symbols          An alias for --syms
+  -n --notes             Display the core notes (if present)
+  -r --relocs            Display the relocations (if present)
+  -u --unwind            Display the unwind info (if present)
+  -d --dynamic           Display the dynamic section (if present)
+  -V --version-info      Display the version sections (if present)
+  -A --arch-specific     Display architecture specific information (if any).
+  -D --use-dynamic       Use the dynamic section info when displaying symbols
+  -x --hex-dump=<number> Dump the contents of section <number>
+  -w[liaprmfFsoR] or
+  --debug-dump[=line,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=str,=loc,=Ranges]
+                         Display the contents of DWARF2 debug sections
+  -I --histogram         Display histogram of bucket list lengths
+  -W --wide              Allow output width to exceed 80 characters
+  -H --help              Display this information
+  -v --version           Display the version number of readelf
+Report bugs to <URL:http://www.sourceware.org/bugzilla/>
+
+--- RELOCATIONS ---
+readelf: Warning: Virtual address 0x10f8 not located in any PT_LOAD segment.
+
+There are no relocations in this file.
+
+--- OBJDUMP PRIVATE HEADERS (-p) ---
+
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apparc{000a0000}.dso:     file format elf32-littlearm-symbian
+
+Program Header:
+    LOAD off    0x0000019c vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000538 memsz 0x00000538 flags --x 80000000
+ DYNAMIC off    0x000006d4 vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000050 memsz 0x00000000 flags r--
+
+Dynamic Section:
+  SONAME      APPARC{000a0000}.dso
+  SYMTAB      0x452c
+  SYMENT      0x10
+  STRTAB      0x10f8
+  STRSZ       0x3434
+  VERSYM      0xe5c
+  VERDEF      0xe24
+  VERDEFNUM   0x2
+  HASH        0x724
+
+Version definitions:
+1 0x01 0x0510662f APPARC{000a0000}.dso
+2 0x00 0x001a048c APPARC{000a0000}[10003a3d].DLL
+private flags = 4000004: [Version4 EABI]<Unrecognised flag bits set>
+
+
+==================================================
+DSO: cone{000a0000}.dso
+==================================================
+-rw-------. 1 10747 10747 48972 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cone{000a0000}.dso
+d0df1868129789a3c9ef94c676defe80f974568b18f57438db088d04d4bda415  /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cone{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cone{000a0000}.dso: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, stripped
+
+--- ELF HEADER ---
+readelf: Warning: Virtual address 0x21c8 not located in any PT_LOAD segment.
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          48908 (bytes into file)
+  Start of section headers:          52 (bytes into file)
+  Flags:                             0x4000004, Version4 EABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+--- PROGRAM HEADERS (-l) ---
+readelf: Warning: Virtual address 0x21c8 not located in any PT_LOAD segment.
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 2 program headers, starting at offset 48908
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x00019c 0x00000000 0x00000000 0x00b28 0x00b28   E 0x4
+  DYNAMIC        0x000cc4 0x00000000 0x00000000 0x00050 0x00000 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     ER_RO 
+   01     .dynamic 
+
+--- DYNAMIC SECTION (-d) ---
+readelf: Warning: Virtual address 0x21c8 not located in any PT_LOAD segment.
+
+Dynamic section at offset 0xcc4 contains 10 entries:
+  Tag        Type                         Name/Value
+ 0x0000000e (SONAME)                     Library soname: [CONE{000a0000}.dso]
+ 0x00000006 (SYMTAB)                     0x9228
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000005 (STRTAB)                     0x21c8
+ 0x0000000a (STRSZ)                      28768 (bytes)
+ 0x6ffffff0 (VERSYM)                     0x1c34
+ 0x6ffffffc (VERDEF)                     0x1bfc
+ 0x6ffffffd (VERDEFNUM)                  2
+ 0x00000004 (HASH)                       0xd14
+ 0x00000000 (NULL)                       0x0
+
+--- DYNAMIC SYMBOLS: PRIME 25 ---
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf: unrecognized option `--dyn-syms'
+Usage: readelf <option(s)> elf-file(s)
+ Display information about the contents of ELF format files
+ Options are:
+  -a --all               Equivalent to: -h -l -S -s -r -d -V -A -I
+  -h --file-header       Display the ELF file header
+  -l --program-headers   Display the program headers
+     --segments          An alias for --program-headers
+  -S --section-headers   Display the sections' header
+     --sections          An alias for --section-headers
+  -g --section-groups    Display the section groups
+  -e --headers           Equivalent to: -h -l -S
+  -s --syms              Display the symbol table
+      --symbols          An alias for --syms
+  -n --notes             Display the core notes (if present)
+  -r --relocs            Display the relocations (if present)
+  -u --unwind            Display the unwind info (if present)
+  -d --dynamic           Display the dynamic section (if present)
+  -V --version-info      Display the version sections (if present)
+  -A --arch-specific     Display architecture specific information (if any).
+  -D --use-dynamic       Use the dynamic section info when displaying symbols
+  -x --hex-dump=<number> Dump the contents of section <number>
+  -w[liaprmfFsoR] or
+  --debug-dump[=line,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=str,=loc,=Ranges]
+                         Display the contents of DWARF2 debug sections
+  -I --histogram         Display histogram of bucket list lengths
+  -W --wide              Allow output width to exceed 80 characters
+  -H --help              Display this information
+  -v --version           Display the version number of readelf
+Report bugs to <URL:http://www.sourceware.org/bugzilla/>
+
+--- RELOCATIONS ---
+readelf: Warning: Virtual address 0x21c8 not located in any PT_LOAD segment.
+
+There are no relocations in this file.
+
+--- OBJDUMP PRIVATE HEADERS (-p) ---
+
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cone{000a0000}.dso:     file format elf32-littlearm-symbian
+
+Program Header:
+    LOAD off    0x0000019c vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000b28 memsz 0x00000b28 flags --x 80000000
+ DYNAMIC off    0x00000cc4 vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000050 memsz 0x00000000 flags r--
+
+Dynamic Section:
+  SONAME      CONE{000a0000}.dso
+  SYMTAB      0x9228
+  SYMENT      0x10
+  STRTAB      0x21c8
+  STRSZ       0x7060
+  VERSYM      0x1c34
+  VERDEF      0x1bfc
+  VERDEFNUM   0x2
+  HASH        0xd14
+
+Version definitions:
+1 0x01 0x04ce244f CONE{000a0000}.dso
+2 0x00 0x0c89c2cc CONE{000a0000}[10003a41].DLL
+private flags = 4000004: [Version4 EABI]<Unrecognised flag bits set>
+
+
+==================================================
+DSO: commonengine{000a0000}.dso
+==================================================
+-rw-------. 1 10747 10747 6300 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commonengine{000a0000}.dso
+1334efc554d7c3b4c9d3b0f1fb23ac9ab78606170acfd7d64dbc914e796516a5  /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commonengine{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commonengine{000a0000}.dso: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, stripped
+
+--- ELF HEADER ---
+readelf: Warning: Virtual address 0x5d0 not located in any PT_LOAD segment.
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          6236 (bytes into file)
+  Start of section headers:          52 (bytes into file)
+  Flags:                             0x4000004, Version4 EABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+--- PROGRAM HEADERS (-l) ---
+readelf: Warning: Virtual address 0x5d0 not located in any PT_LOAD segment.
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 2 program headers, starting at offset 6236
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x00019c 0x00000000 0x00000000 0x00148 0x00148   E 0x4
+  DYNAMIC        0x0002e4 0x00000000 0x00000000 0x00050 0x00000 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     ER_RO 
+   01     .dynamic 
+
+--- DYNAMIC SECTION (-d) ---
+readelf: Warning: Virtual address 0x5d0 not located in any PT_LOAD segment.
+
+Dynamic section at offset 0x2e4 contains 10 entries:
+  Tag        Type                         Name/Value
+ 0x0000000e (SONAME)                     Library soname: [CommonEngine{000a0000}.dso]
+ 0x00000006 (SYMTAB)                     0x12f8
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000005 (STRTAB)                     0x5d0
+ 0x0000000a (STRSZ)                      3368 (bytes)
+ 0x6ffffff0 (VERSYM)                     0x52c
+ 0x6ffffffc (VERDEF)                     0x4f4
+ 0x6ffffffd (VERDEFNUM)                  2
+ 0x00000004 (HASH)                       0x334
+ 0x00000000 (NULL)                       0x0
+
+--- DYNAMIC SYMBOLS: PRIME 25 ---
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf: unrecognized option `--dyn-syms'
+Usage: readelf <option(s)> elf-file(s)
+ Display information about the contents of ELF format files
+ Options are:
+  -a --all               Equivalent to: -h -l -S -s -r -d -V -A -I
+  -h --file-header       Display the ELF file header
+  -l --program-headers   Display the program headers
+     --segments          An alias for --program-headers
+  -S --section-headers   Display the sections' header
+     --sections          An alias for --section-headers
+  -g --section-groups    Display the section groups
+  -e --headers           Equivalent to: -h -l -S
+  -s --syms              Display the symbol table
+      --symbols          An alias for --syms
+  -n --notes             Display the core notes (if present)
+  -r --relocs            Display the relocations (if present)
+  -u --unwind            Display the unwind info (if present)
+  -d --dynamic           Display the dynamic section (if present)
+  -V --version-info      Display the version sections (if present)
+  -A --arch-specific     Display architecture specific information (if any).
+  -D --use-dynamic       Use the dynamic section info when displaying symbols
+  -x --hex-dump=<number> Dump the contents of section <number>
+  -w[liaprmfFsoR] or
+  --debug-dump[=line,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=str,=loc,=Ranges]
+                         Display the contents of DWARF2 debug sections
+  -I --histogram         Display histogram of bucket list lengths
+  -W --wide              Allow output width to exceed 80 characters
+  -H --help              Display this information
+  -v --version           Display the version number of readelf
+Report bugs to <URL:http://www.sourceware.org/bugzilla/>
+
+--- RELOCATIONS ---
+readelf: Warning: Virtual address 0x5d0 not located in any PT_LOAD segment.
+
+There are no relocations in this file.
+
+--- OBJDUMP PRIVATE HEADERS (-p) ---
+
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commonengine{000a0000}.dso:     file format elf32-littlearm-symbian
+
+Program Header:
+    LOAD off    0x0000019c vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000148 memsz 0x00000148 flags --x 80000000
+ DYNAMIC off    0x000002e4 vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000050 memsz 0x00000000 flags r--
+
+Dynamic Section:
+  SONAME      CommonEngine{000a0000}.dso
+  SYMTAB      0x12f8
+  SYMENT      0x10
+  STRTAB      0x5d0
+  STRSZ       0xd28
+  VERSYM      0x52c
+  VERDEF      0x4f4
+  VERDEFNUM   0x2
+  HASH        0x334
+
+Version definitions:
+1 0x01 0x02d6226f CommonEngine{000a0000}.dso
+2 0x00 0x016f9b4c CommonEngine{000a0000}[100058fe].dll
+private flags = 4000004: [Version4 EABI]<Unrecognised flag bits set>
+
+
+==================================================
+DSO: avkon{000a0000}.dso
+==================================================
+-rw-------. 1 10747 10747 314176 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/avkon{000a0000}.dso
+17d618ce07b933f16c676a49d50e5b24661e3b744f90b0dc94458e5c23b2d7a6  /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/avkon{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/avkon{000a0000}.dso: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, stripped
+
+--- ELF HEADER ---
+readelf: Warning: Virtual address 0xbb4c not located in any PT_LOAD segment.
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          314112 (bytes into file)
+  Start of section headers:          52 (bytes into file)
+  Flags:                             0x4000004, Version4 EABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+--- PROGRAM HEADERS (-l) ---
+readelf: Warning: Virtual address 0xbb4c not located in any PT_LOAD segment.
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 2 program headers, starting at offset 314112
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x00019c 0x00000000 0x00000000 0x04154 0x04154   E 0x4
+  DYNAMIC        0x0042f0 0x00000000 0x00000000 0x00050 0x00000 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     ER_RO 
+   01     .dynamic 
+
+--- DYNAMIC SECTION (-d) ---
+readelf: Warning: Virtual address 0xbb4c not located in any PT_LOAD segment.
+
+Dynamic section at offset 0x42f0 contains 10 entries:
+  Tag        Type                         Name/Value
+ 0x0000000e (SONAME)                     Library soname: [avkon{000a0000}.dso]
+ 0x00000006 (SYMTAB)                     0x3c56c
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000005 (STRTAB)                     0xbb4c
+ 0x0000000a (STRSZ)                      199200 (bytes)
+ 0x6ffffff0 (VERSYM)                     0x9aa0
+ 0x6ffffffc (VERDEF)                     0x9a68
+ 0x6ffffffd (VERDEFNUM)                  2
+ 0x00000004 (HASH)                       0x4340
+ 0x00000000 (NULL)                       0x0
+
+--- DYNAMIC SYMBOLS: PRIME 25 ---
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf: unrecognized option `--dyn-syms'
+Usage: readelf <option(s)> elf-file(s)
+ Display information about the contents of ELF format files
+ Options are:
+  -a --all               Equivalent to: -h -l -S -s -r -d -V -A -I
+  -h --file-header       Display the ELF file header
+  -l --program-headers   Display the program headers
+     --segments          An alias for --program-headers
+  -S --section-headers   Display the sections' header
+     --sections          An alias for --section-headers
+  -g --section-groups    Display the section groups
+  -e --headers           Equivalent to: -h -l -S
+  -s --syms              Display the symbol table
+      --symbols          An alias for --syms
+  -n --notes             Display the core notes (if present)
+  -r --relocs            Display the relocations (if present)
+  -u --unwind            Display the unwind info (if present)
+  -d --dynamic           Display the dynamic section (if present)
+  -V --version-info      Display the version sections (if present)
+  -A --arch-specific     Display architecture specific information (if any).
+  -D --use-dynamic       Use the dynamic section info when displaying symbols
+  -x --hex-dump=<number> Dump the contents of section <number>
+  -w[liaprmfFsoR] or
+  --debug-dump[=line,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=str,=loc,=Ranges]
+                         Display the contents of DWARF2 debug sections
+  -I --histogram         Display histogram of bucket list lengths
+  -W --wide              Allow output width to exceed 80 characters
+  -H --help              Display this information
+  -v --version           Display the version number of readelf
+Report bugs to <URL:http://www.sourceware.org/bugzilla/>
+
+--- RELOCATIONS ---
+readelf: Warning: Virtual address 0xbb4c not located in any PT_LOAD segment.
+
+There are no relocations in this file.
+
+--- OBJDUMP PRIVATE HEADERS (-p) ---
+
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/avkon{000a0000}.dso:     file format elf32-littlearm-symbian
+
+Program Header:
+    LOAD off    0x0000019c vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00004154 memsz 0x00004154 flags --x 80000000
+ DYNAMIC off    0x000042f0 vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000050 memsz 0x00000000 flags r--
+
+Dynamic Section:
+  SONAME      avkon{000a0000}.dso
+  SYMTAB      0x3c56c
+  SYMENT      0x10
+  STRTAB      0xbb4c
+  STRSZ       0x30a20
+  VERSYM      0x9aa0
+  VERDEF      0x9a68
+  VERDEFNUM   0x2
+  HASH        0x4340
+
+Version definitions:
+1 0x01 0x089c6d2f avkon{000a0000}.dso
+2 0x00 0x0435d52c avkon{000a0000}[100056c6].dll
+private flags = 4000004: [Version4 EABI]<Unrecognised flag bits set>
+
+
+==================================================
+DSO: drtaeabi{000a0000}.dso
+==================================================
+-rw-------. 1 10747 10747 11600 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drtaeabi{000a0000}.dso
+95e0cf153daecc45c56c43c548d891bc60ca8bc35d909d0eeb2f07f2381016cc  /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drtaeabi{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drtaeabi{000a0000}.dso: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, stripped
+
+--- ELF HEADER ---
+readelf: Warning: Virtual address 0xc00 not located in any PT_LOAD segment.
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          11536 (bytes into file)
+  Start of section headers:          52 (bytes into file)
+  Flags:                             0x4000004, Version4 EABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+--- PROGRAM HEADERS (-l) ---
+readelf: Warning: Virtual address 0xc00 not located in any PT_LOAD segment.
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 2 program headers, starting at offset 11536
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x00019c 0x00000000 0x00000000 0x00378 0x00378   E 0x4
+  DYNAMIC        0x000514 0x00000000 0x00000000 0x00050 0x00000 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     ER_RO 
+   01     .dynamic 
+
+--- DYNAMIC SECTION (-d) ---
+readelf: Warning: Virtual address 0xc00 not located in any PT_LOAD segment.
+
+Dynamic section at offset 0x514 contains 10 entries:
+  Tag        Type                         Name/Value
+ 0x0000000e (SONAME)                     Library soname: [drtaeabi{000a0000}.dso]
+ 0x00000006 (SYMTAB)                     0x1eec
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000005 (STRTAB)                     0xc00
+ 0x0000000a (STRSZ)                      4844 (bytes)
+ 0x6ffffff0 (VERSYM)                     0xa44
+ 0x6ffffffc (VERDEF)                     0xa0c
+ 0x6ffffffd (VERDEFNUM)                  2
+ 0x00000004 (HASH)                       0x564
+ 0x00000000 (NULL)                       0x0
+
+--- DYNAMIC SYMBOLS: PRIME 25 ---
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf: unrecognized option `--dyn-syms'
+Usage: readelf <option(s)> elf-file(s)
+ Display information about the contents of ELF format files
+ Options are:
+  -a --all               Equivalent to: -h -l -S -s -r -d -V -A -I
+  -h --file-header       Display the ELF file header
+  -l --program-headers   Display the program headers
+     --segments          An alias for --program-headers
+  -S --section-headers   Display the sections' header
+     --sections          An alias for --section-headers
+  -g --section-groups    Display the section groups
+  -e --headers           Equivalent to: -h -l -S
+  -s --syms              Display the symbol table
+      --symbols          An alias for --syms
+  -n --notes             Display the core notes (if present)
+  -r --relocs            Display the relocations (if present)
+  -u --unwind            Display the unwind info (if present)
+  -d --dynamic           Display the dynamic section (if present)
+  -V --version-info      Display the version sections (if present)
+  -A --arch-specific     Display architecture specific information (if any).
+  -D --use-dynamic       Use the dynamic section info when displaying symbols
+  -x --hex-dump=<number> Dump the contents of section <number>
+  -w[liaprmfFsoR] or
+  --debug-dump[=line,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=str,=loc,=Ranges]
+                         Display the contents of DWARF2 debug sections
+  -I --histogram         Display histogram of bucket list lengths
+  -W --wide              Allow output width to exceed 80 characters
+  -H --help              Display this information
+  -v --version           Display the version number of readelf
+Report bugs to <URL:http://www.sourceware.org/bugzilla/>
+
+--- RELOCATIONS ---
+readelf: Warning: Virtual address 0xc00 not located in any PT_LOAD segment.
+
+There are no relocations in this file.
+
+--- OBJDUMP PRIVATE HEADERS (-p) ---
+
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drtaeabi{000a0000}.dso:     file format elf32-littlearm-symbian
+
+Program Header:
+    LOAD off    0x0000019c vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000378 memsz 0x00000378 flags --x 80000000
+ DYNAMIC off    0x00000514 vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000050 memsz 0x00000000 flags r--
+
+Dynamic Section:
+  SONAME      drtaeabi{000a0000}.dso
+  SYMTAB      0x1eec
+  SYMENT      0x10
+  STRTAB      0xc00
+  STRSZ       0x12ec
+  VERSYM      0xa44
+  VERDEF      0xa0c
+  VERDEFNUM   0x2
+  HASH        0x564
+
+Version definitions:
+1 0x01 0x07f941ef drtaeabi{000a0000}.dso
+2 0x00 0x07f9415c drtaeabi{000a0000}.dll
+private flags = 4000004: [Version4 EABI]<Unrecognised flag bits set>
+
+
+==================================================
+DSO: efsrv{000a0000}.dso
+==================================================
+-rw-------. 1 10747 10747 20064 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/efsrv{000a0000}.dso
+d3c955b9aa0ebebb77e376ef0e5753e4a68dcaf88e6aab0f5a53d7dbe035c9d9  /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/efsrv{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/efsrv{000a0000}.dso: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, stripped
+
+--- ELF HEADER ---
+readelf: Warning: Virtual address 0x10ec not located in any PT_LOAD segment.
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          20000 (bytes into file)
+  Start of section headers:          52 (bytes into file)
+  Flags:                             0x4000004, Version4 EABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+--- PROGRAM HEADERS (-l) ---
+readelf: Warning: Virtual address 0x10ec not located in any PT_LOAD segment.
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 2 program headers, starting at offset 20000
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x00019c 0x00000000 0x00000000 0x00534 0x00534   E 0x4
+  DYNAMIC        0x0006d0 0x00000000 0x00000000 0x00050 0x00000 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     ER_RO 
+   01     .dynamic 
+
+--- DYNAMIC SECTION (-d) ---
+readelf: Warning: Virtual address 0x10ec not located in any PT_LOAD segment.
+
+Dynamic section at offset 0x6d0 contains 10 entries:
+  Tag        Type                         Name/Value
+ 0x0000000e (SONAME)                     Library soname: [efsrv{000a0000}.dso]
+ 0x00000006 (SYMTAB)                     0x390c
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000005 (STRTAB)                     0x10ec
+ 0x0000000a (STRSZ)                      10272 (bytes)
+ 0x6ffffff0 (VERSYM)                     0xe50
+ 0x6ffffffc (VERDEF)                     0xe18
+ 0x6ffffffd (VERDEFNUM)                  2
+ 0x00000004 (HASH)                       0x720
+ 0x00000000 (NULL)                       0x0
+
+--- DYNAMIC SYMBOLS: PRIME 25 ---
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf: unrecognized option `--dyn-syms'
+Usage: readelf <option(s)> elf-file(s)
+ Display information about the contents of ELF format files
+ Options are:
+  -a --all               Equivalent to: -h -l -S -s -r -d -V -A -I
+  -h --file-header       Display the ELF file header
+  -l --program-headers   Display the program headers
+     --segments          An alias for --program-headers
+  -S --section-headers   Display the sections' header
+     --sections          An alias for --section-headers
+  -g --section-groups    Display the section groups
+  -e --headers           Equivalent to: -h -l -S
+  -s --syms              Display the symbol table
+      --symbols          An alias for --syms
+  -n --notes             Display the core notes (if present)
+  -r --relocs            Display the relocations (if present)
+  -u --unwind            Display the unwind info (if present)
+  -d --dynamic           Display the dynamic section (if present)
+  -V --version-info      Display the version sections (if present)
+  -A --arch-specific     Display architecture specific information (if any).
+  -D --use-dynamic       Use the dynamic section info when displaying symbols
+  -x --hex-dump=<number> Dump the contents of section <number>
+  -w[liaprmfFsoR] or
+  --debug-dump[=line,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=str,=loc,=Ranges]
+                         Display the contents of DWARF2 debug sections
+  -I --histogram         Display histogram of bucket list lengths
+  -W --wide              Allow output width to exceed 80 characters
+  -H --help              Display this information
+  -v --version           Display the version number of readelf
+Report bugs to <URL:http://www.sourceware.org/bugzilla/>
+
+--- RELOCATIONS ---
+readelf: Warning: Virtual address 0x10ec not located in any PT_LOAD segment.
+
+There are no relocations in this file.
+
+--- OBJDUMP PRIVATE HEADERS (-p) ---
+
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/efsrv{000a0000}.dso:     file format elf32-littlearm-symbian
+
+Program Header:
+    LOAD off    0x0000019c vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000534 memsz 0x00000534 flags --x 80000000
+ DYNAMIC off    0x000006d0 vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000050 memsz 0x00000000 flags r--
+
+Dynamic Section:
+  SONAME      efsrv{000a0000}.dso
+  SYMTAB      0x390c
+  SYMENT      0x10
+  STRTAB      0x10ec
+  STRSZ       0x2820
+  VERSYM      0xe50
+  VERDEF      0xe18
+  VERDEFNUM   0x2
+  HASH        0x720
+
+Version definitions:
+1 0x01 0x0b94952f efsrv{000a0000}.dso
+2 0x00 0x0218d3ec efsrv{000a0000}[100039e4].dll
+private flags = 4000004: [Version4 EABI]<Unrecognised flag bits set>
+
+
+==================================================
+DSO: eikcore{000a0000}.dso
+==================================================
+-rw-------. 1 10747 10747 39284 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikcore{000a0000}.dso
+4b1c188f0307b7385b40c4988e8a5a93cf0bd8cfe0685c90eae943f0bbd95827  /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikcore{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikcore{000a0000}.dso: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, stripped
+
+--- ELF HEADER ---
+readelf: Warning: Virtual address 0x1c30 not located in any PT_LOAD segment.
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          39220 (bytes into file)
+  Start of section headers:          52 (bytes into file)
+  Flags:                             0x4000004, Version4 EABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+--- PROGRAM HEADERS (-l) ---
+readelf: Warning: Virtual address 0x1c30 not located in any PT_LOAD segment.
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 2 program headers, starting at offset 39220
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x00019c 0x00000000 0x00000000 0x0092c 0x0092c   E 0x4
+  DYNAMIC        0x000ac8 0x00000000 0x00000000 0x00050 0x00000 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     ER_RO 
+   01     .dynamic 
+
+--- DYNAMIC SECTION (-d) ---
+readelf: Warning: Virtual address 0x1c30 not located in any PT_LOAD segment.
+
+Dynamic section at offset 0xac8 contains 10 entries:
+  Tag        Type                         Name/Value
+ 0x0000000e (SONAME)                     Library soname: [eikcore{000a0000}.dso]
+ 0x00000006 (SYMTAB)                     0x7440
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000005 (STRTAB)                     0x1c30
+ 0x0000000a (STRSZ)                      22544 (bytes)
+ 0x6ffffff0 (VERSYM)                     0x1798
+ 0x6ffffffc (VERDEF)                     0x1760
+ 0x6ffffffd (VERDEFNUM)                  2
+ 0x00000004 (HASH)                       0xb18
+ 0x00000000 (NULL)                       0x0
+
+--- DYNAMIC SYMBOLS: PRIME 25 ---
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf: unrecognized option `--dyn-syms'
+Usage: readelf <option(s)> elf-file(s)
+ Display information about the contents of ELF format files
+ Options are:
+  -a --all               Equivalent to: -h -l -S -s -r -d -V -A -I
+  -h --file-header       Display the ELF file header
+  -l --program-headers   Display the program headers
+     --segments          An alias for --program-headers
+  -S --section-headers   Display the sections' header
+     --sections          An alias for --section-headers
+  -g --section-groups    Display the section groups
+  -e --headers           Equivalent to: -h -l -S
+  -s --syms              Display the symbol table
+      --symbols          An alias for --syms
+  -n --notes             Display the core notes (if present)
+  -r --relocs            Display the relocations (if present)
+  -u --unwind            Display the unwind info (if present)
+  -d --dynamic           Display the dynamic section (if present)
+  -V --version-info      Display the version sections (if present)
+  -A --arch-specific     Display architecture specific information (if any).
+  -D --use-dynamic       Use the dynamic section info when displaying symbols
+  -x --hex-dump=<number> Dump the contents of section <number>
+  -w[liaprmfFsoR] or
+  --debug-dump[=line,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=str,=loc,=Ranges]
+                         Display the contents of DWARF2 debug sections
+  -I --histogram         Display histogram of bucket list lengths
+  -W --wide              Allow output width to exceed 80 characters
+  -H --help              Display this information
+  -v --version           Display the version number of readelf
+Report bugs to <URL:http://www.sourceware.org/bugzilla/>
+
+--- RELOCATIONS ---
+readelf: Warning: Virtual address 0x1c30 not located in any PT_LOAD segment.
+
+There are no relocations in this file.
+
+--- OBJDUMP PRIVATE HEADERS (-p) ---
+
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikcore{000a0000}.dso:     file format elf32-littlearm-symbian
+
+Program Header:
+    LOAD off    0x0000019c vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x0000092c memsz 0x0000092c flags --x 80000000
+ DYNAMIC off    0x00000ac8 vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000050 memsz 0x00000000 flags r--
+
+Dynamic Section:
+  SONAME      eikcore{000a0000}.dso
+  SYMTAB      0x7440
+  SYMENT      0x10
+  STRTAB      0x1c30
+  STRSZ       0x5810
+  VERSYM      0x1798
+  VERDEF      0x1760
+  VERDEFNUM   0x2
+  HASH        0xb18
+
+Version definitions:
+1 0x01 0x01f0e84f eikcore{000a0000}.dso
+2 0x00 0x0b9e90dc eikcore{000a0000}[10004892].dll
+private flags = 4000004: [Version4 EABI]<Unrecognised flag bits set>
+
+
+==================================================
+DSO: estor{000a0000}.dso
+==================================================
+-rw-------. 1 10747 10747 49312 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/estor{000a0000}.dso
+1ac94ab86d498df64bdde7d056f07404312d22e61e762fb66d0cf3f30678d56e  /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/estor{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/estor{000a0000}.dso: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, stripped
+
+--- ELF HEADER ---
+readelf: Warning: Virtual address 0x245c not located in any PT_LOAD segment.
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          49248 (bytes into file)
+  Start of section headers:          52 (bytes into file)
+  Flags:                             0x4000004, Version4 EABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+--- PROGRAM HEADERS (-l) ---
+readelf: Warning: Virtual address 0x245c not located in any PT_LOAD segment.
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 2 program headers, starting at offset 49248
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x00019c 0x00000000 0x00000000 0x00c10 0x00c10   E 0x4
+  DYNAMIC        0x000dac 0x00000000 0x00000000 0x00050 0x00000 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     ER_RO 
+   01     .dynamic 
+
+--- DYNAMIC SECTION (-d) ---
+readelf: Warning: Virtual address 0x245c not located in any PT_LOAD segment.
+
+Dynamic section at offset 0xdac contains 10 entries:
+  Tag        Type                         Name/Value
+ 0x0000000e (SONAME)                     Library soname: [estor{000a0000}.dso]
+ 0x00000006 (SYMTAB)                     0x8fdc
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000005 (STRTAB)                     0x245c
+ 0x0000000a (STRSZ)                      27520 (bytes)
+ 0x6ffffff0 (VERSYM)                     0x1e54
+ 0x6ffffffc (VERDEF)                     0x1e1c
+ 0x6ffffffd (VERDEFNUM)                  2
+ 0x00000004 (HASH)                       0xdfc
+ 0x00000000 (NULL)                       0x0
+
+--- DYNAMIC SYMBOLS: PRIME 25 ---
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf: unrecognized option `--dyn-syms'
+Usage: readelf <option(s)> elf-file(s)
+ Display information about the contents of ELF format files
+ Options are:
+  -a --all               Equivalent to: -h -l -S -s -r -d -V -A -I
+  -h --file-header       Display the ELF file header
+  -l --program-headers   Display the program headers
+     --segments          An alias for --program-headers
+  -S --section-headers   Display the sections' header
+     --sections          An alias for --section-headers
+  -g --section-groups    Display the section groups
+  -e --headers           Equivalent to: -h -l -S
+  -s --syms              Display the symbol table
+      --symbols          An alias for --syms
+  -n --notes             Display the core notes (if present)
+  -r --relocs            Display the relocations (if present)
+  -u --unwind            Display the unwind info (if present)
+  -d --dynamic           Display the dynamic section (if present)
+  -V --version-info      Display the version sections (if present)
+  -A --arch-specific     Display architecture specific information (if any).
+  -D --use-dynamic       Use the dynamic section info when displaying symbols
+  -x --hex-dump=<number> Dump the contents of section <number>
+  -w[liaprmfFsoR] or
+  --debug-dump[=line,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=str,=loc,=Ranges]
+                         Display the contents of DWARF2 debug sections
+  -I --histogram         Display histogram of bucket list lengths
+  -W --wide              Allow output width to exceed 80 characters
+  -H --help              Display this information
+  -v --version           Display the version number of readelf
+Report bugs to <URL:http://www.sourceware.org/bugzilla/>
+
+--- RELOCATIONS ---
+readelf: Warning: Virtual address 0x245c not located in any PT_LOAD segment.
+
+There are no relocations in this file.
+
+--- OBJDUMP PRIVATE HEADERS (-p) ---
+
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/estor{000a0000}.dso:     file format elf32-littlearm-symbian
+
+Program Header:
+    LOAD off    0x0000019c vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000c10 memsz 0x00000c10 flags --x 80000000
+ DYNAMIC off    0x00000dac vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000050 memsz 0x00000000 flags r--
+
+Dynamic Section:
+  SONAME      estor{000a0000}.dso
+  SYMTAB      0x8fdc
+  SYMENT      0x10
+  STRTAB      0x245c
+  STRSZ       0x6b80
+  VERSYM      0x1e54
+  VERDEF      0x1e1c
+  VERDEFNUM   0x2
+  HASH        0xdfc
+
+Version definitions:
+1 0x01 0x0ce3612f estor{000a0000}.dso
+2 0x00 0x08118dbc estor{000a0000}[10003b0d].dll
+private flags = 4000004: [Version4 EABI]<Unrecognised flag bits set>
+
+
+==================================================
+DSO: euser{000a0000}.dso
+==================================================
+-rw-------. 1 10747 10747 123656 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/euser{000a0000}.dso
+d42bc3e37d27266b6f5b90e2a7cffa8a2aeb39d3c4599ccf6ac770417629bb51  /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/euser{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/euser{000a0000}.dso: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, stripped
+
+--- ELF HEADER ---
+readelf: Warning: Virtual address 0x6250 not located in any PT_LOAD segment.
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          123592 (bytes into file)
+  Start of section headers:          52 (bytes into file)
+  Flags:                             0x4000004, Version4 EABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+--- PROGRAM HEADERS (-l) ---
+readelf: Warning: Virtual address 0x6250 not located in any PT_LOAD segment.
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 2 program headers, starting at offset 123592
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x00019c 0x00000000 0x00000000 0x021ec 0x021ec   E 0x4
+  DYNAMIC        0x002388 0x00000000 0x00000000 0x00050 0x00000 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     ER_RO 
+   01     .dynamic 
+
+--- DYNAMIC SECTION (-d) ---
+readelf: Warning: Virtual address 0x6250 not located in any PT_LOAD segment.
+
+Dynamic section at offset 0x2388 contains 10 entries:
+  Tag        Type                         Name/Value
+ 0x0000000e (SONAME)                     Library soname: [euser{000a0000}.dso]
+ 0x00000006 (SYMTAB)                     0x15ad4
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000005 (STRTAB)                     0x6250
+ 0x0000000a (STRSZ)                      63620 (bytes)
+ 0x6ffffff0 (VERSYM)                     0x5158
+ 0x6ffffffc (VERDEF)                     0x5120
+ 0x6ffffffd (VERDEFNUM)                  2
+ 0x00000004 (HASH)                       0x23d8
+ 0x00000000 (NULL)                       0x0
+
+--- DYNAMIC SYMBOLS: PRIME 25 ---
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf: unrecognized option `--dyn-syms'
+Usage: readelf <option(s)> elf-file(s)
+ Display information about the contents of ELF format files
+ Options are:
+  -a --all               Equivalent to: -h -l -S -s -r -d -V -A -I
+  -h --file-header       Display the ELF file header
+  -l --program-headers   Display the program headers
+     --segments          An alias for --program-headers
+  -S --section-headers   Display the sections' header
+     --sections          An alias for --section-headers
+  -g --section-groups    Display the section groups
+  -e --headers           Equivalent to: -h -l -S
+  -s --syms              Display the symbol table
+      --symbols          An alias for --syms
+  -n --notes             Display the core notes (if present)
+  -r --relocs            Display the relocations (if present)
+  -u --unwind            Display the unwind info (if present)
+  -d --dynamic           Display the dynamic section (if present)
+  -V --version-info      Display the version sections (if present)
+  -A --arch-specific     Display architecture specific information (if any).
+  -D --use-dynamic       Use the dynamic section info when displaying symbols
+  -x --hex-dump=<number> Dump the contents of section <number>
+  -w[liaprmfFsoR] or
+  --debug-dump[=line,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=str,=loc,=Ranges]
+                         Display the contents of DWARF2 debug sections
+  -I --histogram         Display histogram of bucket list lengths
+  -W --wide              Allow output width to exceed 80 characters
+  -H --help              Display this information
+  -v --version           Display the version number of readelf
+Report bugs to <URL:http://www.sourceware.org/bugzilla/>
+
+--- RELOCATIONS ---
+readelf: Warning: Virtual address 0x6250 not located in any PT_LOAD segment.
+
+There are no relocations in this file.
+
+--- OBJDUMP PRIVATE HEADERS (-p) ---
+
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/euser{000a0000}.dso:     file format elf32-littlearm-symbian
+
+Program Header:
+    LOAD off    0x0000019c vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x000021ec memsz 0x000021ec flags --x 80000000
+ DYNAMIC off    0x00002388 vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000050 memsz 0x00000000 flags r--
+
+Dynamic Section:
+  SONAME      euser{000a0000}.dso
+  SYMTAB      0x15ad4
+  SYMENT      0x10
+  STRTAB      0x6250
+  STRSZ       0xf884
+  VERSYM      0x5158
+  VERDEF      0x5120
+  VERDEFNUM   0x2
+  HASH        0x23d8
+
+Version definitions:
+1 0x01 0x0c81c12f euser{000a0000}.dso
+2 0x00 0x0621e2bc euser{000a0000}[100039e5].dll
+private flags = 4000004: [Version4 EABI]<Unrecognised flag bits set>
+
+
+==================================================
+DSO: scppnwdl{000a0000}.dso
+==================================================
+-rw-------. 1 10747 10747 1128 Nov 29 04:10 /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/scppnwdl{000a0000}.dso
+e47c7658cd77a931120470df1b8db4a1eb25da810bb1c8157f5ec48191f99d88  /data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/scppnwdl{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/scppnwdl{000a0000}.dso: ELF 32-bit LSB shared object, ARM, EABI4 version 1 (SYSV), dynamically linked, stripped
+
+--- ELF HEADER ---
+readelf: Warning: Virtual address 0x2a0 not located in any PT_LOAD segment.
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          1064 (bytes into file)
+  Start of section headers:          52 (bytes into file)
+  Flags:                             0x4000004, Version4 EABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+--- PROGRAM HEADERS (-l) ---
+readelf: Warning: Virtual address 0x2a0 not located in any PT_LOAD segment.
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 2 program headers, starting at offset 1064
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x00019c 0x00000000 0x00000000 0x00028 0x00028   E 0x4
+  DYNAMIC        0x0001c4 0x00000000 0x00000000 0x00050 0x00000 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     ER_RO 
+   01     .dynamic 
+
+--- DYNAMIC SECTION (-d) ---
+readelf: Warning: Virtual address 0x2a0 not located in any PT_LOAD segment.
+
+Dynamic section at offset 0x1c4 contains 10 entries:
+  Tag        Type                         Name/Value
+ 0x0000000e (SONAME)                     Library soname: [scppnwdl{000a0000}.dso]
+ 0x00000006 (SYMTAB)                     0x344
+ 0x0000000b (SYMENT)                     16 (bytes)
+ 0x00000005 (STRTAB)                     0x2a0
+ 0x0000000a (STRSZ)                      164 (bytes)
+ 0x6ffffff0 (VERSYM)                     0x28c
+ 0x6ffffffc (VERDEF)                     0x254
+ 0x6ffffffd (VERDEFNUM)                  2
+ 0x00000004 (HASH)                       0x214
+ 0x00000000 (NULL)                       0x0
+
+--- DYNAMIC SYMBOLS: PRIME 25 ---
+/data/data/com.termux/files/home/csl-gcc/bin/arm-none-symbianelf-readelf: unrecognized option `--dyn-syms'
+Usage: readelf <option(s)> elf-file(s)
+ Display information about the contents of ELF format files
+ Options are:
+  -a --all               Equivalent to: -h -l -S -s -r -d -V -A -I
+  -h --file-header       Display the ELF file header
+  -l --program-headers   Display the program headers
+     --segments          An alias for --program-headers
+  -S --section-headers   Display the sections' header
+     --sections          An alias for --section-headers
+  -g --section-groups    Display the section groups
+  -e --headers           Equivalent to: -h -l -S
+  -s --syms              Display the symbol table
+      --symbols          An alias for --syms
+  -n --notes             Display the core notes (if present)
+  -r --relocs            Display the relocations (if present)
+  -u --unwind            Display the unwind info (if present)
+  -d --dynamic           Display the dynamic section (if present)
+  -V --version-info      Display the version sections (if present)
+  -A --arch-specific     Display architecture specific information (if any).
+  -D --use-dynamic       Use the dynamic section info when displaying symbols
+  -x --hex-dump=<number> Dump the contents of section <number>
+  -w[liaprmfFsoR] or
+  --debug-dump[=line,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=str,=loc,=Ranges]
+                         Display the contents of DWARF2 debug sections
+  -I --histogram         Display histogram of bucket list lengths
+  -W --wide              Allow output width to exceed 80 characters
+  -H --help              Display this information
+  -v --version           Display the version number of readelf
+Report bugs to <URL:http://www.sourceware.org/bugzilla/>
+
+--- RELOCATIONS ---
+readelf: Warning: Virtual address 0x2a0 not located in any PT_LOAD segment.
+
+There are no relocations in this file.
+
+--- OBJDUMP PRIVATE HEADERS (-p) ---
+
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/scppnwdl{000a0000}.dso:     file format elf32-littlearm-symbian
+
+Program Header:
+    LOAD off    0x0000019c vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000028 memsz 0x00000028 flags --x 80000000
+ DYNAMIC off    0x000001c4 vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00000050 memsz 0x00000000 flags r--
+
+Dynamic Section:
+  SONAME      scppnwdl{000a0000}.dso
+  SYMTAB      0x344
+  SYMENT      0x10
+  STRTAB      0x2a0
+  STRSZ       0xa4
+  VERSYM      0x28c
+  VERDEF      0x254
+  VERDEFNUM   0x2
+  HASH        0x214
+
+Version definitions:
+1 0x01 0x0714413f scppnwdl{000a0000}.dso
+2 0x00 0x0714418c scppnwdl{000a0000}.dll
+private flags = 4000004: [Version4 EABI]<Unrecognised flag bits set>
+
+
+==================================================
+RICERCA TOOLCHAIN SYMBIAN NELL'SDK
+==================================================
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/data/z/resource/plugins/mmfstdsourceandsinkplugin.rsc
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/data/z/resource/plugins/progressivedownloadsource.rsc
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32base.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32base.inl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32capability.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32const.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32debug.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32des16.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32ktran.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32ldr.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32msgqueue.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32power.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32std.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32cmn.inl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32cons.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32des8.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32kpan.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32math.inl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32notif.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32property.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32rom.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32uid.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32ver.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32cmn.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32def.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32err.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32event.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32hal.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32keys.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32lmsg.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32math.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32msgqueue.inl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32panic.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32std.inl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32svr.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32test.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/e32twin.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld.pl
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32env.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32plat.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32tpver.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/e32variant.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/elf2e32.exe
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/makesis.exe
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/captools/sample/capimportcheck/e32capability.h
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/abld
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/elf2e32
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/sdkbuilder/perl/lib/symbian/e32variant.pm
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/makesis
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/agentdialog.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/agentdialog{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknicon.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknicon{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/akninputlanguage.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/akninputlanguage{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknnotify.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknnotify{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknpictograph.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknpictograph{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknskins.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknskinsrv.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknskinsrv{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknskins{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknswallpaperutils.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/aknswallpaperutils{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/alarmclient.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/alarmclient{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/alarmshared.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/alarmshared{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apengine.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apengine{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apfile.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apfile{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apgrfx.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apgrfx{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apmime.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apmime{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apparc.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apparc{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apsettingshandlerui.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/apsettingshandlerui{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/asn1.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/asn1{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/audioequalizereffect.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/audioequalizereffect{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/audioequalizerutility.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/audioequalizerutility{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/avkon.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/avkon{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bafl.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bafl{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bassboosteffect.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bassboosteffect{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bcardeng.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bcardeng{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bifu.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bifu{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bioc.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bioc{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/biodb.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/biodb{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bios.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bios{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bitgdi.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bitgdi{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bitmaptransforms.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bitmaptransforms{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/biut.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/biut{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bluetooth.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bluetooth{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bmpanim.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bmpanim{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bnf.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/browserengine.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/browserengine{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/btcmtm{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/btdevice{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/btmanclient.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/c32.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/c32{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cafutils.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/caf{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/caleninterimutils.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/caleninterimutils{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/calinterimapi.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ccon{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/centralrepository.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/centralrepository{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/certstore{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/charconv.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/charconv{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/clock.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/clock{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cntmodel{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cntview.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commdb.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commdb{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commondialogs{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commonengine.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commonengine{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commsdat{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/conarc.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cone.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/connmon{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/convnames{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/crypto.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ctframework.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/dfpaeabi.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/dfprvct2_2.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/dial.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/distanceattenuationeffect.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/distanceattenuationeffect{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/dopplerbase.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/dopplerbase{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/downloadmgruilib.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/downloadmgruilib{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/downloadmgr{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drmaudioplayutility.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drmhelper.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drmhelper{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drtaeabi.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/dtdmdl.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/dtdmdl{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ecam.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ecam{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ecmtclient.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/econs.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/econs{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/edbms.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/edbms{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/effectbase.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/efile{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/efsrv.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/egul.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikcdlg.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikcore{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikctl.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikctl{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikdlg.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eiksrv{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ektran.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/environmentalreverbeffect{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/bnf{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/btcmtm.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/btdevice.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/btextnotifiers.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/btextnotifiers{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/btmanclient{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/caf.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cafutils{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/calinterimapi{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ccon.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/certstore.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/clkdatetimeview.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/clkdatetimeview{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cntmodel.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cntview{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commondialogs.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commonui.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commonui{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/commsdat.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/conarc{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/cone{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/connmon.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/convnames.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/convutils.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/convutils{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/crypto{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ctframework{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/dfpaeabi{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/dfprvct2_2{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/dial{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/downloadmgr.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drmaudioplayutility{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drmlicensechecker.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drmlicensechecker{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drtaeabi{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drtrvct2_2.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/drtrvct2_2{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ecmtclient{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ecom.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ecom{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/effectbase{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/efile.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/efsrv{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/egul{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikcdlg{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikcoctl.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikcoctl{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikcore.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eikdlg{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eiksrv.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eiksrvc.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eiksrvc{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/ektran{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/environmentalreverbeffect.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/environmentalreverbutility.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eposlmmultidbsearch.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eposlmmultidbsearch{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/esock.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/esocksvr.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/esocksvr{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eposlandmarks.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eposlandmarks{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eposlmdbmanlib{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eposlmsearchlib.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/eposlmsearchlib{000a0000}.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/estlib.dso
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/release/armv5/lib/estlib{000a0000}.dso
+
+==================================================
+FINE AUDIT
+==================================================
+Report: /storage/emulated/0/SYMBIAN_DSO_PROGRAM_HEADERS_AUDIT.txt
