@@ -1,0 +1,1613 @@
+============================================================
+SYMBIAN ELFTRAN RELOCATION ABI AUDIT V101
+Tue Dec  1 02:15:48 CET 2026
+Linux localhost 4.19.157-perf+ #1 SMP PREEMPT Fri Feb 27 17:21:33 CST 2026 aarch64 Android
+BASE=/data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32
+GNUPoc=/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32
+BFD=/data/data/com.termux/files/home/toolchain-src/csl-build/binutils-csl-arm-2005q1/bfd/elf32-arm.c
+============================================================
+
+1. BASELINE IMMUTABILITY
+9811f421a5981d8af263441a0b43d90b31aab3e73d24f7b0e8ad41dcea22684b  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/elftran.cpp
+acba3be9227f03a0cf6bf0619e63177ec17c78ebe46e9d45dae386cecb090b59  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/elftran
+164892d96ed65d6e81a0ce4f86bd4a82acec323e3890bfd20bcf436c7822a3ea  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/reloc.cpp
+5df0f234bf874d42e33fbd9465173670356985ed8e0eb77bee1e182ec7edea28  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/reloc.h
+
+2. BFD RELOCATION HOWTO DEFINITIONS
+----- elf32-arm.c lines 45-80 -----
+   R_ARM_PC24 as an index into this, and find the R_ARM_PC24 HOWTO
+   in that slot.  */
+
+static reloc_howto_type elf32_arm_howto_table_1[] =
+{
+  /* No relocation */
+  HOWTO (R_ARM_NONE,		/* type */
+	 0,			/* rightshift */
+	 0,			/* size (0 = byte, 1 = short, 2 = long) */
+	 0,			/* bitsize */
+	 FALSE,			/* pc_relative */
+	 0,			/* bitpos */
+	 complain_overflow_dont,/* complain_on_overflow */
+	 bfd_elf_generic_reloc,	/* special_function */
+	 "R_ARM_NONE",		/* name */
+	 FALSE,			/* partial_inplace */
+	 0,			/* src_mask */
+	 0,			/* dst_mask */
+	 FALSE),		/* pcrel_offset */
+
+  HOWTO (R_ARM_PC24,		/* type */
+	 2,			/* rightshift */
+	 2,			/* size (0 = byte, 1 = short, 2 = long) */
+	 24,			/* bitsize */
+	 TRUE,			/* pc_relative */
+	 0,			/* bitpos */
+	 complain_overflow_signed,/* complain_on_overflow */
+	 bfd_elf_generic_reloc,	/* special_function */
+	 "R_ARM_PC24",		/* name */
+	 FALSE,			/* partial_inplace */
+	 0x00ffffff,		/* src_mask */
+	 0x00ffffff,		/* dst_mask */
+	 TRUE),			/* pcrel_offset */
+
+  /* 32 bit absolute */
+  HOWTO (R_ARM_ABS32,		/* type */
+----- elf32-arm.c lines 75-110 -----
+	 0x00ffffff,		/* src_mask */
+	 0x00ffffff,		/* dst_mask */
+	 TRUE),			/* pcrel_offset */
+
+  /* 32 bit absolute */
+  HOWTO (R_ARM_ABS32,		/* type */
+	 0,			/* rightshift */
+	 2,			/* size (0 = byte, 1 = short, 2 = long) */
+	 32,			/* bitsize */
+	 FALSE,			/* pc_relative */
+	 0,			/* bitpos */
+	 complain_overflow_bitfield,/* complain_on_overflow */
+	 bfd_elf_generic_reloc,	/* special_function */
+	 "R_ARM_ABS32",		/* name */
+	 FALSE,			/* partial_inplace */
+	 0xffffffff,		/* src_mask */
+	 0xffffffff,		/* dst_mask */
+	 FALSE),		/* pcrel_offset */
+
+  /* standard 32bit pc-relative reloc */
+  HOWTO (R_ARM_REL32,		/* type */
+	 0,			/* rightshift */
+	 2,			/* size (0 = byte, 1 = short, 2 = long) */
+	 32,			/* bitsize */
+	 TRUE,			/* pc_relative */
+	 0,			/* bitpos */
+	 complain_overflow_bitfield,/* complain_on_overflow */
+	 bfd_elf_generic_reloc,	/* special_function */
+	 "R_ARM_REL32",		/* name */
+	 FALSE,			/* partial_inplace */
+	 0xffffffff,		/* src_mask */
+	 0xffffffff,		/* dst_mask */
+	 TRUE),			/* pcrel_offset */
+
+  /* 8 bit absolute - R_ARM_LDR_PC_G0 in AAELF */
+  HOWTO (R_ARM_PC13,		/* type */
+----- elf32-arm.c lines 345-380 -----
+         0,                     /* rightshift */
+         2,                     /* size (0 = byte, 1 = short, 2 = long) */
+         32,                    /* bitsize */
+         FALSE,                 /* pc_relative */
+         0,                     /* bitpos */
+         complain_overflow_bitfield,/* complain_on_overflow */
+         bfd_elf_generic_reloc, /* special_function */
+         "R_ARM_COPY",		/* name */
+         TRUE,			/* partial_inplace */
+         0xffffffff,		/* src_mask */
+         0xffffffff,		/* dst_mask */
+         FALSE),                /* pcrel_offset */
+
+  HOWTO (R_ARM_GLOB_DAT,	/* type */
+         0,                     /* rightshift */
+         2,                     /* size (0 = byte, 1 = short, 2 = long) */
+         32,                    /* bitsize */
+         FALSE,                 /* pc_relative */
+         0,                     /* bitpos */
+         complain_overflow_bitfield,/* complain_on_overflow */
+         bfd_elf_generic_reloc, /* special_function */
+         "R_ARM_GLOB_DAT",	/* name */
+         TRUE,			/* partial_inplace */
+         0xffffffff,		/* src_mask */
+         0xffffffff,		/* dst_mask */
+         FALSE),                /* pcrel_offset */
+
+  HOWTO (R_ARM_JUMP_SLOT,	/* type */
+         0,                     /* rightshift */
+         2,                     /* size (0 = byte, 1 = short, 2 = long) */
+         32,                    /* bitsize */
+         FALSE,                 /* pc_relative */
+         0,                     /* bitpos */
+         complain_overflow_bitfield,/* complain_on_overflow */
+         bfd_elf_generic_reloc, /* special_function */
+         "R_ARM_JUMP_SLOT",	/* name */
+----- elf32-arm.c lines 375-410 -----
+         32,                    /* bitsize */
+         FALSE,                 /* pc_relative */
+         0,                     /* bitpos */
+         complain_overflow_bitfield,/* complain_on_overflow */
+         bfd_elf_generic_reloc, /* special_function */
+         "R_ARM_JUMP_SLOT",	/* name */
+         TRUE,			/* partial_inplace */
+         0xffffffff,		/* src_mask */
+         0xffffffff,		/* dst_mask */
+         FALSE),                /* pcrel_offset */
+
+  HOWTO (R_ARM_RELATIVE,	/* type */
+         0,                     /* rightshift */
+         2,                     /* size (0 = byte, 1 = short, 2 = long) */
+         32,                    /* bitsize */
+         FALSE,                 /* pc_relative */
+         0,                     /* bitpos */
+         complain_overflow_bitfield,/* complain_on_overflow */
+         bfd_elf_generic_reloc, /* special_function */
+         "R_ARM_RELATIVE",	/* name */
+         TRUE,			/* partial_inplace */
+         0xffffffff,		/* src_mask */
+         0xffffffff,		/* dst_mask */
+         FALSE),                /* pcrel_offset */
+
+  HOWTO (R_ARM_GOTOFF32,	/* type */
+         0,                     /* rightshift */
+         2,                     /* size (0 = byte, 1 = short, 2 = long) */
+         32,                    /* bitsize */
+         FALSE,                 /* pc_relative */
+         0,                     /* bitpos */
+         complain_overflow_bitfield,/* complain_on_overflow */
+         bfd_elf_generic_reloc, /* special_function */
+         "R_ARM_GOTOFF32",	/* name */
+         TRUE,			/* partial_inplace */
+         0xffffffff,		/* src_mask */
+----- elf32-arm.c lines 825-860 -----
+	 2,			/* size (0 = byte, 1 = short, 2 = long) */
+	 13,			/* bitsize */
+	 TRUE,			/* pc_relative */
+	 0,			/* bitpos */
+	 complain_overflow_signed,/* complain_on_overflow */
+	 bfd_elf_generic_reloc,	/* special_function */
+	 "R_ARM_THM_PC12",	/* name */
+	 FALSE,			/* partial_inplace */
+	 0x040070ff,		/* src_mask */
+	 0x040070ff,		/* dst_mask */
+	 TRUE),			/* pcrel_offset */
+
+  HOWTO (R_ARM_ABS32_NOI,	/* type */
+	 0,			/* rightshift */
+	 2,			/* size (0 = byte, 1 = short, 2 = long) */
+	 32,			/* bitsize */
+	 FALSE,			/* pc_relative */
+	 0,			/* bitpos */
+	 complain_overflow_dont,/* complain_on_overflow */
+	 bfd_elf_generic_reloc,	/* special_function */
+	 "R_ARM_ABS32_NOI",	/* name */
+	 FALSE,			/* partial_inplace */
+	 0xffffffff,		/* src_mask */
+	 0xffffffff,		/* dst_mask */
+	 FALSE),		/* pcrel_offset */
+
+  HOWTO (R_ARM_REL32_NOI,	/* type */
+	 0,			/* rightshift */
+	 2,			/* size (0 = byte, 1 = short, 2 = long) */
+	 32,			/* bitsize */
+	 TRUE,			/* pc_relative */
+	 0,			/* bitpos */
+	 complain_overflow_dont,/* complain_on_overflow */
+	 bfd_elf_generic_reloc,	/* special_function */
+	 "R_ARM_REL32_NOI",	/* name */
+	 FALSE,			/* partial_inplace */
+----- elf32-arm.c lines 850-885 -----
+
+  HOWTO (R_ARM_REL32_NOI,	/* type */
+	 0,			/* rightshift */
+	 2,			/* size (0 = byte, 1 = short, 2 = long) */
+	 32,			/* bitsize */
+	 TRUE,			/* pc_relative */
+	 0,			/* bitpos */
+	 complain_overflow_dont,/* complain_on_overflow */
+	 bfd_elf_generic_reloc,	/* special_function */
+	 "R_ARM_REL32_NOI",	/* name */
+	 FALSE,			/* partial_inplace */
+	 0xffffffff,		/* src_mask */
+	 0xffffffff,		/* dst_mask */
+	 FALSE),		/* pcrel_offset */
+};
+
+/* Relocations 57 .. 83 are the "group relocations" which we do not
+   support.  */
+
+static reloc_howto_type elf32_arm_howto_table_2[] =
+{
+  HOWTO (R_ARM_MOVW_BREL_NC,	/* type */
+	 0,			/* rightshift */
+	 2,			/* size (0 = byte, 1 = short, 2 = long) */
+	 16,			/* bitsize */
+	 FALSE,			/* pc_relative */
+	 0,			/* bitpos */
+	 complain_overflow_dont,/* complain_on_overflow */
+	 bfd_elf_generic_reloc,	/* special_function */
+	 "R_ARM_MOVW_BREL_NC",	/* name */
+	 FALSE,			/* partial_inplace */
+	 0x0000ffff,		/* src_mask */
+	 0x0000ffff,		/* dst_mask */
+	 FALSE),		/* pcrel_offset */
+
+  HOWTO (R_ARM_MOVT_BREL,	/* type */
+
+3. BFD DYNAMIC RELOCATION GENERATION
+----- elf32-arm.c lines 2980-3065 -----
+	    skip = TRUE, relocate = TRUE;
+	  outrel.r_offset += (input_section->output_section->vma
+			      + input_section->output_offset);
+
+	  if (skip)
+	    memset (&outrel, 0, sizeof outrel);
+	  else if (h != NULL
+		   && h->dynindx != -1
+		   && (!info->shared
+		       || !info->symbolic
+		       || !h->def_regular))
+	    outrel.r_info = ELF32_R_INFO (h->dynindx, r_type);
+	  else
+	    {
+	      int symbol;
+
+	      /* This symbol is local, or marked to become local.  */
+	      relocate = TRUE;
+	      if (sym_flags == STT_ARM_TFUNC)
+		value |= 1;
+	      if (globals->symbian_p)
+		{
+		  /* On Symbian OS, the data segment and text segement
+		     can be relocated independently.  Therefore, we
+		     must indicate the segment to which this
+		     relocation is relative.  The BPABI allows us to
+		     use any symbol in the right segment; we just use
+		     the section symbol as it is convenient.  (We
+		     cannot use the symbol given by "h" directly as it
+		     will not appear in the dynamic symbol table.)  */
+		  if (sym_sec)
+		    symbol = elf_section_data (sym_sec->output_section)->dynindx;
+		  else
+		    symbol = elf_section_data (input_section->output_section)->dynindx;
+		  BFD_ASSERT (symbol != 0);
+		}
+	      else
+		/* On SVR4-ish systems, the dynamic loader cannot
+		   relocate the text and data segments independently,
+		   so the symbol does not matter.  */
+		symbol = 0;
+	      outrel.r_info = ELF32_R_INFO (symbol, R_ARM_RELATIVE);
+	    }
+
+	  loc = sreloc->contents;
+	  loc += sreloc->reloc_count++ * sizeof (Elf32_External_Rel);
+	  bfd_elf32_swap_reloc_out (output_bfd, &outrel, loc);
+
+	  /* If this reloc is against an external symbol, we do not want to
+	     fiddle with the addend.  Otherwise, we need to include the symbol
+	     value so that it becomes an addend for the dynamic reloc.  */
+	  if (! relocate)
+	    return bfd_reloc_ok;
+
+	  return _bfd_final_link_relocate (howto, input_bfd, input_section,
+					   contents, rel->r_offset, value,
+					   (bfd_vma) 0);
+	}
+      else switch (r_type)
+	{
+#ifndef OLD_ARM_ABI
+	case R_ARM_XPC25:	  /* Arm BLX instruction.  */
+	case R_ARM_CALL:
+	case R_ARM_JUMP24:
+#endif
+	case R_ARM_PC24:	  /* Arm B/BL instruction */
+	case R_ARM_PLT32:
+#ifndef OLD_ARM_ABI
+	  if (r_type == R_ARM_XPC25)
+	    {
+	      /* Check for Arm calling Arm function.  */
+	      /* FIXME: Should we translate the instruction into a BL
+		 instruction instead ?  */
+	      if (sym_flags != STT_ARM_TFUNC)
+		(*_bfd_error_handler)
+		  (_("\%B: Warning: Arm BLX instruction targets Arm function '%s'."),
+		   input_bfd,
+		   h ? h->root.root.string : "(local)");
+	    }
+	  else
+#endif
+	    {
+	      /* Check for Arm calling Thumb function.  */
+	      if (sym_flags == STT_ARM_TFUNC)
+		{
+		  elf32_arm_to_thumb_stub (info, sym_name, input_bfd,
+----- elf32-arm.c lines 3000-3085 -----
+	      if (globals->symbian_p)
+		{
+		  /* On Symbian OS, the data segment and text segement
+		     can be relocated independently.  Therefore, we
+		     must indicate the segment to which this
+		     relocation is relative.  The BPABI allows us to
+		     use any symbol in the right segment; we just use
+		     the section symbol as it is convenient.  (We
+		     cannot use the symbol given by "h" directly as it
+		     will not appear in the dynamic symbol table.)  */
+		  if (sym_sec)
+		    symbol = elf_section_data (sym_sec->output_section)->dynindx;
+		  else
+		    symbol = elf_section_data (input_section->output_section)->dynindx;
+		  BFD_ASSERT (symbol != 0);
+		}
+	      else
+		/* On SVR4-ish systems, the dynamic loader cannot
+		   relocate the text and data segments independently,
+		   so the symbol does not matter.  */
+		symbol = 0;
+	      outrel.r_info = ELF32_R_INFO (symbol, R_ARM_RELATIVE);
+	    }
+
+	  loc = sreloc->contents;
+	  loc += sreloc->reloc_count++ * sizeof (Elf32_External_Rel);
+	  bfd_elf32_swap_reloc_out (output_bfd, &outrel, loc);
+
+	  /* If this reloc is against an external symbol, we do not want to
+	     fiddle with the addend.  Otherwise, we need to include the symbol
+	     value so that it becomes an addend for the dynamic reloc.  */
+	  if (! relocate)
+	    return bfd_reloc_ok;
+
+	  return _bfd_final_link_relocate (howto, input_bfd, input_section,
+					   contents, rel->r_offset, value,
+					   (bfd_vma) 0);
+	}
+      else switch (r_type)
+	{
+#ifndef OLD_ARM_ABI
+	case R_ARM_XPC25:	  /* Arm BLX instruction.  */
+	case R_ARM_CALL:
+	case R_ARM_JUMP24:
+#endif
+	case R_ARM_PC24:	  /* Arm B/BL instruction */
+	case R_ARM_PLT32:
+#ifndef OLD_ARM_ABI
+	  if (r_type == R_ARM_XPC25)
+	    {
+	      /* Check for Arm calling Arm function.  */
+	      /* FIXME: Should we translate the instruction into a BL
+		 instruction instead ?  */
+	      if (sym_flags != STT_ARM_TFUNC)
+		(*_bfd_error_handler)
+		  (_("\%B: Warning: Arm BLX instruction targets Arm function '%s'."),
+		   input_bfd,
+		   h ? h->root.root.string : "(local)");
+	    }
+	  else
+#endif
+	    {
+	      /* Check for Arm calling Thumb function.  */
+	      if (sym_flags == STT_ARM_TFUNC)
+		{
+		  elf32_arm_to_thumb_stub (info, sym_name, input_bfd,
+					   output_bfd, input_section,
+					   hit_data, sym_sec, rel->r_offset,
+					   signed_addend, value);
+		  return bfd_reloc_ok;
+		}
+	    }
+
+	  /* The ARM ELF ABI says that this reloc is computed as: S - P + A
+	     where:
+	      S is the address of the symbol in the relocation.
+	      P is address of the instruction being relocated.
+	      A is the addend (extracted from the instruction) in bytes.
+
+	     S is held in 'value'.
+	     P is the base address of the section containing the
+	       instruction plus the offset of the reloc into that
+	       section, ie:
+		 (input_section->output_section->vma +
+		  input_section->output_offset +
+		  rel->r_offset).
+----- elf32-arm.c lines 3100-3185 -----
+
+	  signed_addend = value;
+	  signed_addend >>= howto->rightshift;
+
+	  /* It is not an error for an undefined weak reference to be
+	     out of range.  Any program that branches to such a symbol
+	     is going to crash anyway, so there is no point worrying
+	     about getting the destination exactly right.  */
+	  if (! h || h->root.type != bfd_link_hash_undefweak)
+	    {
+	      /* Perform a signed range check.  */
+	      if (   signed_addend >   ((bfd_signed_vma)  (howto->dst_mask >> 1))
+		  || signed_addend < - ((bfd_signed_vma) ((howto->dst_mask + 1) >> 1)))
+		return bfd_reloc_overflow;
+	    }
+
+#ifndef OLD_ARM_ABI
+	  /* If necessary set the H bit in the BLX instruction.  */
+	  if (r_type == R_ARM_XPC25 && ((value & 2) == 2))
+	    value = (signed_addend & howto->dst_mask)
+	      | (bfd_get_32 (input_bfd, hit_data) & (~ howto->dst_mask))
+	      | (1 << 24);
+	  else
+#endif
+	    value = (signed_addend & howto->dst_mask)
+	      | (bfd_get_32 (input_bfd, hit_data) & (~ howto->dst_mask));
+	  break;
+
+	case R_ARM_ABS32:
+	  value += addend;
+	  if (sym_flags == STT_ARM_TFUNC)
+	    value |= 1;
+	  break;
+
+	case R_ARM_REL32:
+	  value -= (input_section->output_section->vma
+		    + input_section->output_offset + rel->r_offset);
+	  value += addend;
+	  break;
+
+#ifndef OLD_ARM_ABI
+	case R_ARM_PREL31:
+	  value -= (input_section->output_section->vma
+		    + input_section->output_offset + rel->r_offset);
+	  value += signed_addend;
+	  if (! h || h->root.type != bfd_link_hash_undefweak)
+	    {
+	      /* Check for overflow */
+	      if ((value ^ (value >> 1)) & (1 << 30))
+		return bfd_reloc_overflow;
+	    }
+	  value &= 0x7fffffff;
+	  value |= (bfd_get_32 (input_bfd, hit_data) & 0x80000000);
+	  if (sym_flags == STT_ARM_TFUNC)
+	    value |= 1;
+	  break;
+#endif
+	}
+
+      bfd_put_32 (input_bfd, value, hit_data);
+      return bfd_reloc_ok;
+
+    case R_ARM_ABS8:
+      value += addend;
+      if ((long) value > 0x7f || (long) value < -0x80)
+	return bfd_reloc_overflow;
+
+      bfd_put_8 (input_bfd, value, hit_data);
+      return bfd_reloc_ok;
+
+    case R_ARM_ABS16:
+      value += addend;
+
+      if ((long) value > 0x7fff || (long) value < -0x8000)
+	return bfd_reloc_overflow;
+
+      bfd_put_16 (input_bfd, value, hit_data);
+      return bfd_reloc_ok;
+
+    case R_ARM_ABS12:
+      /* Support ldr and str instruction for the arm */
+      /* Also thumb b (unconditional branch).  ??? Really?  */
+      value += addend;
+
+      if ((long) value > 0x7ff || (long) value < -0x800)
+	return bfd_reloc_overflow;
+----- elf32-arm.c lines 6000-6085 -----
+	  info->flags |= DF_TEXTREL;
+	}
+    }
+#undef add_synamic_entry
+
+  return TRUE;
+}
+
+/* Finish up dynamic symbol handling.  We set the contents of various
+   dynamic sections here.  */
+
+static bfd_boolean
+elf32_arm_finish_dynamic_symbol (bfd * output_bfd, struct bfd_link_info * info,
+				 struct elf_link_hash_entry * h, Elf_Internal_Sym * sym)
+{
+  bfd * dynobj;
+  struct elf32_arm_link_hash_table *htab;
+  struct elf32_arm_link_hash_entry *eh;
+
+  dynobj = elf_hash_table (info)->dynobj;
+  htab = elf32_arm_hash_table (info);
+  eh = (struct elf32_arm_link_hash_entry *) h;
+
+  if (h->plt.offset != (bfd_vma) -1)
+    {
+      asection * splt;
+      asection * srel;
+      bfd_byte *loc;
+      bfd_vma plt_index;
+      Elf_Internal_Rela rel;
+
+      /* This symbol has an entry in the procedure linkage table.  Set
+	 it up.  */
+
+      BFD_ASSERT (h->dynindx != -1);
+
+      splt = bfd_get_section_by_name (dynobj, ".plt");
+      srel = bfd_get_section_by_name (dynobj, ".rel.plt");
+      BFD_ASSERT (splt != NULL && srel != NULL);
+
+      /* Fill in the entry in the procedure linkage table.  */
+      if (htab->symbian_p)
+	{
+	  unsigned i;
+	  for (i = 0; i < htab->plt_entry_size / 4; ++i)
+	    bfd_put_32 (output_bfd, 
+			elf32_arm_symbian_plt_entry[i],
+			splt->contents + h->plt.offset + 4 * i);
+	  
+	  /* Fill in the entry in the .rel.plt section.  */
+	  rel.r_offset = (splt->output_section->vma
+			  + splt->output_offset
+			  + h->plt.offset + 4 * (i - 1));
+	  rel.r_info = ELF32_R_INFO (h->dynindx, R_ARM_GLOB_DAT);
+
+	  /* Get the index in the procedure linkage table which
+	     corresponds to this symbol.  This is the index of this symbol
+	     in all the symbols for which we are making plt entries.  The
+	     first entry in the procedure linkage table is reserved.  */
+	  plt_index = ((h->plt.offset - htab->plt_header_size) 
+		       / htab->plt_entry_size);
+	}
+      else
+	{
+	  bfd_vma got_offset;
+	  bfd_vma got_displacement;
+	  asection * sgot;
+	  
+	  sgot = bfd_get_section_by_name (dynobj, ".got.plt");
+	  BFD_ASSERT (sgot != NULL);
+
+	  /* Get the offset into the .got.plt table of the entry that
+	     corresponds to this function.  */
+	  got_offset = eh->plt_got_offset;
+
+	  /* Get the index in the procedure linkage table which
+	     corresponds to this symbol.  This is the index of this symbol
+	     in all the symbols for which we are making plt entries.  The
+	     first three entries in .got.plt are reserved; after that
+	     symbols appear in the same order as in .plt.  */
+	  plt_index = (got_offset - 12) / 4;
+
+	  /* Calculate the displacement between the PLT slot and the
+	     entry in the GOT.  The eight-byte offset accounts for the
+	     value produced by adding to pc in the first instruction
+	     of the PLT stub.  */
+----- elf32-arm.c lines 6080-6165 -----
+	  plt_index = (got_offset - 12) / 4;
+
+	  /* Calculate the displacement between the PLT slot and the
+	     entry in the GOT.  The eight-byte offset accounts for the
+	     value produced by adding to pc in the first instruction
+	     of the PLT stub.  */
+	  got_displacement = (sgot->output_section->vma
+			      + sgot->output_offset
+			      + got_offset
+			      - splt->output_section->vma
+			      - splt->output_offset
+			      - h->plt.offset
+			      - 8);
+
+	  BFD_ASSERT ((got_displacement & 0xf0000000) == 0);
+
+	  if (eh->plt_thumb_refcount > 0)
+	    {
+	      bfd_put_16 (output_bfd, elf32_arm_plt_thumb_stub[0],
+			  splt->contents + h->plt.offset - 4);
+	      bfd_put_16 (output_bfd, elf32_arm_plt_thumb_stub[1],
+			  splt->contents + h->plt.offset - 2);
+	    }
+
+	  bfd_put_32 (output_bfd, elf32_arm_plt_entry[0] | ((got_displacement & 0x0ff00000) >> 20),
+		      splt->contents + h->plt.offset + 0);
+	  bfd_put_32 (output_bfd, elf32_arm_plt_entry[1] | ((got_displacement & 0x000ff000) >> 12),
+		      splt->contents + h->plt.offset + 4);
+	  bfd_put_32 (output_bfd, elf32_arm_plt_entry[2] | (got_displacement & 0x00000fff),
+		      splt->contents + h->plt.offset + 8);
+#ifdef FOUR_WORD_PLT
+	  bfd_put_32 (output_bfd, elf32_arm_plt_entry[3],
+		      splt->contents + h->plt.offset + 12);
+#endif
+
+	  /* Fill in the entry in the global offset table.  */
+	  bfd_put_32 (output_bfd,
+		      (splt->output_section->vma
+		       + splt->output_offset),
+		      sgot->contents + got_offset);
+	  
+	  /* Fill in the entry in the .rel.plt section.  */
+	  rel.r_offset = (sgot->output_section->vma
+			  + sgot->output_offset
+			  + got_offset);
+	  rel.r_info = ELF32_R_INFO (h->dynindx, R_ARM_JUMP_SLOT);
+	}
+
+      loc = srel->contents + plt_index * sizeof (Elf32_External_Rel);
+      bfd_elf32_swap_reloc_out (output_bfd, &rel, loc);
+
+      if (!h->def_regular)
+	{
+	  /* Mark the symbol as undefined, rather than as defined in
+	     the .plt section.  Leave the value alone.  */
+	  sym->st_shndx = SHN_UNDEF;
+	  /* If the symbol is weak, we do need to clear the value.
+	     Otherwise, the PLT entry would provide a definition for
+	     the symbol even if the symbol wasn't defined anywhere,
+	     and so the symbol would never be NULL.  */
+	  if (!h->ref_regular_nonweak)
+	    sym->st_value = 0;
+	}
+    }
+
+  if (h->got.offset != (bfd_vma) -1
+      && (elf32_arm_hash_entry (h)->tls_type & GOT_TLS_GD) == 0
+      && (elf32_arm_hash_entry (h)->tls_type & GOT_TLS_IE) == 0)
+    {
+      asection * sgot;
+      asection * srel;
+      Elf_Internal_Rela rel;
+      bfd_byte *loc;
+
+      /* This symbol has an entry in the global offset table.  Set it
+	 up.  */
+      sgot = bfd_get_section_by_name (dynobj, ".got");
+      srel = bfd_get_section_by_name (dynobj, ".rel.got");
+      BFD_ASSERT (sgot != NULL && srel != NULL);
+
+      rel.r_offset = (sgot->output_section->vma
+		      + sgot->output_offset
+		      + (h->got.offset &~ (bfd_vma) 1));
+
+      /* If this is a static link, or it is a -Bsymbolic link and the
+	 symbol is defined locally or was forced to be local because
+----- elf32-arm.c lines 6140-6225 -----
+	  if (!h->ref_regular_nonweak)
+	    sym->st_value = 0;
+	}
+    }
+
+  if (h->got.offset != (bfd_vma) -1
+      && (elf32_arm_hash_entry (h)->tls_type & GOT_TLS_GD) == 0
+      && (elf32_arm_hash_entry (h)->tls_type & GOT_TLS_IE) == 0)
+    {
+      asection * sgot;
+      asection * srel;
+      Elf_Internal_Rela rel;
+      bfd_byte *loc;
+
+      /* This symbol has an entry in the global offset table.  Set it
+	 up.  */
+      sgot = bfd_get_section_by_name (dynobj, ".got");
+      srel = bfd_get_section_by_name (dynobj, ".rel.got");
+      BFD_ASSERT (sgot != NULL && srel != NULL);
+
+      rel.r_offset = (sgot->output_section->vma
+		      + sgot->output_offset
+		      + (h->got.offset &~ (bfd_vma) 1));
+
+      /* If this is a static link, or it is a -Bsymbolic link and the
+	 symbol is defined locally or was forced to be local because
+	 of a version file, we just want to emit a RELATIVE reloc.
+	 The entry in the global offset table will already have been
+	 initialized in the relocate_section function.  */
+      if (info->shared
+	  && SYMBOL_REFERENCES_LOCAL (info, h))
+	{
+	  BFD_ASSERT((h->got.offset & 1) != 0);
+	  rel.r_info = ELF32_R_INFO (0, R_ARM_RELATIVE);
+	}
+      else
+	{
+	  BFD_ASSERT((h->got.offset & 1) == 0);
+	  bfd_put_32 (output_bfd, (bfd_vma) 0, sgot->contents + h->got.offset);
+	  rel.r_info = ELF32_R_INFO (h->dynindx, R_ARM_GLOB_DAT);
+	}
+
+      loc = srel->contents + srel->reloc_count++ * sizeof (Elf32_External_Rel);
+      bfd_elf32_swap_reloc_out (output_bfd, &rel, loc);
+    }
+
+  if (h->needs_copy)
+    {
+      asection * s;
+      Elf_Internal_Rela rel;
+      bfd_byte *loc;
+
+      /* This symbol needs a copy reloc.  Set it up.  */
+      BFD_ASSERT (h->dynindx != -1
+		  && (h->root.type == bfd_link_hash_defined
+		      || h->root.type == bfd_link_hash_defweak));
+
+      s = bfd_get_section_by_name (h->root.u.def.section->owner,
+				   ".rel.bss");
+      BFD_ASSERT (s != NULL);
+
+      rel.r_offset = (h->root.u.def.value
+		      + h->root.u.def.section->output_section->vma
+		      + h->root.u.def.section->output_offset);
+      rel.r_info = ELF32_R_INFO (h->dynindx, R_ARM_COPY);
+      loc = s->contents + s->reloc_count++ * sizeof (Elf32_External_Rel);
+      bfd_elf32_swap_reloc_out (output_bfd, &rel, loc);
+    }
+
+  /* Mark _DYNAMIC and _GLOBAL_OFFSET_TABLE_ as absolute.  */
+  if (strcmp (h->root.root.string, "_DYNAMIC") == 0
+      || strcmp (h->root.root.string, "_GLOBAL_OFFSET_TABLE_") == 0)
+    sym->st_shndx = SHN_ABS;
+
+  return TRUE;
+}
+
+/* Finish up the dynamic sections.  */
+
+static bfd_boolean
+elf32_arm_finish_dynamic_sections (bfd * output_bfd, struct bfd_link_info * info)
+{
+  bfd * dynobj;
+  asection * sgot;
+  asection * sdyn;
+
+----- elf32-arm.c lines 6440-6525 -----
+}
+
+static void
+elf32_arm_post_process_headers (bfd * abfd, struct bfd_link_info * link_info ATTRIBUTE_UNUSED)
+{
+  Elf_Internal_Ehdr * i_ehdrp;	/* ELF file header, internal form.  */
+  struct elf32_arm_link_hash_table *globals;
+
+  i_ehdrp = elf_elfheader (abfd);
+
+  if (EF_ARM_EABI_VERSION (i_ehdrp->e_flags) == EF_ARM_EABI_UNKNOWN)
+    i_ehdrp->e_ident[EI_OSABI] = ELFOSABI_ARM;
+  else
+    i_ehdrp->e_ident[EI_OSABI] = 0;
+  i_ehdrp->e_ident[EI_ABIVERSION] = ARM_ELF_ABI_VERSION;
+
+  if (link_info)
+    {
+      globals = elf32_arm_hash_table (link_info);
+      if (globals->byteswap_code)
+	i_ehdrp->e_flags |= EF_ARM_BE8;
+    }
+}
+
+static enum elf_reloc_type_class
+elf32_arm_reloc_type_class (const Elf_Internal_Rela *rela)
+{
+  switch ((int) ELF32_R_TYPE (rela->r_info))
+    {
+    case R_ARM_RELATIVE:
+      return reloc_class_relative;
+    case R_ARM_JUMP_SLOT:
+      return reloc_class_plt;
+    case R_ARM_COPY:
+      return reloc_class_copy;
+    default:
+      return reloc_class_normal;
+    }
+}
+
+/* Set the right machine number for an Arm ELF file.  */
+
+static bfd_boolean
+elf32_arm_section_flags (flagword *flags, const Elf_Internal_Shdr *hdr)
+{
+  if (hdr->sh_type == SHT_NOTE)
+    *flags |= SEC_LINK_ONCE | SEC_LINK_DUPLICATES_SAME_CONTENTS;
+
+  return TRUE;
+}
+
+static void
+elf32_arm_final_write_processing (bfd *abfd, bfd_boolean linker ATTRIBUTE_UNUSED)
+{
+  bfd_arm_update_notes (abfd, ARM_NOTE_SECTION);
+}
+
+/* Return TRUE if this is an unwinding table entry.  */
+
+static bfd_boolean
+is_arm_elf_unwind_section_name (bfd * abfd ATTRIBUTE_UNUSED, const char * name)
+{
+  size_t len1, len2;
+
+  len1 = sizeof (ELF_STRING_ARM_unwind) - 1;
+  len2 = sizeof (ELF_STRING_ARM_unwind_once) - 1;
+  return (strncmp (name, ELF_STRING_ARM_unwind, len1) == 0
+	  || strncmp (name, ELF_STRING_ARM_unwind_once, len2) == 0);
+}
+
+
+/* Set the type and flags for an ARM section.  We do this by
+   the section name, which is a hack, but ought to work.  */
+
+static bfd_boolean
+elf32_arm_fake_sections (bfd * abfd, Elf_Internal_Shdr * hdr, asection * sec)
+{
+  const char * name;
+
+  name = bfd_get_section_name (abfd, sec);
+
+  if (is_arm_elf_unwind_section_name (abfd, name))
+    {
+      hdr->sh_type = SHT_ARM_EXIDX;
+      hdr->sh_flags |= SHF_LINK_ORDER;
+    }
+
+4. BFD REFERENCES TO RELEVANT RELOCATION TYPES
+51:  HOWTO (R_ARM_NONE,		/* type */
+59:	 "R_ARM_NONE",		/* name */
+80:  HOWTO (R_ARM_ABS32,		/* type */
+88:	 "R_ARM_ABS32",		/* name */
+358:  HOWTO (R_ARM_GLOB_DAT,	/* type */
+366:         "R_ARM_GLOB_DAT",	/* name */
+372:  HOWTO (R_ARM_JUMP_SLOT,	/* type */
+380:         "R_ARM_JUMP_SLOT",	/* name */
+386:  HOWTO (R_ARM_RELATIVE,	/* type */
+394:         "R_ARM_RELATIVE",	/* name */
+837:  HOWTO (R_ARM_ABS32_NOI,	/* type */
+845:	 "R_ARM_ABS32_NOI",	/* name */
+1305:    {BFD_RELOC_NONE,                 R_ARM_NONE},
+1309:    {BFD_RELOC_32,                   R_ARM_ABS32},
+1321:    {BFD_RELOC_ARM_GLOB_DAT,         R_ARM_GLOB_DAT},
+1322:    {BFD_RELOC_ARM_JUMP_SLOT,        R_ARM_JUMP_SLOT},
+1323:    {BFD_RELOC_ARM_RELATIVE,         R_ARM_RELATIVE},
+1517:    0x00000000,         /* dcd   R_ARM_GLOB_DAT(X) */
+1642:    /* Zero if R_ARM_TARGET1 means R_ARM_ABS32.
+1643:       Nonzero if R_ARM_TARGET1 means R_ARM_ABS32.  */
+1879:  ret->target2_reloc = R_ARM_NONE;
+2464:    globals->target2_reloc = R_ARM_ABS32;
+2759:	return R_ARM_ABS32;
+2882:    case R_ARM_NONE:
+2889:    case R_ARM_ABS32:
+2908:      if ((r_type != R_ARM_ABS32 && r_type != R_ARM_REL32)
+3021:	      outrel.r_info = ELF32_R_INFO (symbol, R_ARM_RELATIVE);
+3128:	case R_ARM_ABS32:
+3691:		  outrel.r_info = ELF32_R_INFO (0, R_ARM_RELATIVE);
+4182:	  && r_type != R_ARM_NONE
+4841:	case R_ARM_ABS32:
+4868:	      if (r_type == R_ARM_ABS32
+5045:	  case R_ARM_ABS32:
+5103:		&& (r_type == R_ARM_ABS32
+6053:	  rel.r_info = ELF32_R_INFO (h->dynindx, R_ARM_GLOB_DAT);
+6125:	  rel.r_info = ELF32_R_INFO (h->dynindx, R_ARM_JUMP_SLOT);
+6173:	  rel.r_info = ELF32_R_INFO (0, R_ARM_RELATIVE);
+6179:	  rel.r_info = ELF32_R_INFO (h->dynindx, R_ARM_GLOB_DAT);
+6469:    case R_ARM_RELATIVE:
+6471:    case R_ARM_JUMP_SLOT:
+
+5. ARM RELOCATION NUMBER DEFINITIONS
+88:  RELOC_NUMBER (R_ARM_NONE,            	  0)
+90:  RELOC_NUMBER (R_ARM_ABS32,           	  2)
+123:  RELOC_NUMBER (R_ARM_GLOB_DAT,        	 21)   /* Create GOT entry.  */
+124:  RELOC_NUMBER (R_ARM_JUMP_SLOT,       	 22)   /* Create PLT entry.  */
+125:  RELOC_NUMBER (R_ARM_RELATIVE,        	 23)   /* Adjust by program base.  */
+157:  RELOC_NUMBER (R_ARM_ABS32_NOI,       	 55)
+
+6. GNUPoc elf2e32 ALTERNATIVE RELOCATION HANDLING
+----- FILE=/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp -----
+61-	Elf_Scn* dynsymSection;
+62-	Elf32_Shdr* symverHeader;
+63-	Elf_Scn* symverSection;
+64-	Elf32_Shdr* verneedHeader;
+65-	Elf_Scn* verneedSection;
+66-	Elf32_Word verneedNum;
+67-};
+68-
+69-ImportList importList;
+70:RelocationList relocationList;
+71-RelocationList dataRelocationList;
+72-ExportList exportList;
+73-
+74-static bool parseStaticImport(const char* name, std::string& dllName, uint32_t& ordinal) {
+75-    const char* begin = strstr(name, "#<DLL>");
+76-    if (!begin)
+77-        return false;
+78-
+79-    begin += 6;
+--
+92-    if (errno == ERANGE || parsedEnd == ordinalText ||
+93-        *parsedEnd != '\0' || value == 0 || value > 0xffff)
+94-        return false;
+95-
+96-    dllName.assign(begin, end - begin);
+97-    ordinal = (uint32_t)value;
+98-    return true;
+99-}
+100-
+101:void checkRelocations(Elf* elf, Elf_Scn* relocationSection, Elf32_Shdr* relocationHeader, RelocSections* sections, E32ImageHeader* header, FILE* out, std::vector<const char*> libpath) {
+102:	Elf_Data* relocations = NULL;
+103-	Elf_Data* dynsyms = NULL;
+104-	Elf_Data* symver = NULL;
+105-	Elf_Data* verneed = NULL;
+106-
+107:	relocations = elf_getdata(relocationSection, relocations);
+108-	dynsyms = elf_getdata(sections->dynsymSection, dynsyms);
+109-	symver = elf_getdata(sections->symverSection, symver);
+110-	verneed = elf_getdata(sections->verneedSection, verneed);
+111-
+112:	Elf32_Rel* rel = (Elf32_Rel*) relocations->d_buf;
+113:	Elf32_Rel* end = (Elf32_Rel*) ((uint8_t*)relocations->d_buf + relocations->d_size);
+114-	Elf32_Sym* symArray = (Elf32_Sym*) dynsyms->d_buf;
+115-	Elf32_Sym* endSym = (Elf32_Sym*) ((uint8_t*)dynsyms->d_buf + dynsyms->d_size);
+116-	Elf32_Half* ver = (Elf32_Half*) symver->d_buf;
+117-	for (; rel < end; rel++) {
+118-//		const char* name = elf_strptr(elf, sections->dynsymHeader->sh_link, ELF32_R_SYM(rel->r_info));
+119-		int type = ELF32_R_TYPE(rel->r_info);
+120-		int index = ELF32_R_SYM(rel->r_info);
+121-		Elf32_Sym* sym = &symArray[index];
+122-		Elf32_Half verIndex = ver[index];
+123-		if (sym >= symArray && sym < endSym) {
+124-			const char* name = elf_strptr(elf, sections->dynsymHeader->sh_link, symArray[index].st_name);
+125-			if (sym->st_shndx) {
+126-				Elf32_Addr value = sym->st_value;
+127-//				if (!strcmp(name, "Image$$ER_RO$$Base"))
+128-//					value |= 1;
+129-				if (rel->r_offset >= header->codeBase && rel->r_offset < header->codeBase + header->codeSize) {
+130://					if (type == R_ARM_ABS32 || type == R_ARM_GLOB_DAT)
+131:					if (type != R_ARM_RELATIVE)
+132-						fixRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, value);
+133:					relocationList.addRelocation(rel->r_offset - header->codeBase, sym->st_value);
+134-				} else if (rel->r_offset >= header->dataBase && rel->r_offset < header->dataBase + header->dataSize + header->bssSize) {
+135://					if (type == R_ARM_ABS32)
+136:					if (type != R_ARM_RELATIVE)
+137-						fixRelocation(rel->r_offset - header->dataBase + header->dataOffset, out, value);
+138-					dataRelocationList.addRelocation(rel->r_offset - header->dataBase, sym->st_value);
+139-				} else {
+140:					printf("unhandled relocation of symbol %s\n", name);
+141-				}
+142-			} else {
+143-
+144-                std::string staticDll;
+145-                uint32_t staticOrdinal = 0;
+146-                bool hasStaticMarker = name && strstr(name, "#<DLL>");
+147-
+148-                if (hasStaticMarker) {
+149-                    if (!parseStaticImport(name, staticDll, staticOrdinal)) {
+150-                        fprintf(stderr, "Error: malformed static import symbol: %s\n", name);
+151-                        continue;
+152-                    }
+153-
+154:                    if (type != R_ARM_NONE) {
+155-                        if (rel->r_offset >= header->codeBase &&
+156-                            rel->r_offset < header->codeBase + header->codeSize) {
+157-                            fixImportRelocation(rel->r_offset - header->codeBase +
+158-                                                header->codeOffset, out, staticOrdinal);
+159-                            importList.addImport(staticDll.c_str(),
+160-                                                 rel->r_offset - header->codeBase);
+161-                        } else if (rel->r_offset >= header->dataBase &&
+162-                                   rel->r_offset < header->dataBase +
+163-                                                   header->dataSize + header->bssSize) {
+164:                            printf("Error: '%s' Import relocation does not refer to code segment.\n", name);
+165-                            fixImportRelocation(rel->r_offset - header->dataBase +
+166-                                                header->dataOffset, out, staticOrdinal);
+167-                            importList.addImport(staticDll.c_str(),
+168-                                                 rel->r_offset - header->dataBase);
+169-                        } else {
+170:                            printf("unhandled static import relocation of symbol %s\n", name);
+171-                        }
+172-                    }
+173-                } else {
+174-                    const char* dsoname = getDsoName(
+175-                        elf, sections->verneedHeader->sh_link, verneed,
+176-                        sections->verneedNum, verIndex);
+177-                    const char* dllname = getDllName(
+178-                        elf, sections->verneedHeader->sh_link, verneed,
+179-                        sections->verneedNum, verIndex);
+180-
+181:                    if (type != R_ARM_NONE) {
+182-                        if (!dsoname || !dllname) {
+183-                            fprintf(stderr,
+184-                                    "Error: no DSO/DLL version information for import '%s' (version index %u)\n",
+185-                                    name ? name : "(null)", (unsigned int)verIndex);
+186-                            continue;
+187-                        }
+188-
+189-                        if (rel->r_offset >= header->codeBase &&
+190-                            rel->r_offset < header->codeBase + header->codeSize) {
+191-                            fixImportRelocation(rel->r_offset - header->codeBase +
+192-                                                header->codeOffset, out, name, dsoname, libpath);
+193-                            importList.addImport(dllname, rel->r_offset - header->codeBase);
+194-                        } else if (rel->r_offset >= header->dataBase &&
+195-                                   rel->r_offset < header->dataBase +
+196-                                                   header->dataSize + header->bssSize) {
+197:                            printf("Error: '%s' Import relocation does not refer to code segment.\n", name);
+198-                            fixImportRelocation(rel->r_offset - header->dataBase +
+199-                                                header->dataOffset, out, name, dsoname, libpath);
+200-                            importList.addImport(dllname, rel->r_offset - header->dataBase);
+201-                        } else {
+202:                            printf("unhandled import relocation of symbol %s\n", name);
+203-                        }
+204-                    }
+205-                }
+206-			}
+207-		}
+208-	}
+209-}
+210-
+211-void findExports(Elf* elf, ExportList* exportList) {
+--
+711-		exportList.doSort();
+712-		if (defoutput)
+713-			exportList.writeDef(defoutput);
+714-		if (dso && !noexportlibrary)
+715-			exportList.writeDso(dso, linkas);
+716-		if (exportList.numExports() > 0) {
+717-			header.exportDirOffset = ftell(out) + 4;
+718-			header.exportDirCount = exportList.numExports();
+719-			uint32_t start = ftell(out);
+720:			exportList.write(out, &header, &relocationList);
+721-			uint32_t end = ftell(out);
+722-			header.codeSize += end - start;
+723-			header.textSize += end - start;
+724-		}
+725-	}
+726-
+727-
+728-	while ((section = elf_nextscn(elf, section)) != NULL) {
+729-		Elf32_Shdr* shdr;
+--
+784-	if (headerV.exceptionDescriptor)
+785-		headerV.exceptionDescriptor -= header.codeBase;
+786-	header.entryPoint = ehdr->e_entry - header.codeBase;
+787-
+788-	fseek(out, header.importOffset, SEEK_SET);
+789-	header.dllRefTableCount = importList.numLibraries();
+790-	importList.write(out);
+791-
+792-	header.codeRelocOffset = ftell(out);
+793:	relocationList.write(out, &header);
+794-	if (dataRelocationList.count() > 0) {
+795-		header.dataRelocOffset = ftell(out);
+796-		dataRelocationList.write(out, &header);
+797-	}
+798-
+799-	headerComp.uncompressedSize = ftell(out) - header.codeOffset;
+800-
+801-	elf_end(elf);
+802-	close(fd);
+----- FILE=/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp -----
+109-
+110-void freeElfData(Elf_Data* data) {
+111-#ifdef NO_ELF_RAWCHUNK
+112-	free(data->d_buf);
+113-	free(data);
+114-#endif
+115-}
+116-
+117-ImportList importList;
+118:RelocationList relocationList;
+119-RelocationList dataRelocationList;
+120-ExportList exportList;
+121-
+122-char* parseNameValue(const char* name, Elf32_Word* valuePtr) {
+123-	if (strncmp(name, "#<DLL>", 6))
+124-		return NULL;
+125-	name += 6;
+126-	const char* end = strstr(name, "#<\\DLL>");
+127-	if (!end)
+--
+211-		if (sym < symArray || sym >= symEnd)
+212-			continue;
+213-		const char* name = &strtabPtr[sym->st_name];
+214-		if (sym->st_value) {
+215-			// Does not occur?
+216-		} else {
+217-			Elf32_Word value;
+218-			char* dllname = parseNameValue(name, &value);
+219-			if (rel->r_offset >= header->codeBase && rel->r_offset < header->codeBase + header->codeSize) {
+220:				if (type == R_ARM_ABS32) {
+221-					fixImportRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, value);
+222-					importList.addImport(dllname, rel->r_offset - header->codeBase);
+223:				} else if (type == R_ARM_RABS22) {
+224-					value = fixRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, 0);
+225:					relocationList.addRelocation(rel->r_offset - header->codeBase, value);
+226-				} else {
+227-				}
+228-			} else if (rel->r_offset >= header->dataBase && rel->r_offset < header->dataBase + header->dataSize + header->bssSize) {
+229-				value = fixRelocation(rel->r_offset - header->dataBase + header->dataOffset, out, 0);
+230-				dataRelocationList.addRelocation(rel->r_offset - header->dataBase, value);
+231-			}
+232-			free(dllname);
+233-		}
+234-	}
+--
+616-	header.entryPoint = ehdr->e_entry - header.codeBase;
+617-
+618-	fseek(out, header.importOffset, SEEK_SET);
+619-	header.dllRefTableCount = importList.numLibraries();
+620-//	printf("writing imports at %x\n", ftell(out));
+621-	importList.write(out, false, false);
+622-
+623-//	printf("writing relocs at %x\n", ftell(out));
+624-	header.codeRelocOffset = ftell(out);
+625:	relocationList.write(out, &header);
+626-	if (dataRelocationList.count() > 0) {
+627-		header.dataRelocOffset = ftell(out);
+628-		dataRelocationList.write(out, &header);
+629-	}
+630-
+631-	headerComp.uncompressedSize = ftell(out) - header.codeOffset;
+632-
+633-	elf_end(elf);
+634-	close(fd);
+----- FILE=/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elfutils.h -----
+27-    your version.
+28-
+29-    Martin Storsjo
+30-    martin@martin.st
+31-*/
+32-
+33-#ifndef __ELFUTILS_H
+34-#define __ELFUTILS_H
+35-
+36:#ifndef R_ARM_NONE
+37:#define R_ARM_NONE      0
+38:#define R_ARM_ABS32     2
+39:#define R_ARM_GLOB_DAT  21
+40:#define R_ARM_RELATIVE  23
+41-#endif
+42:#ifndef R_ARM_RABS22
+43:#define R_ARM_RABS22	253
+44-#endif
+45-
+46-#include <libelf.h>
+47-
+48-bool getLibraryName(Elf_Data* verneed, Elf32_Word verneedNum, Elf32_Half index, Elf32_Verneed** needPtr, Elf32_Vernaux** auxPtr);
+49-const char* getDsoName(Elf* elf, size_t stringSection, Elf_Data* verneed, Elf32_Word verneedNum, Elf32_Half index);
+50-const char* getDllName(Elf* elf, size_t stringSection, Elf_Data* verneed, Elf32_Word verneedNum, Elf32_Half index);
+51-
+52-bool findSymbol(Elf* elf, Elf_Scn* section, Elf32_Shdr* shdr, const char* symbolName, Elf32_Sym** symPtr);
+
+7. SDK RELOCATION CONSTANTS AND REFERENCES
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/f32image.h:160:const TUint16 KTextRelocType            = (TUint16)0x1000;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/include/f32image.h:165:const TUint16 KDataRelocType            = (TUint16)0x2000;
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/compilation_config/armv5_abiv2.mk:226:# interpreted as either `R_ARM_REL32' or `R_ARM_ABS32', depending on the target. The following option
+/data/data/com.termux/files/home/symbian-sdks/S60_30/epoc32/tools/compilation_config/gcce.mk:227:# interpreted as either `R_ARM_REL32' or `R_ARM_ABS32', depending on the target. The following option
+
+8. ORIGINAL ELFTRAN DATA BRANCH
+646-						out, 0
+647-					);
+648-
+649-					relocationList.addRelocation(
+650-						rel->r_offset - header->codeBase, value
+651-					);
+652-				}
+653-
+654-			} else if (rel->r_offset >= header->dataBase &&
+655-				   rel->r_offset <
+656-				   header->dataBase + header->dataSize + header->bssSize) {
+657-
+658-				value = fixRelocation(
+659-					rel->r_offset - header->dataBase +
+660-					header->dataOffset,
+661-					out, 0
+662-				);
+663-
+664:				dataRelocationList.addRelocation(
+665-					rel->r_offset - header->dataBase, value
+666-				);
+667-			}
+668-
+669-			free(dllname);
+670-		}
+671-	}
+672-
+673-	fprintf(stderr, "elftran: DLL import libraries detected=%u\n",
+674-		(unsigned int)importList.numLibraries());
+675-
+676-	freeElfData(relData);
+677-	freeElfData(strtabData);
+678-	freeElfData(symtabData);
+679-	freeElfData(data);
+680-
+681-	return parseError;
+682-}
+683-
+684-int parseOptions(char** argv, int argc, E32ImageHeader* header, E32ImageHeaderComp* headerComp, E32ImageHeaderV* headerV, int* dlldata, const char** elfinput, const char** output, int* dumpFlags, bool* headersModified) {
+685-	for (int i = 1; i < argc; i++) {
+686-		const char* option = argv[i];
+687-		int requiredArgs = 0;
+688-
+689-		if (!strcmp(option, "-heap")) {
+690-			requiredArgs = 2;
+691-		} else if (!strcmp(option, "-sid") ||
+692-		           !strcmp(option, "-uid1") ||
+693-		           !strcmp(option, "-uid2") ||
+694-		           !strcmp(option, "-uid3") ||
+695-		           !strcmp(option, "-vid") ||
+696-		           !strcmp(option, "-capability") ||
+
+9. ORIGINAL ELFTRAN RELOCATION LIST WRITER
+175-		writeUint32(libraries[i]->offset, out);
+176-		writeUint32(libraries[i]->addresses.size(), out);
+177-		for (unsigned int j = 0; j < libraries[i]->addresses.size(); j++)
+178-			writeUint32(libraries[i]->addresses[j], out);
+179-	}
+180-	for (unsigned int i = 0; i < libraries.size(); i++)
+181-		fwrite(libraries[i]->name, 1, strlen(libraries[i]->name)+1, out);
+182-	for (unsigned int i = 0; i < padding; i++)
+183-		writeUint8(0, out);
+184-}
+185-
+186-
+187:void RelocationList::writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header) {
+188-	vector<Relocation>& relocations = sublists[prefix];
+189-	sort(relocations.begin(), relocations.end());
+190-	uint32_t relocPadding;
+191-	uint32_t relocSize = sublistSize(prefix, &relocPadding);
+192-	writeUint32(prefix, out);
+193-	writeUint32(relocSize, out);
+194-	for (unsigned int i = 0; i < relocations.size(); i++) {
+195-		uint16_t reloc = relocations[i].offset;
+196-		uint32_t addr = relocations[i].value;
+197-		if (addr >= header->codeBase && addr <= header->codeBase + header->codeSize) {
+198-			reloc |= KTextRelocType;
+199-		} else if (addr >= header->dataBase && addr <= header->dataBase + header->dataSize + header->bssSize) {
+200-			reloc |= KDataRelocType;
+201-		}
+202-		writeUint16(reloc, out);
+203-	}
+204-	for (unsigned int i = 0; i < relocPadding; i++)
+205-		writeUint8(0, out);
+206-}
+207-
+208:void RelocationList::write(FILE* out, E32ImageHeader* header) {
+209-	uint32_t size = 0;
+210-	uint32_t num = count();
+211-	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+212-		size += sublistSize(it->first);
+213-	writeUint32(size, out);
+214-	writeUint32(num, out);
+215-	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+216:		writeSublist(it->first, out, header);
+217-}
+218-
+219-
+220-
+221-void ExportList::addExport(const char* name, uint32_t addr, bool code, int size) {
+222-	for (unsigned int i = 0; i < exports.size(); i++) {
+223-		if (exports[i]->name && !strcmp(exports[i]->name, name)) {
+224-			exports[i]->address = addr;
+225-			if (!exports[i]->size) {
+226-				// Not initialized with proper data, replace it
+227-				exports[i]->code = code;
+228-				exports[i]->size = size;
+229-			}
+230-			return;
+231-		}
+232-	}
+233-	Export* exp = new Export(name, addr, code, size);
+234-	exports.push_back(exp);
+235-	if (epocVersion >= EPOC_VERSION_9_3)
+236-		fprintf(stderr, "Warning: New Symbol %s not found, export(s) not yet Frozen\n", name);
+237-}
+238-
+239-bool ExportList::warnMissing(const char* elfinput) {
+240-	bool missing = false;
+241-	for (unsigned int i = 0; i < exports.size(); i++) {
+242-		if (exports[i]->address == 0) {
+243-			fprintf(stderr, "Symbol %s Missing from ELF File: %s.\n", exports[i]->name, elfinput);
+244-			missing = true;
+245-		}
+246-	}
+247-	return missing;
+248-}
+249-
+250-void ExportList::write(FILE* out, E32ImageHeader* header, RelocationList* relocations) {
+251-	writeUint32(exports.size(), out);
+252-	for (unsigned int i = 0; i < exports.size(); i++) {
+253-		uint32_t addr = ftell(out) - header->codeOffset;
+254-		writeUint32(exports[i]->address, out);
+255:		relocations->addRelocation(addr, exports[i]->address);
+256-	}
+257-}
+258-
+259-void ExportList::writeDef(const char* filename) {
+260-	FILE* out = fopen(filename, "w");
+261-	fprintf(out, "EXPORTS\r\n");
+262-	for (unsigned int i = 0; i < exports.size(); i++) {
+263-		if (i == presetOrdinals)
+264-			fprintf(out, "; NEW:\r\n");
+265-		if (exports[i]->address == 0)
+266-			fprintf(out, "; MISSING:");
+267-		if (epocVersion <= EPOC_VERSION_9_1) { // S60 3.0 style
+268-			fprintf(out, "\t%s @ %d NONAME ; %s\r\n", exports[i]->name, i+1, exports[i]->code ? "CODE" : "DATA");
+269-		} else { // S60 3.1 and onwards
+270-			if (exports[i]->code)
+271-				fprintf(out, "\t%s @ %d NONAME\r\n", exports[i]->name, i+1);
+272-			else
+273-				fprintf(out, "\t%s @ %d NONAME DATA %d\r\n", exports[i]->name, i+1, exports[i]->size);
+274-		}
+275-	}
+276-	fprintf(out, "\r\n");
+277-	fclose(out);
+278-}
+279-
+280-
+281-void ExportList::writeDso(const char* filename, const char* soname) {
+282-	const char* sep = strrchr(filename, '/');
+283-	const char* basename = filename;
+284-	if (sep)
+285-		basename = sep + 1;
+286-	int fd = open(filename, O_RDWR | O_TRUNC | O_CREAT, 0666);
+287-	Elf* elf = elf_begin(fd, ELF_C_WRITE, NULL);
+288-	Elf32_Ehdr* ehdr = elf32_newehdr(elf);
+289-	uint8_t ident[] = { ELFMAG0, ELFMAG1, ELFMAG2, ELFMAG3, ELFCLASS32, ELFDATA2LSB, EV_CURRENT, ELFOSABI_NONE, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+290-	memcpy(ehdr->e_ident, ident, sizeof(ident));
+291-	ehdr->e_type = ET_DYN;
+292-	ehdr->e_machine = EM_ARM;
+293-	ehdr->e_version = EV_CURRENT;
+294-	ehdr->e_entry = 0;
+295-	ehdr->e_flags = EF_ARM_INTERWORK | 0x4000000;
+296-	Elf32_Phdr* phdr = elf32_newphdr(elf, 2);
+297-	Elf32_Phdr* phdrOrig = phdr;
+
+10. EXISTING FIXTURE RELOCATION TYPES
+ffb1f8949590034100e4fa47becc027be0825c3ad9927e2470278fc284f04e14  /data/data/com.termux/files/home/symbian-abi1-v83-work/v97-data-type/data_pointer.elf
+readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v83-work/v97-data-type/data_pointer.elf': unable to parse DT_HASH: virtual address is not in any segment: 0x1f0
+readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v83-work/v97-data-type/data_pointer.elf': unable to parse DT_STRTAB: virtual address is not in any segment: 0x46c
+readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v83-work/v97-data-type/data_pointer.elf': unable to parse DT_SYMTAB: virtual address is not in any segment: 0x2ac
+readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v83-work/v97-data-type/data_pointer.elf': unable to parse DT_JMPREL: virtual address is not in any segment: 0x690
+readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v83-work/v97-data-type/data_pointer.elf': unable to parse DT_REL: virtual address is not in any segment: 0x670
+
+Relocation section '.rel.dyn' at offset 0x670 contains 4 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000078  00000702 R_ARM_ABS32            000080b0   SymbianWideQ
+0000007c  00000a02 R_ARM_ABS32            00008098   SymbianWideA
+00000080  00000602 R_ARM_ABS32            000080a0   SymbianWideB
+00000084  00000502 R_ARM_ABS32            000080a8   SymbianWideR
+
+Relocation section '.rel.plt' at offset 0x690 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000094  00000f15 R_ARM_GLOB_DAT         00000088   __aeabi_uldivmod
+
+Relocation section '.relStubCode' at offset 0x698 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00008098  00000b02 R_ARM_ABS32            00000000   #<DLL>drtaeabi{000a0000}.dll#<\DLL>9d
+
+11. CHANGELOG SYMBIAN RELATIVE RELOCATION CONTEXT
+2-
+3-	Backport from mainline:
+4-	2005-05-17  Nick Clifton  <nickc@redhat.com>
+5-	* elf32-arm.c (elf32_arm_final_link_relocate): Gracefully handle
+6-	the situation where a symbol's section is not known but a section
+7:	relative R_ARM_RELATIVE reloc has to be generated for the Symbian
+8-	OS.
+9-
+10-2005-03-30  Julian Brown  <julian@codesourcery.com>
+11-
+12-	* bfd-in.h (bfd_is_arm_mapping_symbol_name): Add prototype.
+13-	* bfd-in2.h: Regenerate.
+14-	* elf32-arm.c (elf32_arm_is_target_special_symbol): Rename call to
+15-	bfd_is_arm_mapping_symbol_name.
+16-	(elf32_arm_output_symbol_hook): Likewise.
+--
+59-
+60-	* elf32-arm.c (elf32_arm_modify_segment_map): New function.
+61-	(elf32_arm_additional_program_headers): Likewise.
+62-	(elf_backend_modify_segment_map): Define.
+63-	(elf_backend_additional_program_headers): Likewise.
+64:	(elf32_arm_symbian_modify_segment_map): Use
+65-	elf32_arm_modify_segment_map.
+66-
+67-2005-03-16  Alan Modra  <amodra@bigpond.net.au>
+68-
+69-	* elf32-ppc.c (ppc_elf_create_linker_section): Set SEC_LINKER_CREATED
+70-	on section.  Correct comment, and add FIXME.
+71-	(ppc_elf_additional_program_headers): Don't bump header count for
+72-	interp.  Test SEC_ALLOC, not SEC_LOAD, and don't test size.
+73-	(ppc_elf_size_dynamic_sections): Don't strip sdata and sdata2, but
+--
+228-
+229-	PR 757
+230-	* elf-bfd.h (_bfd_elf_merge_symbol): Add a pointer to unsigned
+231-	int.
+232-
+233:	* elf32-sh-symbian.c (sh_symbian_relocate_section): Pass NULL
+234-	to _bfd_elf_merge_symbol.
+235-
+236-	* elflink.c (_bfd_elf_merge_symbol): Use the pointer to
+237-	unsigned int to return the alignment of the old common symbol
+238-	in the dynamic object.
+239-	(_bfd_elf_add_default_symbol): Pass NULL to
+240-	_bfd_elf_merge_symbol.
+241-	(elf_link_add_object_symbols): Pass &old_alignment to
+242-	_bfd_elf_merge_symbol. Get the alignment of the new common
+--
+266-	* elf-m10300.c (mn10300_elf_relax_section): Use section->id
+267-	instead of section pointer to identify.
+268-	* coff-h8300.c (h8300_reloc16_extra_cases): Likewise.  Allocate
+269-	the correct size buffer for local sym mangling too.
+270-	(h8300_bfd_link_add_symbols): Likewise.
+271:	* elf32-sh-symbian.c (sh_symbian_process_embedded_commands): Fix
+272-	warning.
+273-	* elf32-sh64.c (shmedia_prepare_reloc): Use %B and %p in error message
+274-	* elf32-xtensa.c (literal_value_hash): Warning fix.
+275-	* versados.c (process_otr): Warning fix.
+276-	(versados_canonicalize_reloc): Likewise.
+277-	* vms-gsd.c (_bfd_vms_slurp_gsd): Warning fix.
+278-	* vms.c (fill_section_ptr): Warning fix.
+279-
+280-2005-02-23  H.J. Lu  <hongjiu.lu@intel.com>
+--
+367-	* elf-eh-frame.c: Likewise.
+368-	* elf-strtab.c: Likewise.
+369-	* elf.c: Likewise.
+370-	* elf32-m68k.c: Likewise.
+371-	* elf32-ppc.c: Likewise.
+372:	* elf32-sh-symbian.c: Likewise.
+373-	* elf32-sh.c: Delete unnecessary prototypes.  Warning fixes.
+374-	* elf64-sh64.c: Likewise.
+375-	* peicode.h: Likewise.
+376-	* elf64-mmix.c: Warning fixes.
+377-	* elfcode.h: Likewise.
+378-	* elfxx-mips.c: Likewise.
+379-	* libbfd-in.h: Likewise.
+380-	* libbfd.c: Likewise.
+381-	* mach-o.c: Likewise.
+--
+810-
+811-	* configure: Regenerate to track ../gettext.m4.
+812-
+813-2005-01-31  Mark Mitchell  <mark@codesourcery.com>
+814-
+815:	* elf32-arm.c (elf32_arm_symbian_special_sections): Do not set
+816-	SHF_WRITE for .init_array, .fini_array, and .preinit_array.
+817-
+818-2005-01-31  Nick Clifton  <nickc@redhat.com>
+819-
+820-	* confg.bfd: Make targets scheduled for obsoletion (m68k-lynxos,
+821-	sparc-lynxos, vax-vms) be obsolete.
+822-
+823-2005-01-28  Daniel Jacobowitz  <dan@codesourcery.com>
+824-
+--
+845-	* configure: Regenerate to track ../gettext.m4 change.
+846-
+847-2005-01-25  Mark Mitchell  <mark@codesourcery.com>
+848-
+849-	* elf32-arm.c (elf_backend_default_use_rela_p): Define to zero for
+850:	SymbianOS.
+851-
+852-2005-01-25  Alexandre Oliva  <aoliva@redhat.com>
+853-
+854-	2004-12-10  Alexandre Oliva  <aoliva@redhat.com>
+855-	* elf32-frv.c (elf32_frv_relocate_section): Force local binding
+856-	for TLSMOFF.
+857-	* reloc.c: Add R_FRV_TLSMOFF.
+858-	* elf32-frv.c (elf32_frv_howto_table): Likewise.
+859-	(frv_reloc_map, frv_reloc_type_lookup): Map it.
+--
+1155-	(scan_unit_for_functions): Handle DW_AT_abstract_origin.
+1156-	(_bfd_dwarf2_find_nearest_line): Initialize info_ptr_unit.
+1157-
+1158-2004-12-31  Paul Brook  <paul@copdesourcery.com>
+1159-
+1160:	* elf32-arm.c (elf32_arm_symbian_plt_entry): Fix comment typo.
+1161-
+1162-2004-12-31  Alan Modra  <amodra@bigpond.net.au>
+1163-
+1164-	* reloc.c (BFD_RELOC_AVR_LDI, BFD_RELOC_AVR_6, BFD_RELOC_AVR_6_ADIW):
+1165-	Commit missing changes from 2004-12-22.
+1166-	* bfd-in2.h: Regenerate.
+1167-
+1168-2004-12-23  Tomer Levi  <Tomer.Levi@nsc.com>
+1169-
+--
+1456-	(xtensa_read_table_entries): Report such entries as errors.
+1457-
+1458-2004-11-11  Mark Mitchell  <mark@codesourcery.com>
+1459-
+1460-	* elf32-arm.c (elf32_arm_final_link_relocate): Correct logic for
+1461:	R_ARM_RELATIVE on Symbian OS.
+1462-
+1463-2004-11-09  Mark Mitchell  <mark@codesourcery.com>
+1464-
+1465-	* som.c (som_bfd_print_private_bfd_data): New function.
+1466-	(som_object_setup): Save the auxiliary header.  Don't assume that
+1467-	zero is an invalid entry point for a shared library.
+1468-	(som_object_p): Allocate the auxiliary header on the heap.
+1469-
+1470-	* elf32-arm.c (elf32_arm_begin_write_processing): Do not use a K&R
+1471-	declaration.
+1472:	(elf32_arm_symbian_modify_segment_map): Likewise.
+1473-
+1474-2004-11-09  Daniel Jacobowitz  <dan@debian.org>
+1475-
+1476-	From David Poole <daveml@mbuf.com>:
+1477-	* elf32-arm.c (elf32_arm_readonly_dynrelocs): New function.
+1478-	(elf32_arm_size_dynamic_sections): Call it.
+1479-
+1480-2004-11-09  Alan Modra  <amodra@bigpond.net.au>
+1481-
+--
+1485-	* po/SRC-POTFILES.in: Regenerate.
+1486-
+1487-2004-11-08  Mark Mitchell  <mark@codesourcery.com>
+1488-
+1489-	* elf32-arm.c (elf32_arm_final_link_relocate): When generating an
+1490:	R_ARM_RELATIVE relocation for Symbian OS, mention the section
+1491-	symbol in the relocation.
+1492-
+1493-2004-11-08  Inderpreet Singh  <inderpreetb@nioda.hcltech.com>
+1494-	    Vineet Sharma  <vineets@noida.hcltech.com>
+1495-
+1496-	* coff-maxq.c: New File.
+1497-	* cpu-maxq.c: New File.
+1498-	* coffcode.h: Likewise.
+1499-	* config.bfd: Likewise.
+--
+1521-	SYMBOL_CALLS_LOCAL and check for undefweak symbols with
+1522-	non-default visibility.
+1523-
+1524-2004-11-01  Mark Mitchell  <mark@codesourcery.com>
+1525-
+1526:	* elf32-arm.c (elf32_arm_symbian_begin_write_processing): Clear
+1527-	D_PAGED.
+1528:	(elf32_arm_symbian_modify_segment_map): Don't
+1529-	reset includes_filehdr and includes_phdrs here.
+1530-
+1531-2004-11-04  Daniel Jacobowitz  <dan@debian.org>
+1532-
+1533-	* Makefile.am (BFD32_BACKENDS, BFD32_BACKENDS_CFILES): Replace
+1534-	elfarm-nabi with elf32-arm.  Remove elfarm-oabi.
+1535-	(elf32-arm.lo): Replace elfarm-nabi.lo rule.  Remove elf32-arm.h
+1536-	dependency.
+1537-	* config.bfd: Move arm-*-oabi* and thumb-*-oabi* from obsolete list
+1538-	to a new removed list.  Remove normal configuration stanzas.
+1539:	* configure.in: (bfd_elf32_bigarm_vec, bfd_elf32_bigarm_symbian_vec)
+1540:	(bfd_elf32_littlearm_symbian_vec, bfd_elf32_littlearm_vec): Replace
+1541-	elfarm-nabi.lo with elf32-arm.lo.
+1542-	(bfd_elf32_bigarm_oabi_vec, bfd_elf32_littlearm_oabi_vec): Remove.
+1543-	* elf32-arm.c: Renamed from elfarm-nabi.c.  Inline elf32-arm.h.
+1544-	* elf32-arm.h: Remove.
+1545-	* elfarm-oabi.c: Remove.
+1546-	* targets.c (_bfd_target_vector): Remove bfd_elf32_bigarm_oabi_vec
+1547-	and bfd_elf32_littlearm_oabi_vec.
+1548-	* aclocal.m4, Makefile.in, configure, doc/Makefile.in: Regenerated.
+1549-
+--
+2499-	* elf32-i386.c: Likewise.
+2500-	* elf32-m32r.c: Likewise.
+2501-	* elf32-m68k.c: Likewise.
+2502-	* elf32-ppc.c: Likewise.
+2503-	* elf32-s390.c: Likewise.
+2504:	* elf32-sh-symbian.c: Likewise.
+2505-	* elf32-sh.c: Likewise.
+2506-	* elf32-sh64.c: Likewise.
+2507-	* elf32-sparc.c: Likewise.
+2508-	* elf32-vax.c: Likewise.
+2509-	* elf32-xtensa.c: Likewise.
+2510-	* elf64-alpha.c: Likewise.
+2511-	* elf64-hppa.c: Likewise.
+2512-	* elf64-ppc.c: Likewise.
+2513-	* elf64-s390.c: Likewise.
+--
+2608-	position to the .dynamic section if it is not loadable, but part
+2609-	of the PT_DYNAMIC segment.
+2610-	* elf32-arm.h (elf32_arm_finish_dynamic_sections): Use file
+
+12. FINAL BASELINE HASHES
+9811f421a5981d8af263441a0b43d90b31aab3e73d24f7b0e8ad41dcea22684b  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/elftran.cpp
+acba3be9227f03a0cf6bf0619e63177ec17c78ebe46e9d45dae386cecb090b59  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/elftran
+164892d96ed65d6e81a0ce4f86bd4a82acec323e3890bfd20bcf436c7822a3ea  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/reloc.cpp
+5df0f234bf874d42e33fbd9465173670356985ed8e0eb77bee1e182ec7edea28  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/reloc.h
+
+V101_REPORT_COMPLETE
+REPORT=/storage/emulated/0/SYMBIAN_ELFTRAN_RELOCATION_ABI_V101.TXT
+============================================================
