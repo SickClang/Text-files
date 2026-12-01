@@ -1,0 +1,1846 @@
+============================================================
+SYMBIAN ELFTRAN BSS RELOCATION WRITER AUDIT V142
+Tue Dec  1 17:40:54 CET 2026
+Linux localhost 4.19.157-perf+ #1 SMP PREEMPT Fri Feb 27 17:21:33 CST 2026 aarch64 Android
+BASE=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32
+WORK=/data/data/com.termux/files/home/symbian-abi1-v142-work
+============================================================
+
+1. SOURCE AND BINARY HASHES
+b3a94d552fe178ac1a9e350baa8fad3a82684d72232808ca6c612fc63f18d0e7  /data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/elftran
+4e27537a24104805153500060e8d6bf1efed3005d48ead648bedd7a32713b3d2  /data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/elftran.cpp
+ff22d023a7f9f31c49d196ca6533c76a66cd6c8a51d63dd65999de87e516cc8b  /data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/reloc.cpp
+233683d98a2289e886ef3a32fc34eb741fa3d5001bacf5f531a9ae50bddcb20d  /data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/reloc.h
+6b4a3ee4b4bf9ad4bc399032fb108ca0afa996d5db1bbdaa48975f322d17f8c1  /data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/e32image.cpp
+53306af19ebe11f102896d0ec09113a374c2a3ed1b53743a91ae22667d2737f3  /data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/e32image.h
+70e803379eaf334d6ce373bc1af1642515531e312be71e80e41f7cfb1ddf9bd6  /data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/elfutils.h
+
+2. RELOCATION WRITER SYMBOLS AND CONSTANTS
+133:					relocationList.addRelocation(rel->r_offset - header->codeBase, sym->st_value);
+138:					dataRelocationList.addRelocation(rel->r_offset - header->dataBase, sym->st_value);
+638:						relocationList.addRelocation(off, symbolValue);
+671:						dataRelocationList.addRelocation(off, symbolValue);
+722:						relocationList.addRelocation(off, result);
+759:					dataRelocationList.addRelocation(off, value);
+259:void RelocationList::writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header) {
+263:	uint32_t relocSize = sublistSize(prefix, &relocPadding);
+270:			reloc |= KTextRelocType;
+272:			reloc |= KDataRelocType;
+280:void RelocationList::write(FILE* out, E32ImageHeader* header) {
+284:		size += sublistSize(it->first);
+288:		writeSublist(it->first, out, header);
+327:		relocations->addRelocation(addr, exports[i]->address);
+137:#define KTextRelocType		0x1000
+138:#define KDataRelocType		0x2000
+142:	void addRelocation(uint32_t offset, uint32_t value) {
+147:	uint32_t sublistSize(uint32_t prefix, uint32_t* padding = NULL) {
+156:	void writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header);
+
+3. RELOCATION WRITER IMPLEMENTATION CONTEXT
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/bindiff.cpp
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/caseinsensitive.cpp
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/checksum.cpp
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/compress.cpp
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/decompress.cpp
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/e32image.cpp
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/elf2e32.cpp
+----- LINES 121-165 -----
+		Elf32_Sym* sym = &symArray[index];
+		Elf32_Half verIndex = ver[index];
+		if (sym >= symArray && sym < endSym) {
+			const char* name = elf_strptr(elf, sections->dynsymHeader->sh_link, symArray[index].st_name);
+			if (sym->st_shndx) {
+				Elf32_Addr value = sym->st_value;
+//				if (!strcmp(name, "Image$$ER_RO$$Base"))
+//					value |= 1;
+				if (rel->r_offset >= header->codeBase && rel->r_offset < header->codeBase + header->codeSize) {
+//					if (type == R_ARM_ABS32 || type == R_ARM_GLOB_DAT)
+					if (type != R_ARM_RELATIVE)
+						fixRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, value);
+					relocationList.addRelocation(rel->r_offset - header->codeBase, sym->st_value);
+				} else if (rel->r_offset >= header->dataBase && rel->r_offset < header->dataBase + header->dataSize + header->bssSize) {
+//					if (type == R_ARM_ABS32)
+					if (type != R_ARM_RELATIVE)
+						fixRelocation(rel->r_offset - header->dataBase + header->dataOffset, out, value);
+					dataRelocationList.addRelocation(rel->r_offset - header->dataBase, sym->st_value);
+				} else {
+					printf("unhandled relocation of symbol %s\n", name);
+				}
+			} else {
+
+                std::string staticDll;
+                uint32_t staticOrdinal = 0;
+                bool hasStaticMarker = name && strstr(name, "#<DLL>");
+
+                if (hasStaticMarker) {
+                    if (!parseStaticImport(name, staticDll, staticOrdinal)) {
+                        fprintf(stderr, "Error: malformed static import symbol: %s\n", name);
+                        continue;
+                    }
+
+                    if (type != R_ARM_NONE) {
+                        if (rel->r_offset >= header->codeBase &&
+                            rel->r_offset < header->codeBase + header->codeSize) {
+                            fixImportRelocation(rel->r_offset - header->codeBase +
+                                                header->codeOffset, out, staticOrdinal);
+                            importList.addImport(staticDll.c_str(),
+                                                 rel->r_offset - header->codeBase);
+                        } else if (rel->r_offset >= header->dataBase &&
+                                   rel->r_offset < header->dataBase +
+                                                   header->dataSize + header->bssSize) {
+                            printf("Error: '%s' Import relocation does not refer to code segment.\n", name);
+                            fixImportRelocation(rel->r_offset - header->dataBase +
+----- LINES 126-170 -----
+				Elf32_Addr value = sym->st_value;
+//				if (!strcmp(name, "Image$$ER_RO$$Base"))
+//					value |= 1;
+				if (rel->r_offset >= header->codeBase && rel->r_offset < header->codeBase + header->codeSize) {
+//					if (type == R_ARM_ABS32 || type == R_ARM_GLOB_DAT)
+					if (type != R_ARM_RELATIVE)
+						fixRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, value);
+					relocationList.addRelocation(rel->r_offset - header->codeBase, sym->st_value);
+				} else if (rel->r_offset >= header->dataBase && rel->r_offset < header->dataBase + header->dataSize + header->bssSize) {
+//					if (type == R_ARM_ABS32)
+					if (type != R_ARM_RELATIVE)
+						fixRelocation(rel->r_offset - header->dataBase + header->dataOffset, out, value);
+					dataRelocationList.addRelocation(rel->r_offset - header->dataBase, sym->st_value);
+				} else {
+					printf("unhandled relocation of symbol %s\n", name);
+				}
+			} else {
+
+                std::string staticDll;
+                uint32_t staticOrdinal = 0;
+                bool hasStaticMarker = name && strstr(name, "#<DLL>");
+
+                if (hasStaticMarker) {
+                    if (!parseStaticImport(name, staticDll, staticOrdinal)) {
+                        fprintf(stderr, "Error: malformed static import symbol: %s\n", name);
+                        continue;
+                    }
+
+                    if (type != R_ARM_NONE) {
+                        if (rel->r_offset >= header->codeBase &&
+                            rel->r_offset < header->codeBase + header->codeSize) {
+                            fixImportRelocation(rel->r_offset - header->codeBase +
+                                                header->codeOffset, out, staticOrdinal);
+                            importList.addImport(staticDll.c_str(),
+                                                 rel->r_offset - header->codeBase);
+                        } else if (rel->r_offset >= header->dataBase &&
+                                   rel->r_offset < header->dataBase +
+                                                   header->dataSize + header->bssSize) {
+                            printf("Error: '%s' Import relocation does not refer to code segment.\n", name);
+                            fixImportRelocation(rel->r_offset - header->dataBase +
+                                                header->dataOffset, out, staticOrdinal);
+                            importList.addImport(staticDll.c_str(),
+                                                 rel->r_offset - header->dataBase);
+                        } else {
+                            printf("unhandled static import relocation of symbol %s\n", name);
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/elftran.cpp
+----- LINES 626-670 -----
+							fprintf(stderr, "elftran: code relocation crosses code boundary\n");
+							parseError = 1;
+							break;
+						}
+						if (type != R_ARM_RELATIVE) {
+							if (!safeFixRelocation(off + header->codeOffset,
+									out, symbolValue, NULL)) {
+								fprintf(stderr, "elftran: safe code relocation write failed\n");
+								parseError = 1;
+								break;
+							}
+						}
+						relocationList.addRelocation(off, symbolValue);
+						continue;
+					}
+				}
+
+				if (target >= header->dataBase) {
+					uint32_t off = target - header->dataBase;
+					uint64_t total = (uint64_t)header->dataSize + header->bssSize;
+
+					if ((uint64_t)off < total) {
+						if (off < header->dataSize) {
+							if (header->dataSize - off < 4) {
+								fprintf(stderr, "elftran: data relocation crosses initialized-data/BSS boundary\n");
+								parseError = 1;
+								break;
+							}
+							if (type != R_ARM_RELATIVE) {
+								if (!safeFixRelocation(off + header->dataOffset,
+										out, symbolValue, NULL)) {
+									fprintf(stderr, "elftran: safe data relocation write failed\n");
+									parseError = 1;
+									break;
+								}
+							}
+						} else {
+							uint32_t bssOff = off - header->dataSize;
+							if ((uint64_t)bssOff + 4 > header->bssSize) {
+								fprintf(stderr, "elftran: BSS relocation exceeds BSS boundary\n");
+								parseError = 1;
+								break;
+							}
+							/* BSS is zero-filled by the loader; never file-patch it. */
+						}
+----- LINES 659-703 -----
+									break;
+								}
+							}
+						} else {
+							uint32_t bssOff = off - header->dataSize;
+							if ((uint64_t)bssOff + 4 > header->bssSize) {
+								fprintf(stderr, "elftran: BSS relocation exceeds BSS boundary\n");
+								parseError = 1;
+								break;
+							}
+							/* BSS is zero-filled by the loader; never file-patch it. */
+						}
+						dataRelocationList.addRelocation(off, symbolValue);
+						continue;
+					}
+				}
+
+				fprintf(stderr, "elftran: defined-symbol relocation outside code/data: %s\n", name);
+				parseError = 1;
+				break;
+			}
+
+			Elf32_Word value = 0;
+			char* dllname = parseNameValue(name, &value);
+			uint32_t target = rel->r_offset;
+
+			if (target >= header->codeBase) {
+				uint32_t off = target - header->codeBase;
+				if (off < header->codeSize) {
+					if (header->codeSize - off < 4) {
+						fprintf(stderr, "elftran: undefined code relocation crosses code boundary\n");
+						free(dllname);
+						parseError = 1;
+						break;
+					}
+
+					if (type == R_ARM_ABS32) {
+						if (dllname && *dllname) {
+							if (!safeFixImportRelocation(off + header->codeOffset,
+									out, value)) {
+								fprintf(stderr, "elftran: safe import relocation write failed\n");
+								free(dllname);
+								parseError = 1;
+								break;
+							}
+----- LINES 710-754 -----
+								"elftran: undefined ABS32 symbol without DLL marker: %s\n",
+								name);
+						}
+					} else if (type == R_ARM_RABS22) {
+						uint32_t result = 0;
+						if (!safeFixRelocation(off + header->codeOffset,
+								out, 0, &result)) {
+							fprintf(stderr, "elftran: safe RABS22 relocation failed\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+						relocationList.addRelocation(off, result);
+					}
+					free(dllname);
+					continue;
+				}
+			}
+
+			if (target >= header->dataBase) {
+				uint32_t off = target - header->dataBase;
+				uint64_t total = (uint64_t)header->dataSize + header->bssSize;
+
+				if ((uint64_t)off < total) {
+					if (off < header->dataSize) {
+						if (header->dataSize - off < 4) {
+							fprintf(stderr, "elftran: undefined data relocation crosses initialized-data/BSS boundary\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+						if (!safeFixRelocation(off + header->dataOffset,
+								out, 0, &value)) {
+							fprintf(stderr, "elftran: safe undefined data relocation failed\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+					} else {
+						uint32_t bssOff = off - header->dataSize;
+						if ((uint64_t)bssOff + 4 > header->bssSize) {
+							fprintf(stderr, "elftran: undefined BSS relocation exceeds BSS boundary\n");
+							free(dllname);
+							parseError = 1;
+							break;
+----- LINES 747-791 -----
+						}
+					} else {
+						uint32_t bssOff = off - header->dataSize;
+						if ((uint64_t)bssOff + 4 > header->bssSize) {
+							fprintf(stderr, "elftran: undefined BSS relocation exceeds BSS boundary\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+						value = 0;
+						/* BSS has no file-backed bytes. */
+					}
+					dataRelocationList.addRelocation(off, value);
+					free(dllname);
+					continue;
+				}
+			}
+
+			fprintf(stderr, "elftran: undefined-symbol relocation outside code/data: %s\n", name);
+			free(dllname);
+			parseError = 1;
+			break;
+		}
+	}
+
+	fprintf(stderr, "elftran: DLL import libraries detected=%u\n",
+		(unsigned int)importList.numLibraries());
+
+	freeElfData(relData);
+	freeElfData(strtabData);
+	freeElfData(symtabData);
+	freeElfData(data);
+
+	return parseError;
+}
+
+int parseOptions(char** argv, int argc, E32ImageHeader* header, E32ImageHeaderComp* headerComp, E32ImageHeaderV* headerV, int* dlldata, const char** elfinput, const char** output, int* dumpFlags, bool* headersModified) {
+	for (int i = 1; i < argc; i++) {
+		const char* option = argv[i];
+		int requiredArgs = 0;
+
+		if (!strcmp(option, "-heap")) {
+			requiredArgs = 2;
+		} else if (!strcmp(option, "-sid") ||
+		           !strcmp(option, "-uid1") ||
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/elfutils.cpp
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/epocversion.cpp
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/gendirective.cpp
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/genstubs.cpp
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/getexports.cpp
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/reloc.cpp
+----- LINES 247-291 -----
+		writeUint32(libraries[i]->offset, out);
+		writeUint32(libraries[i]->addresses.size(), out);
+		for (unsigned int j = 0; j < libraries[i]->addresses.size(); j++)
+			writeUint32(libraries[i]->addresses[j], out);
+	}
+	for (unsigned int i = 0; i < libraries.size(); i++)
+		fwrite(libraries[i]->name, 1, strlen(libraries[i]->name)+1, out);
+	for (unsigned int i = 0; i < padding; i++)
+		writeUint8(0, out);
+}
+
+
+void RelocationList::writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header) {
+	vector<Relocation>& relocations = sublists[prefix];
+	sort(relocations.begin(), relocations.end());
+	uint32_t relocPadding;
+	uint32_t relocSize = sublistSize(prefix, &relocPadding);
+	writeUint32(prefix, out);
+	writeUint32(relocSize, out);
+	for (unsigned int i = 0; i < relocations.size(); i++) {
+		uint16_t reloc = relocations[i].offset;
+		uint32_t addr = relocations[i].value;
+		if (addr >= header->codeBase && addr <= header->codeBase + header->codeSize) {
+			reloc |= KTextRelocType;
+		} else if (addr >= header->dataBase && addr <= header->dataBase + header->dataSize + header->bssSize) {
+			reloc |= KDataRelocType;
+		}
+		writeUint16(reloc, out);
+	}
+	for (unsigned int i = 0; i < relocPadding; i++)
+		writeUint8(0, out);
+}
+
+void RelocationList::write(FILE* out, E32ImageHeader* header) {
+	uint32_t size = 0;
+	uint32_t num = count();
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		size += sublistSize(it->first);
+	writeUint32(size, out);
+	writeUint32(num, out);
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		writeSublist(it->first, out, header);
+}
+
+
+----- LINES 251-295 -----
+	}
+	for (unsigned int i = 0; i < libraries.size(); i++)
+		fwrite(libraries[i]->name, 1, strlen(libraries[i]->name)+1, out);
+	for (unsigned int i = 0; i < padding; i++)
+		writeUint8(0, out);
+}
+
+
+void RelocationList::writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header) {
+	vector<Relocation>& relocations = sublists[prefix];
+	sort(relocations.begin(), relocations.end());
+	uint32_t relocPadding;
+	uint32_t relocSize = sublistSize(prefix, &relocPadding);
+	writeUint32(prefix, out);
+	writeUint32(relocSize, out);
+	for (unsigned int i = 0; i < relocations.size(); i++) {
+		uint16_t reloc = relocations[i].offset;
+		uint32_t addr = relocations[i].value;
+		if (addr >= header->codeBase && addr <= header->codeBase + header->codeSize) {
+			reloc |= KTextRelocType;
+		} else if (addr >= header->dataBase && addr <= header->dataBase + header->dataSize + header->bssSize) {
+			reloc |= KDataRelocType;
+		}
+		writeUint16(reloc, out);
+	}
+	for (unsigned int i = 0; i < relocPadding; i++)
+		writeUint8(0, out);
+}
+
+void RelocationList::write(FILE* out, E32ImageHeader* header) {
+	uint32_t size = 0;
+	uint32_t num = count();
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		size += sublistSize(it->first);
+	writeUint32(size, out);
+	writeUint32(num, out);
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		writeSublist(it->first, out, header);
+}
+
+
+
+void ExportList::addExport(const char* name, uint32_t addr, bool code, int size) {
+	for (unsigned int i = 0; i < exports.size(); i++) {
+		if (exports[i]->name && !strcmp(exports[i]->name, name)) {
+----- LINES 258-302 -----
+
+void RelocationList::writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header) {
+	vector<Relocation>& relocations = sublists[prefix];
+	sort(relocations.begin(), relocations.end());
+	uint32_t relocPadding;
+	uint32_t relocSize = sublistSize(prefix, &relocPadding);
+	writeUint32(prefix, out);
+	writeUint32(relocSize, out);
+	for (unsigned int i = 0; i < relocations.size(); i++) {
+		uint16_t reloc = relocations[i].offset;
+		uint32_t addr = relocations[i].value;
+		if (addr >= header->codeBase && addr <= header->codeBase + header->codeSize) {
+			reloc |= KTextRelocType;
+		} else if (addr >= header->dataBase && addr <= header->dataBase + header->dataSize + header->bssSize) {
+			reloc |= KDataRelocType;
+		}
+		writeUint16(reloc, out);
+	}
+	for (unsigned int i = 0; i < relocPadding; i++)
+		writeUint8(0, out);
+}
+
+void RelocationList::write(FILE* out, E32ImageHeader* header) {
+	uint32_t size = 0;
+	uint32_t num = count();
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		size += sublistSize(it->first);
+	writeUint32(size, out);
+	writeUint32(num, out);
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		writeSublist(it->first, out, header);
+}
+
+
+
+void ExportList::addExport(const char* name, uint32_t addr, bool code, int size) {
+	for (unsigned int i = 0; i < exports.size(); i++) {
+		if (exports[i]->name && !strcmp(exports[i]->name, name)) {
+			exports[i]->address = addr;
+			if (!exports[i]->size) {
+				// Not initialized with proper data, replace it
+				exports[i]->code = code;
+				exports[i]->size = size;
+			}
+			return;
+----- LINES 260-304 -----
+	vector<Relocation>& relocations = sublists[prefix];
+	sort(relocations.begin(), relocations.end());
+	uint32_t relocPadding;
+	uint32_t relocSize = sublistSize(prefix, &relocPadding);
+	writeUint32(prefix, out);
+	writeUint32(relocSize, out);
+	for (unsigned int i = 0; i < relocations.size(); i++) {
+		uint16_t reloc = relocations[i].offset;
+		uint32_t addr = relocations[i].value;
+		if (addr >= header->codeBase && addr <= header->codeBase + header->codeSize) {
+			reloc |= KTextRelocType;
+		} else if (addr >= header->dataBase && addr <= header->dataBase + header->dataSize + header->bssSize) {
+			reloc |= KDataRelocType;
+		}
+		writeUint16(reloc, out);
+	}
+	for (unsigned int i = 0; i < relocPadding; i++)
+		writeUint8(0, out);
+}
+
+void RelocationList::write(FILE* out, E32ImageHeader* header) {
+	uint32_t size = 0;
+	uint32_t num = count();
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		size += sublistSize(it->first);
+	writeUint32(size, out);
+	writeUint32(num, out);
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		writeSublist(it->first, out, header);
+}
+
+
+
+void ExportList::addExport(const char* name, uint32_t addr, bool code, int size) {
+	for (unsigned int i = 0; i < exports.size(); i++) {
+		if (exports[i]->name && !strcmp(exports[i]->name, name)) {
+			exports[i]->address = addr;
+			if (!exports[i]->size) {
+				// Not initialized with proper data, replace it
+				exports[i]->code = code;
+				exports[i]->size = size;
+			}
+			return;
+		}
+	}
+----- LINES 268-312 -----
+		uint32_t addr = relocations[i].value;
+		if (addr >= header->codeBase && addr <= header->codeBase + header->codeSize) {
+			reloc |= KTextRelocType;
+		} else if (addr >= header->dataBase && addr <= header->dataBase + header->dataSize + header->bssSize) {
+			reloc |= KDataRelocType;
+		}
+		writeUint16(reloc, out);
+	}
+	for (unsigned int i = 0; i < relocPadding; i++)
+		writeUint8(0, out);
+}
+
+void RelocationList::write(FILE* out, E32ImageHeader* header) {
+	uint32_t size = 0;
+	uint32_t num = count();
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		size += sublistSize(it->first);
+	writeUint32(size, out);
+	writeUint32(num, out);
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		writeSublist(it->first, out, header);
+}
+
+
+
+void ExportList::addExport(const char* name, uint32_t addr, bool code, int size) {
+	for (unsigned int i = 0; i < exports.size(); i++) {
+		if (exports[i]->name && !strcmp(exports[i]->name, name)) {
+			exports[i]->address = addr;
+			if (!exports[i]->size) {
+				// Not initialized with proper data, replace it
+				exports[i]->code = code;
+				exports[i]->size = size;
+			}
+			return;
+		}
+	}
+	Export* exp = new Export(name, addr, code, size);
+	exports.push_back(exp);
+	if (epocVersion >= EPOC_VERSION_9_3)
+		fprintf(stderr, "Warning: New Symbol %s not found, export(s) not yet Frozen\n", name);
+}
+
+bool ExportList::warnMissing(const char* elfinput) {
+	bool missing = false;
+----- LINES 272-316 -----
+			reloc |= KDataRelocType;
+		}
+		writeUint16(reloc, out);
+	}
+	for (unsigned int i = 0; i < relocPadding; i++)
+		writeUint8(0, out);
+}
+
+void RelocationList::write(FILE* out, E32ImageHeader* header) {
+	uint32_t size = 0;
+	uint32_t num = count();
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		size += sublistSize(it->first);
+	writeUint32(size, out);
+	writeUint32(num, out);
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		writeSublist(it->first, out, header);
+}
+
+
+
+void ExportList::addExport(const char* name, uint32_t addr, bool code, int size) {
+	for (unsigned int i = 0; i < exports.size(); i++) {
+		if (exports[i]->name && !strcmp(exports[i]->name, name)) {
+			exports[i]->address = addr;
+			if (!exports[i]->size) {
+				// Not initialized with proper data, replace it
+				exports[i]->code = code;
+				exports[i]->size = size;
+			}
+			return;
+		}
+	}
+	Export* exp = new Export(name, addr, code, size);
+	exports.push_back(exp);
+	if (epocVersion >= EPOC_VERSION_9_3)
+		fprintf(stderr, "Warning: New Symbol %s not found, export(s) not yet Frozen\n", name);
+}
+
+bool ExportList::warnMissing(const char* elfinput) {
+	bool missing = false;
+	for (unsigned int i = 0; i < exports.size(); i++) {
+		if (exports[i]->address == 0) {
+			fprintf(stderr, "Symbol %s Missing from ELF File: %s.\n", exports[i]->name, elfinput);
+			missing = true;
+----- LINES 276-320 -----
+	for (unsigned int i = 0; i < relocPadding; i++)
+		writeUint8(0, out);
+}
+
+void RelocationList::write(FILE* out, E32ImageHeader* header) {
+	uint32_t size = 0;
+	uint32_t num = count();
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		size += sublistSize(it->first);
+	writeUint32(size, out);
+	writeUint32(num, out);
+	for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+		writeSublist(it->first, out, header);
+}
+
+
+
+void ExportList::addExport(const char* name, uint32_t addr, bool code, int size) {
+	for (unsigned int i = 0; i < exports.size(); i++) {
+		if (exports[i]->name && !strcmp(exports[i]->name, name)) {
+			exports[i]->address = addr;
+			if (!exports[i]->size) {
+				// Not initialized with proper data, replace it
+				exports[i]->code = code;
+				exports[i]->size = size;
+			}
+			return;
+		}
+	}
+	Export* exp = new Export(name, addr, code, size);
+	exports.push_back(exp);
+	if (epocVersion >= EPOC_VERSION_9_3)
+		fprintf(stderr, "Warning: New Symbol %s not found, export(s) not yet Frozen\n", name);
+}
+
+bool ExportList::warnMissing(const char* elfinput) {
+	bool missing = false;
+	for (unsigned int i = 0; i < exports.size(); i++) {
+		if (exports[i]->address == 0) {
+			fprintf(stderr, "Symbol %s Missing from ELF File: %s.\n", exports[i]->name, elfinput);
+			missing = true;
+		}
+	}
+	return missing;
+}
+----- LINES 315-359 -----
+			fprintf(stderr, "Symbol %s Missing from ELF File: %s.\n", exports[i]->name, elfinput);
+			missing = true;
+		}
+	}
+	return missing;
+}
+
+void ExportList::write(FILE* out, E32ImageHeader* header, RelocationList* relocations) {
+	writeUint32(exports.size(), out);
+	for (unsigned int i = 0; i < exports.size(); i++) {
+		uint32_t addr = ftell(out) - header->codeOffset;
+		writeUint32(exports[i]->address, out);
+		relocations->addRelocation(addr, exports[i]->address);
+	}
+}
+
+void ExportList::writeDef(const char* filename) {
+	FILE* out = fopen(filename, "w");
+	fprintf(out, "EXPORTS\r\n");
+	for (unsigned int i = 0; i < exports.size(); i++) {
+		if (i == presetOrdinals)
+			fprintf(out, "; NEW:\r\n");
+		if (exports[i]->address == 0)
+			fprintf(out, "; MISSING:");
+		if (epocVersion <= EPOC_VERSION_9_1) { // S60 3.0 style
+			fprintf(out, "\t%s @ %d NONAME ; %s\r\n", exports[i]->name, i+1, exports[i]->code ? "CODE" : "DATA");
+		} else { // S60 3.1 and onwards
+			if (exports[i]->code)
+				fprintf(out, "\t%s @ %d NONAME\r\n", exports[i]->name, i+1);
+			else
+				fprintf(out, "\t%s @ %d NONAME DATA %d\r\n", exports[i]->name, i+1, exports[i]->size);
+		}
+	}
+	fprintf(out, "\r\n");
+	fclose(out);
+}
+
+
+void ExportList::writeDso(const char* filename, const char* soname) {
+	const char* sep = strrchr(filename, '/');
+	const char* basename = filename;
+	if (sep)
+		basename = sep + 1;
+	int fd = open(filename, O_RDWR | O_TRUNC | O_CREAT, 0666);
+	Elf* elf = elf_begin(fd, ELF_C_WRITE, NULL);
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/caseinsensitive.h
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/crc.h
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/e32image.h
+----- LINES 125-169 -----
+#define KImageDebuggable	0x00000800
+#define KImageDataUnpaged	0x00001000
+#define KImageDataPaged		0x00002000
+#define KImageSMPSafe		0x00004000
+#define EPriorityForeground	350
+#define ECpuArmV4		0x2000
+#define ECpuArmV5		0x2001
+#define KImageHdr_ExpD_NoHoles		0x00
+#define KImageHdr_ExpD_FullBitmap	0x01
+#define KImageHdr_ExpD_SparseBitmap8	0x02
+#define KImageHdr_ExpD_Xip		0xff
+#define KImageCrcInitialiser	0xc90fdaa2
+#define KTextRelocType		0x1000
+#define KDataRelocType		0x2000
+
+#define KUidCompressionDeflate	0x101f7afc
+
+uint32_t uidCrc(uint32_t uid1, uint32_t uid2, uint32_t uid3);
+
+void finalizeE32Image(FILE* out, E32ImageHeader* header, const E32ImageHeaderComp* headerComp, const E32ImageHeaderV* headerV, const char* filename, bool compress = true);
+
+#define KDumpFlagHeader 1
+#define KDumpFlagSecurity 2
+#define KDumpFlagCode 4
+#define KDumpFlagData 8
+#define KDumpFlagExport 16
+#define KDumpFlagImport 32
+
+void dumpE32Image(const char* filename, FILE* in, int flags, const E32ImageHeader* header, const E32ImageHeaderComp* headerComp, const E32ImageHeaderV* headerV);
+
+#endif
+----- LINES 126-170 -----
+#define KImageDataUnpaged	0x00001000
+#define KImageDataPaged		0x00002000
+#define KImageSMPSafe		0x00004000
+#define EPriorityForeground	350
+#define ECpuArmV4		0x2000
+#define ECpuArmV5		0x2001
+#define KImageHdr_ExpD_NoHoles		0x00
+#define KImageHdr_ExpD_FullBitmap	0x01
+#define KImageHdr_ExpD_SparseBitmap8	0x02
+#define KImageHdr_ExpD_Xip		0xff
+#define KImageCrcInitialiser	0xc90fdaa2
+#define KTextRelocType		0x1000
+#define KDataRelocType		0x2000
+
+#define KUidCompressionDeflate	0x101f7afc
+
+uint32_t uidCrc(uint32_t uid1, uint32_t uid2, uint32_t uid3);
+
+void finalizeE32Image(FILE* out, E32ImageHeader* header, const E32ImageHeaderComp* headerComp, const E32ImageHeaderV* headerV, const char* filename, bool compress = true);
+
+#define KDumpFlagHeader 1
+#define KDumpFlagSecurity 2
+#define KDumpFlagCode 4
+#define KDumpFlagData 8
+#define KDumpFlagExport 16
+#define KDumpFlagImport 32
+
+void dumpE32Image(const char* filename, FILE* in, int flags, const E32ImageHeader* header, const E32ImageHeaderComp* headerComp, const E32ImageHeaderV* headerV);
+
+#endif
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/elfutils.h
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/epocversion.h
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/reloc.h
+----- LINES 130-174 -----
+	class Relocation {
+	public:
+		Relocation(uint16_t off, uint32_t val) {
+			offset = off;
+			value = val;
+		}
+		uint16_t offset;
+		uint32_t value;
+		bool operator<(const Relocation& reloc) const {
+			return offset < reloc.offset;
+		}
+	};
+	void addRelocation(uint32_t offset, uint32_t value) {
+//		relocations.push_back(Relocation(offset, value));
+		uint32_t prefix = offset & 0xfffff000;
+		sublists[prefix].push_back(Relocation(offset & 0xfff, value));
+	}
+	uint32_t sublistSize(uint32_t prefix, uint32_t* padding = NULL) {
+		const vector<Relocation>& relocations = sublists[prefix];
+		uint32_t relocSize = 8 + 2*relocations.size();
+		uint32_t relocPadding = (relocSize & 3) ? (4 - (relocSize & 3)) : 0;
+		relocSize += relocPadding;
+		if (padding)
+			*padding = relocPadding;
+		return relocSize;
+	}
+	void writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header);
+	void write(FILE* out, E32ImageHeader* header);
+	int count() {
+		uint32_t num = 0;
+		for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+			num += it->second.size();
+		return num;
+	}
+private:
+//	vector<Relocation> relocations;
+	map<uint32_t, vector<Relocation> > sublists;
+};
+
+class ExportList {
+public:
+	class Export {
+	public:
+		Export(const char* name, uint32_t value, bool code = true, int size = 0) {
+			this->name = NULL;
+----- LINES 135-179 -----
+		}
+		uint16_t offset;
+		uint32_t value;
+		bool operator<(const Relocation& reloc) const {
+			return offset < reloc.offset;
+		}
+	};
+	void addRelocation(uint32_t offset, uint32_t value) {
+//		relocations.push_back(Relocation(offset, value));
+		uint32_t prefix = offset & 0xfffff000;
+		sublists[prefix].push_back(Relocation(offset & 0xfff, value));
+	}
+	uint32_t sublistSize(uint32_t prefix, uint32_t* padding = NULL) {
+		const vector<Relocation>& relocations = sublists[prefix];
+		uint32_t relocSize = 8 + 2*relocations.size();
+		uint32_t relocPadding = (relocSize & 3) ? (4 - (relocSize & 3)) : 0;
+		relocSize += relocPadding;
+		if (padding)
+			*padding = relocPadding;
+		return relocSize;
+	}
+	void writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header);
+	void write(FILE* out, E32ImageHeader* header);
+	int count() {
+		uint32_t num = 0;
+		for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+			num += it->second.size();
+		return num;
+	}
+private:
+//	vector<Relocation> relocations;
+	map<uint32_t, vector<Relocation> > sublists;
+};
+
+class ExportList {
+public:
+	class Export {
+	public:
+		Export(const char* name, uint32_t value, bool code = true, int size = 0) {
+			this->name = NULL;
+			if (name)
+				this->name = strdup(name);
+			address = value;
+			this->code = code;
+			this->size = size;
+----- LINES 144-188 -----
+		uint32_t prefix = offset & 0xfffff000;
+		sublists[prefix].push_back(Relocation(offset & 0xfff, value));
+	}
+	uint32_t sublistSize(uint32_t prefix, uint32_t* padding = NULL) {
+		const vector<Relocation>& relocations = sublists[prefix];
+		uint32_t relocSize = 8 + 2*relocations.size();
+		uint32_t relocPadding = (relocSize & 3) ? (4 - (relocSize & 3)) : 0;
+		relocSize += relocPadding;
+		if (padding)
+			*padding = relocPadding;
+		return relocSize;
+	}
+	void writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header);
+	void write(FILE* out, E32ImageHeader* header);
+	int count() {
+		uint32_t num = 0;
+		for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+			num += it->second.size();
+		return num;
+	}
+private:
+//	vector<Relocation> relocations;
+	map<uint32_t, vector<Relocation> > sublists;
+};
+
+class ExportList {
+public:
+	class Export {
+	public:
+		Export(const char* name, uint32_t value, bool code = true, int size = 0) {
+			this->name = NULL;
+			if (name)
+				this->name = strdup(name);
+			address = value;
+			this->code = code;
+			this->size = size;
+		}
+		void setName(const char* name) {
+			free(this->name);
+			this->name = NULL;
+			if (name)
+				this->name = strdup(name);
+		}
+		~Export() {
+			free(name);
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/writeelf.h
+
+4. SAFE HELPER IMPLEMENTATION
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/reloc.cpp
+----- LINES 139-183 -----
+		if (fixImportRelocation(offset, out, symbol, lib, *it))
+			return;
+	}
+	printf("file not found %s\n", lib);
+}
+
+
+/*
+ * Checked four-byte E32 relocation writers.
+ * These helpers validate the actual output file extent and every stdio
+ * operation. Segment-specific bounds remain the caller's responsibility.
+ */
+static bool checkedReadWriteWord(uint32_t offset, FILE* out,
+                                 uint32_t value, uint32_t* result) {
+    if (!out)
+        return false;
+
+    int fd = fileno(out);
+    if (fd < 0)
+        return false;
+
+    struct stat st;
+    if (fstat(fd, &st) != 0 || st.st_size < 0)
+        return false;
+
+    uint64_t fileSize = (uint64_t)st.st_size;
+    if ((uint64_t)offset > fileSize ||
+        sizeof(uint32_t) > fileSize - (uint64_t)offset)
+        return false;
+
+    if (fflush(out) != 0)
+        return false;
+    clearerr(out);
+
+    if (fseeko(out, (off_t)offset, SEEK_SET) != 0)
+        return false;
+
+    uint8_t origBuf[4];
+    if (fread(origBuf, 1, sizeof(origBuf), out) != sizeof(origBuf))
+        return false;
+
+    uint32_t orig = (uint32_t)origBuf[0] |
+                    ((uint32_t)origBuf[1] << 8) |
+                    ((uint32_t)origBuf[2] << 16) |
+                    ((uint32_t)origBuf[3] << 24);
+----- LINES 194-238 -----
+    outBuf[3] = (uint8_t)((value >> 24) & 0xff);
+
+    if (fwrite(outBuf, 1, sizeof(outBuf), out) != sizeof(outBuf))
+        return false;
+    if (fflush(out) != 0)
+        return false;
+
+    if (result)
+        *result = value;
+    return true;
+}
+
+bool safeFixRelocation(uint32_t offset, FILE* out, uint32_t value,
+                       uint32_t* result) {
+    return checkedReadWriteWord(offset, out, value, result);
+}
+
+bool safeFixImportRelocation(uint32_t offset, FILE* out, uint32_t ordinal) {
+    uint32_t result = 0;
+    return checkedReadWriteWord(offset, out, ordinal, &result);
+}
+
+uint32_t fixRelocation(uint32_t offset, FILE* out, uint32_t value) {
+	fseek(out, offset, SEEK_SET);
+	uint8_t origBuf[4];
+	fread(origBuf, 1, sizeof(origBuf), out);
+	uint32_t orig = origBuf[0] | (origBuf[1]<<8) | (origBuf[2]<<16) | (origBuf[3]<<24);
+	value += orig;
+	fseek(out, offset, SEEK_SET);
+	writeUint32(value, out);
+	return value;
+}
+
+
+void ImportList::write(FILE* out, bool doSort, bool padsize) {
+	if (doSort)
+		sort(libraries.begin(), libraries.end(), Library::compare);
+	uint32_t size = 0;
+	size += 4;
+	for (unsigned int i = 0; i < libraries.size(); i++) {
+		size += 8;
+		size += libraries[i]->addresses.size()*4;
+//		printf("%d imports for lib %s\n", libraries[i]->addresses.size(), libraries[i]->name);
+	}
+	for (unsigned int i = 0; i < libraries.size(); i++) {
+----- LINES 196-240 -----
+    if (fwrite(outBuf, 1, sizeof(outBuf), out) != sizeof(outBuf))
+        return false;
+    if (fflush(out) != 0)
+        return false;
+
+    if (result)
+        *result = value;
+    return true;
+}
+
+bool safeFixRelocation(uint32_t offset, FILE* out, uint32_t value,
+                       uint32_t* result) {
+    return checkedReadWriteWord(offset, out, value, result);
+}
+
+bool safeFixImportRelocation(uint32_t offset, FILE* out, uint32_t ordinal) {
+    uint32_t result = 0;
+    return checkedReadWriteWord(offset, out, ordinal, &result);
+}
+
+uint32_t fixRelocation(uint32_t offset, FILE* out, uint32_t value) {
+	fseek(out, offset, SEEK_SET);
+	uint8_t origBuf[4];
+	fread(origBuf, 1, sizeof(origBuf), out);
+	uint32_t orig = origBuf[0] | (origBuf[1]<<8) | (origBuf[2]<<16) | (origBuf[3]<<24);
+	value += orig;
+	fseek(out, offset, SEEK_SET);
+	writeUint32(value, out);
+	return value;
+}
+
+
+void ImportList::write(FILE* out, bool doSort, bool padsize) {
+	if (doSort)
+		sort(libraries.begin(), libraries.end(), Library::compare);
+	uint32_t size = 0;
+	size += 4;
+	for (unsigned int i = 0; i < libraries.size(); i++) {
+		size += 8;
+		size += libraries[i]->addresses.size()*4;
+//		printf("%d imports for lib %s\n", libraries[i]->addresses.size(), libraries[i]->name);
+	}
+	for (unsigned int i = 0; i < libraries.size(); i++) {
+		libraries[i]->offset = size;
+		size += strlen(libraries[i]->name) + 1;
+----- LINES 199-243 -----
+        return false;
+
+    if (result)
+        *result = value;
+    return true;
+}
+
+bool safeFixRelocation(uint32_t offset, FILE* out, uint32_t value,
+                       uint32_t* result) {
+    return checkedReadWriteWord(offset, out, value, result);
+}
+
+bool safeFixImportRelocation(uint32_t offset, FILE* out, uint32_t ordinal) {
+    uint32_t result = 0;
+    return checkedReadWriteWord(offset, out, ordinal, &result);
+}
+
+uint32_t fixRelocation(uint32_t offset, FILE* out, uint32_t value) {
+	fseek(out, offset, SEEK_SET);
+	uint8_t origBuf[4];
+	fread(origBuf, 1, sizeof(origBuf), out);
+	uint32_t orig = origBuf[0] | (origBuf[1]<<8) | (origBuf[2]<<16) | (origBuf[3]<<24);
+	value += orig;
+	fseek(out, offset, SEEK_SET);
+	writeUint32(value, out);
+	return value;
+}
+
+
+void ImportList::write(FILE* out, bool doSort, bool padsize) {
+	if (doSort)
+		sort(libraries.begin(), libraries.end(), Library::compare);
+	uint32_t size = 0;
+	size += 4;
+	for (unsigned int i = 0; i < libraries.size(); i++) {
+		size += 8;
+		size += libraries[i]->addresses.size()*4;
+//		printf("%d imports for lib %s\n", libraries[i]->addresses.size(), libraries[i]->name);
+	}
+	for (unsigned int i = 0; i < libraries.size(); i++) {
+		libraries[i]->offset = size;
+		size += strlen(libraries[i]->name) + 1;
+	}
+	uint32_t padding = (size & 3) ? (4 - (size & 3)) : 0;
+	if (padsize)
+----- LINES 201-245 -----
+    if (result)
+        *result = value;
+    return true;
+}
+
+bool safeFixRelocation(uint32_t offset, FILE* out, uint32_t value,
+                       uint32_t* result) {
+    return checkedReadWriteWord(offset, out, value, result);
+}
+
+bool safeFixImportRelocation(uint32_t offset, FILE* out, uint32_t ordinal) {
+    uint32_t result = 0;
+    return checkedReadWriteWord(offset, out, ordinal, &result);
+}
+
+uint32_t fixRelocation(uint32_t offset, FILE* out, uint32_t value) {
+	fseek(out, offset, SEEK_SET);
+	uint8_t origBuf[4];
+	fread(origBuf, 1, sizeof(origBuf), out);
+	uint32_t orig = origBuf[0] | (origBuf[1]<<8) | (origBuf[2]<<16) | (origBuf[3]<<24);
+	value += orig;
+	fseek(out, offset, SEEK_SET);
+	writeUint32(value, out);
+	return value;
+}
+
+
+void ImportList::write(FILE* out, bool doSort, bool padsize) {
+	if (doSort)
+		sort(libraries.begin(), libraries.end(), Library::compare);
+	uint32_t size = 0;
+	size += 4;
+	for (unsigned int i = 0; i < libraries.size(); i++) {
+		size += 8;
+		size += libraries[i]->addresses.size()*4;
+//		printf("%d imports for lib %s\n", libraries[i]->addresses.size(), libraries[i]->name);
+	}
+	for (unsigned int i = 0; i < libraries.size(); i++) {
+		libraries[i]->offset = size;
+		size += strlen(libraries[i]->name) + 1;
+	}
+	uint32_t padding = (size & 3) ? (4 - (size & 3)) : 0;
+	if (padsize)
+		size += padding;
+	writeUint32(size, out);
+
+5. ELFTRAN BSS RELOCATION CALL SITES
+
+SOURCE_CONTEXT=/data/data/com.termux/files/home/symbian-abi1-v134-work/elf2e32/elftran.cpp
+----- LINES 619-663 -----
+				uint32_t symbolValue = sym->st_value;
+				uint32_t target = rel->r_offset;
+
+				if (target >= header->codeBase) {
+					uint32_t off = target - header->codeBase;
+					if (off < header->codeSize) {
+						if (header->codeSize - off < 4) {
+							fprintf(stderr, "elftran: code relocation crosses code boundary\n");
+							parseError = 1;
+							break;
+						}
+						if (type != R_ARM_RELATIVE) {
+							if (!safeFixRelocation(off + header->codeOffset,
+									out, symbolValue, NULL)) {
+								fprintf(stderr, "elftran: safe code relocation write failed\n");
+								parseError = 1;
+								break;
+							}
+						}
+						relocationList.addRelocation(off, symbolValue);
+						continue;
+					}
+				}
+
+				if (target >= header->dataBase) {
+					uint32_t off = target - header->dataBase;
+					uint64_t total = (uint64_t)header->dataSize + header->bssSize;
+
+					if ((uint64_t)off < total) {
+						if (off < header->dataSize) {
+							if (header->dataSize - off < 4) {
+								fprintf(stderr, "elftran: data relocation crosses initialized-data/BSS boundary\n");
+								parseError = 1;
+								break;
+							}
+							if (type != R_ARM_RELATIVE) {
+								if (!safeFixRelocation(off + header->dataOffset,
+										out, symbolValue, NULL)) {
+									fprintf(stderr, "elftran: safe data relocation write failed\n");
+									parseError = 1;
+									break;
+								}
+							}
+						} else {
+							uint32_t bssOff = off - header->dataSize;
+----- LINES 643-687 -----
+				if (target >= header->dataBase) {
+					uint32_t off = target - header->dataBase;
+					uint64_t total = (uint64_t)header->dataSize + header->bssSize;
+
+					if ((uint64_t)off < total) {
+						if (off < header->dataSize) {
+							if (header->dataSize - off < 4) {
+								fprintf(stderr, "elftran: data relocation crosses initialized-data/BSS boundary\n");
+								parseError = 1;
+								break;
+							}
+							if (type != R_ARM_RELATIVE) {
+								if (!safeFixRelocation(off + header->dataOffset,
+										out, symbolValue, NULL)) {
+									fprintf(stderr, "elftran: safe data relocation write failed\n");
+									parseError = 1;
+									break;
+								}
+							}
+						} else {
+							uint32_t bssOff = off - header->dataSize;
+							if ((uint64_t)bssOff + 4 > header->bssSize) {
+								fprintf(stderr, "elftran: BSS relocation exceeds BSS boundary\n");
+								parseError = 1;
+								break;
+							}
+							/* BSS is zero-filled by the loader; never file-patch it. */
+						}
+						dataRelocationList.addRelocation(off, symbolValue);
+						continue;
+					}
+				}
+
+				fprintf(stderr, "elftran: defined-symbol relocation outside code/data: %s\n", name);
+				parseError = 1;
+				break;
+			}
+
+			Elf32_Word value = 0;
+			char* dllname = parseNameValue(name, &value);
+			uint32_t target = rel->r_offset;
+
+			if (target >= header->codeBase) {
+				uint32_t off = target - header->codeBase;
+				if (off < header->codeSize) {
+----- LINES 653-697 -----
+							}
+							if (type != R_ARM_RELATIVE) {
+								if (!safeFixRelocation(off + header->dataOffset,
+										out, symbolValue, NULL)) {
+									fprintf(stderr, "elftran: safe data relocation write failed\n");
+									parseError = 1;
+									break;
+								}
+							}
+						} else {
+							uint32_t bssOff = off - header->dataSize;
+							if ((uint64_t)bssOff + 4 > header->bssSize) {
+								fprintf(stderr, "elftran: BSS relocation exceeds BSS boundary\n");
+								parseError = 1;
+								break;
+							}
+							/* BSS is zero-filled by the loader; never file-patch it. */
+						}
+						dataRelocationList.addRelocation(off, symbolValue);
+						continue;
+					}
+				}
+
+				fprintf(stderr, "elftran: defined-symbol relocation outside code/data: %s\n", name);
+				parseError = 1;
+				break;
+			}
+
+			Elf32_Word value = 0;
+			char* dllname = parseNameValue(name, &value);
+			uint32_t target = rel->r_offset;
+
+			if (target >= header->codeBase) {
+				uint32_t off = target - header->codeBase;
+				if (off < header->codeSize) {
+					if (header->codeSize - off < 4) {
+						fprintf(stderr, "elftran: undefined code relocation crosses code boundary\n");
+						free(dllname);
+						parseError = 1;
+						break;
+					}
+
+					if (type == R_ARM_ABS32) {
+						if (dllname && *dllname) {
+							if (!safeFixImportRelocation(off + header->codeOffset,
+----- LINES 657-701 -----
+									fprintf(stderr, "elftran: safe data relocation write failed\n");
+									parseError = 1;
+									break;
+								}
+							}
+						} else {
+							uint32_t bssOff = off - header->dataSize;
+							if ((uint64_t)bssOff + 4 > header->bssSize) {
+								fprintf(stderr, "elftran: BSS relocation exceeds BSS boundary\n");
+								parseError = 1;
+								break;
+							}
+							/* BSS is zero-filled by the loader; never file-patch it. */
+						}
+						dataRelocationList.addRelocation(off, symbolValue);
+						continue;
+					}
+				}
+
+				fprintf(stderr, "elftran: defined-symbol relocation outside code/data: %s\n", name);
+				parseError = 1;
+				break;
+			}
+
+			Elf32_Word value = 0;
+			char* dllname = parseNameValue(name, &value);
+			uint32_t target = rel->r_offset;
+
+			if (target >= header->codeBase) {
+				uint32_t off = target - header->codeBase;
+				if (off < header->codeSize) {
+					if (header->codeSize - off < 4) {
+						fprintf(stderr, "elftran: undefined code relocation crosses code boundary\n");
+						free(dllname);
+						parseError = 1;
+						break;
+					}
+
+					if (type == R_ARM_ABS32) {
+						if (dllname && *dllname) {
+							if (!safeFixImportRelocation(off + header->codeOffset,
+									out, value)) {
+								fprintf(stderr, "elftran: safe import relocation write failed\n");
+								free(dllname);
+								parseError = 1;
+----- LINES 659-703 -----
+									break;
+								}
+							}
+						} else {
+							uint32_t bssOff = off - header->dataSize;
+							if ((uint64_t)bssOff + 4 > header->bssSize) {
+								fprintf(stderr, "elftran: BSS relocation exceeds BSS boundary\n");
+								parseError = 1;
+								break;
+							}
+							/* BSS is zero-filled by the loader; never file-patch it. */
+						}
+						dataRelocationList.addRelocation(off, symbolValue);
+						continue;
+					}
+				}
+
+				fprintf(stderr, "elftran: defined-symbol relocation outside code/data: %s\n", name);
+				parseError = 1;
+				break;
+			}
+
+			Elf32_Word value = 0;
+			char* dllname = parseNameValue(name, &value);
+			uint32_t target = rel->r_offset;
+
+			if (target >= header->codeBase) {
+				uint32_t off = target - header->codeBase;
+				if (off < header->codeSize) {
+					if (header->codeSize - off < 4) {
+						fprintf(stderr, "elftran: undefined code relocation crosses code boundary\n");
+						free(dllname);
+						parseError = 1;
+						break;
+					}
+
+					if (type == R_ARM_ABS32) {
+						if (dllname && *dllname) {
+							if (!safeFixImportRelocation(off + header->codeOffset,
+									out, value)) {
+								fprintf(stderr, "elftran: safe import relocation write failed\n");
+								free(dllname);
+								parseError = 1;
+								break;
+							}
+----- LINES 703-747 -----
+							}
+							importList.addImport(dllname, off);
+							fprintf(stderr,
+								"elftran: import %s at code+0x%x marker=0x%x\n",
+								dllname, (unsigned int)off, (unsigned int)value);
+						} else {
+							fprintf(stderr,
+								"elftran: undefined ABS32 symbol without DLL marker: %s\n",
+								name);
+						}
+					} else if (type == R_ARM_RABS22) {
+						uint32_t result = 0;
+						if (!safeFixRelocation(off + header->codeOffset,
+								out, 0, &result)) {
+							fprintf(stderr, "elftran: safe RABS22 relocation failed\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+						relocationList.addRelocation(off, result);
+					}
+					free(dllname);
+					continue;
+				}
+			}
+
+			if (target >= header->dataBase) {
+				uint32_t off = target - header->dataBase;
+				uint64_t total = (uint64_t)header->dataSize + header->bssSize;
+
+				if ((uint64_t)off < total) {
+					if (off < header->dataSize) {
+						if (header->dataSize - off < 4) {
+							fprintf(stderr, "elftran: undefined data relocation crosses initialized-data/BSS boundary\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+						if (!safeFixRelocation(off + header->dataOffset,
+								out, 0, &value)) {
+							fprintf(stderr, "elftran: safe undefined data relocation failed\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+----- LINES 729-773 -----
+			if (target >= header->dataBase) {
+				uint32_t off = target - header->dataBase;
+				uint64_t total = (uint64_t)header->dataSize + header->bssSize;
+
+				if ((uint64_t)off < total) {
+					if (off < header->dataSize) {
+						if (header->dataSize - off < 4) {
+							fprintf(stderr, "elftran: undefined data relocation crosses initialized-data/BSS boundary\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+						if (!safeFixRelocation(off + header->dataOffset,
+								out, 0, &value)) {
+							fprintf(stderr, "elftran: safe undefined data relocation failed\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+					} else {
+						uint32_t bssOff = off - header->dataSize;
+						if ((uint64_t)bssOff + 4 > header->bssSize) {
+							fprintf(stderr, "elftran: undefined BSS relocation exceeds BSS boundary\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+						value = 0;
+						/* BSS has no file-backed bytes. */
+					}
+					dataRelocationList.addRelocation(off, value);
+					free(dllname);
+					continue;
+				}
+			}
+
+			fprintf(stderr, "elftran: undefined-symbol relocation outside code/data: %s\n", name);
+			free(dllname);
+			parseError = 1;
+			break;
+		}
+	}
+
+	fprintf(stderr, "elftran: DLL import libraries detected=%u\n",
+		(unsigned int)importList.numLibraries());
+----- LINES 739-783 -----
+							break;
+						}
+						if (!safeFixRelocation(off + header->dataOffset,
+								out, 0, &value)) {
+							fprintf(stderr, "elftran: safe undefined data relocation failed\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+					} else {
+						uint32_t bssOff = off - header->dataSize;
+						if ((uint64_t)bssOff + 4 > header->bssSize) {
+							fprintf(stderr, "elftran: undefined BSS relocation exceeds BSS boundary\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+						value = 0;
+						/* BSS has no file-backed bytes. */
+					}
+					dataRelocationList.addRelocation(off, value);
+					free(dllname);
+					continue;
+				}
+			}
+
+			fprintf(stderr, "elftran: undefined-symbol relocation outside code/data: %s\n", name);
+			free(dllname);
+			parseError = 1;
+			break;
+		}
+	}
+
+	fprintf(stderr, "elftran: DLL import libraries detected=%u\n",
+		(unsigned int)importList.numLibraries());
+
+	freeElfData(relData);
+	freeElfData(strtabData);
+	freeElfData(symtabData);
+	freeElfData(data);
+
+	return parseError;
+}
+
+int parseOptions(char** argv, int argc, E32ImageHeader* header, E32ImageHeaderComp* headerComp, E32ImageHeaderV* headerV, int* dlldata, const char** elfinput, const char** output, int* dumpFlags, bool* headersModified) {
+----- LINES 747-791 -----
+						}
+					} else {
+						uint32_t bssOff = off - header->dataSize;
+						if ((uint64_t)bssOff + 4 > header->bssSize) {
+							fprintf(stderr, "elftran: undefined BSS relocation exceeds BSS boundary\n");
+							free(dllname);
+							parseError = 1;
+							break;
+						}
+						value = 0;
+						/* BSS has no file-backed bytes. */
+					}
+					dataRelocationList.addRelocation(off, value);
+					free(dllname);
+					continue;
+				}
+			}
+
+			fprintf(stderr, "elftran: undefined-symbol relocation outside code/data: %s\n", name);
+			free(dllname);
+			parseError = 1;
+			break;
+		}
+	}
+
+	fprintf(stderr, "elftran: DLL import libraries detected=%u\n",
+		(unsigned int)importList.numLibraries());
+
+	freeElfData(relData);
+	freeElfData(strtabData);
+	freeElfData(symtabData);
+	freeElfData(data);
+
+	return parseError;
+}
+
+int parseOptions(char** argv, int argc, E32ImageHeader* header, E32ImageHeaderComp* headerComp, E32ImageHeaderV* headerV, int* dlldata, const char** elfinput, const char** output, int* dumpFlags, bool* headersModified) {
+	for (int i = 1; i < argc; i++) {
+		const char* option = argv[i];
+		int requiredArgs = 0;
+
+		if (!strcmp(option, "-heap")) {
+			requiredArgs = 2;
+		} else if (!strcmp(option, "-sid") ||
+		           !strcmp(option, "-uid1") ||
+
+6. FIXTURE RELOCATION RECORDS
+
+FIXTURE=/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/bss_start.elf
+0baa21327745f512dd48e574554641b970e0f739a7e36e1d474833275f6973b9  /data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/bss_start.elf
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/bss_start.elf': unable to parse DT_HASH: virtual address is not in any segment: 0x1f0
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/bss_start.elf': unable to parse DT_STRTAB: virtual address is not in any segment: 0x46c
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/bss_start.elf': unable to parse DT_SYMTAB: virtual address is not in any segment: 0x2ac
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/bss_start.elf': unable to parse DT_JMPREL: virtual address is not in any segment: 0x690
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/bss_start.elf': unable to parse DT_REL: virtual address is not in any segment: 0x670
+
+Relocation section '.rel.dyn' at offset 0x670 contains 4 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000078  00000702 R_ARM_ABS32            000080b0   SymbianWideQ
+0000007c  00000a02 R_ARM_ABS32            00008098   SymbianWideA
+00000080  00000602 R_ARM_ABS32            000080a0   SymbianWideB
+00000084  00000502 R_ARM_ABS32            000080a8   SymbianWideR
+
+Relocation section '.rel.plt' at offset 0x690 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000094  00000f15 R_ARM_GLOB_DAT         00000088   __aeabi_uldivmod
+
+Relocation section '.relStubCode' at offset 0x698 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+000080a8  00000702 R_ARM_ABS32            000080b0   SymbianWideQ
+
+FIXTURE=/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_last_valid.elf
+067241fa4291961ff689b611fe16b74484c0216191a72c8498cea100906f56dc  /data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_last_valid.elf
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_last_valid.elf': unable to parse DT_HASH: virtual address is not in any segment: 0x1f0
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_last_valid.elf': unable to parse DT_STRTAB: virtual address is not in any segment: 0x46c
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_last_valid.elf': unable to parse DT_SYMTAB: virtual address is not in any segment: 0x2ac
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_last_valid.elf': unable to parse DT_JMPREL: virtual address is not in any segment: 0x690
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_last_valid.elf': unable to parse DT_REL: virtual address is not in any segment: 0x670
+
+Relocation section '.rel.dyn' at offset 0x670 contains 4 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000078  00000702 R_ARM_ABS32            000080b0   SymbianWideQ
+0000007c  00000a02 R_ARM_ABS32            00008098   SymbianWideA
+00000080  00000602 R_ARM_ABS32            000080a0   SymbianWideB
+00000084  00000502 R_ARM_ABS32            000080a8   SymbianWideR
+
+Relocation section '.rel.plt' at offset 0x690 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000094  00000f15 R_ARM_GLOB_DAT         00000088   __aeabi_uldivmod
+
+Relocation section '.relStubCode' at offset 0x698 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+000080b4  00000b02 R_ARM_ABS32            00000000   #<DLL>drtaeabi{000a0000}.dll#<\DLL>9d
+
+FIXTURE=/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_straddle_bss.elf
+bb0147eea279066857a064351641e2ab66d85b57662539c0751562ee13c03207  /data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_straddle_bss.elf
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_straddle_bss.elf': unable to parse DT_HASH: virtual address is not in any segment: 0x1f0
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_straddle_bss.elf': unable to parse DT_STRTAB: virtual address is not in any segment: 0x46c
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_straddle_bss.elf': unable to parse DT_SYMTAB: virtual address is not in any segment: 0x2ac
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_straddle_bss.elf': unable to parse DT_JMPREL: virtual address is not in any segment: 0x690
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_straddle_bss.elf': unable to parse DT_REL: virtual address is not in any segment: 0x670
+
+Relocation section '.rel.dyn' at offset 0x670 contains 4 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000078  00000702 R_ARM_ABS32            000080b0   SymbianWideQ
+0000007c  00000a02 R_ARM_ABS32            00008098   SymbianWideA
+00000080  00000602 R_ARM_ABS32            000080a0   SymbianWideB
+00000084  00000502 R_ARM_ABS32            000080a8   SymbianWideR
+
+Relocation section '.rel.plt' at offset 0x690 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000094  00000f15 R_ARM_GLOB_DAT         00000088   __aeabi_uldivmod
+
+Relocation section '.relStubCode' at offset 0x698 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+000080a7  00000b02 R_ARM_ABS32            00000000   #<DLL>drtaeabi{000a0000}.dll#<\DLL>9d
+
+FIXTURE=/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_cross_end.elf
+969ebe32e5cfdd41560e55dfe8ff1bb1f0359ed861e2c915044bcdc5f57f4e3c  /data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_cross_end.elf
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_cross_end.elf': unable to parse DT_HASH: virtual address is not in any segment: 0x1f0
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_cross_end.elf': unable to parse DT_STRTAB: virtual address is not in any segment: 0x46c
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_cross_end.elf': unable to parse DT_SYMTAB: virtual address is not in any segment: 0x2ac
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_cross_end.elf': unable to parse DT_JMPREL: virtual address is not in any segment: 0x690
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_cross_end.elf': unable to parse DT_REL: virtual address is not in any segment: 0x670
+
+Relocation section '.rel.dyn' at offset 0x670 contains 4 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000078  00000702 R_ARM_ABS32            000080b0   SymbianWideQ
+0000007c  00000a02 R_ARM_ABS32            00008098   SymbianWideA
+00000080  00000602 R_ARM_ABS32            000080a0   SymbianWideB
+00000084  00000502 R_ARM_ABS32            000080a8   SymbianWideR
+
+Relocation section '.rel.plt' at offset 0x690 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000094  00000f15 R_ARM_GLOB_DAT         00000088   __aeabi_uldivmod
+
+Relocation section '.relStubCode' at offset 0x698 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+000080b5  00000b02 R_ARM_ABS32            00000000   #<DLL>drtaeabi{000a0000}.dll#<\DLL>9d
+
+FIXTURE=/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/data_relative.elf
+6d073b5d3c1e50228b86f0a8af0fadacf1ee2180f632d4be3cc3a9a29bfc4e7c  /data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/data_relative.elf
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/data_relative.elf': unable to parse DT_HASH: virtual address is not in any segment: 0x1f0
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/data_relative.elf': unable to parse DT_STRTAB: virtual address is not in any segment: 0x46c
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/data_relative.elf': unable to parse DT_SYMTAB: virtual address is not in any segment: 0x2ac
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/data_relative.elf': unable to parse DT_JMPREL: virtual address is not in any segment: 0x690
+llvm-readelf: warning: '/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/data_relative.elf': unable to parse DT_REL: virtual address is not in any segment: 0x670
+
+Relocation section '.rel.dyn' at offset 0x670 contains 4 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000078  00000702 R_ARM_ABS32            000080b0   SymbianWideQ
+0000007c  00000a02 R_ARM_ABS32            00008098   SymbianWideA
+00000080  00000602 R_ARM_ABS32            000080a0   SymbianWideB
+00000084  00000502 R_ARM_ABS32            000080a8   SymbianWideR
+
+Relocation section '.rel.plt' at offset 0x690 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000094  00000f15 R_ARM_GLOB_DAT         00000088   __aeabi_uldivmod
+
+Relocation section '.relStubCode' at offset 0x698 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00008098  00000717 R_ARM_RELATIVE         000080b0   SymbianWideQ
+
+7. REPEAT VALID BSS START
+
+============================================================
+CASE=bss_start
+INPUT=/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/bss_start.elf
+EXPECTED=VALID
+0baa21327745f512dd48e574554641b970e0f739a7e36e1d474833275f6973b9  /data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/bss_start.elf
+SENTINEL_SHA256=6bf4d83d1e4b370c3d0c5d86638b192c61cace45adc76c6158b8fe0927c5aab0
+ELFTRAN_RC=0
+elftran: DT_ARM_SYMTABSZ absent; DT_HASH nbucket=17 nchain=28 hash_bytes=188 dynsym_bytes=448
+elftran: dynamic file offsets symtab=0x2ac strtab=0x46c rel=0x670 rel_size=0x30
+elftran: DLL import libraries detected=0
+OUTPUT_SHA256_AFTER=0f116355b0289ec0c68030b56a27728a59b677ea2ed78ef9eab3ddb622c1c0ec
+DECOMPRESS_RC=0
+RAW_SIZE=376
+DATA_OFFSET=308
+IMPORT_OFFSET=324
+DATA_RELOC_OFFSET=356
+DLL_COUNT=0
+IMPORT_TABLE_SIZE=4
+RAW_SIZE=376
+TABLE_OFFSET_DEC=356
+TABLE_OFFSET_HEX=0x164
+TABLE_TOTAL_SIZE=12
+TABLE_COUNT=1
+SUBLIST_PREFIX=0x00000000
+SUBLIST_SIZE=12
+FIRST_ENTRY=0x2010
+TABLE_END=0x178
+TABLE_BOUNDS=VALID
+ACTUAL_FIRST_DATA_RELOCATION=0x2010
+ENTRY_CHECK=PASS
+BSS_START_CHECK=PASS
+CASE_RESULT=CONVERSION_OK
+
+8. REPEAT VALID LAST BSS WORD
+
+============================================================
+CASE=bss_last_valid
+INPUT=/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_last_valid.elf
+EXPECTED=VALID
+067241fa4291961ff689b611fe16b74484c0216191a72c8498cea100906f56dc  /data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_last_valid.elf
+SENTINEL_SHA256=734d8fcf3985da381b152de9c27b1235d5c868fcc2bbd3cd9a6eaeefc582cc08
+ELFTRAN_RC=0
+elftran: DT_ARM_SYMTABSZ absent; DT_HASH nbucket=17 nchain=28 hash_bytes=188 dynsym_bytes=448
+elftran: dynamic file offsets symtab=0x2ac strtab=0x46c rel=0x670 rel_size=0x30
+elftran: DLL import libraries detected=0
+OUTPUT_SHA256_AFTER=449c596877e761ab1d4e17cac693241c5022b6c3563b0fd54124747b070c0f44
+DECOMPRESS_RC=0
+RAW_SIZE=376
+DATA_OFFSET=308
+IMPORT_OFFSET=324
+DATA_RELOC_OFFSET=356
+DLL_COUNT=0
+IMPORT_TABLE_SIZE=4
+RAW_SIZE=376
+TABLE_OFFSET_DEC=356
+TABLE_OFFSET_HEX=0x164
+TABLE_TOTAL_SIZE=12
+TABLE_COUNT=1
+SUBLIST_PREFIX=0x00000000
+SUBLIST_SIZE=12
+FIRST_ENTRY=0x101c
+TABLE_END=0x178
+TABLE_BOUNDS=VALID
+ACTUAL_FIRST_DATA_RELOCATION=0x101c
+ENTRY_CHECK=REVIEW_EXPECTED_201c
+BSS_LAST_VALID_TARGET_EXPECTED=0x80b4
+BSS_RELATIVE_OFFSET_EXPECTED=0x1c
+BSS_LAST_VALID_TYPE_EXPECTED=0x2000
+NOTE=Verificare il significato dei bit di tipo nel writer
+CASE_RESULT=CONVERSION_OK
+
+9. INITIALIZED DATA RELATIVE CONTROL
+
+============================================================
+CASE=data_relative
+INPUT=/data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/data_relative.elf
+EXPECTED=VALID
+6d073b5d3c1e50228b86f0a8af0fadacf1ee2180f632d4be3cc3a9a29bfc4e7c  /data/data/com.termux/files/home/symbian-abi1-v125-work/fixtures/data_relative.elf
+SENTINEL_SHA256=639a729218d04c236d579707670e50fd6289495d2adea40a65ac2f6213ea85e4
+ELFTRAN_RC=0
+elftran: DT_ARM_SYMTABSZ absent; DT_HASH nbucket=17 nchain=28 hash_bytes=188 dynsym_bytes=448
+elftran: dynamic file offsets symtab=0x2ac strtab=0x46c rel=0x670 rel_size=0x30
+elftran: DLL import libraries detected=0
+OUTPUT_SHA256_AFTER=77c1a6d698bc7d80c15edcb80172c7a416a4af42fe0368456dfa223446cb0df7
+DECOMPRESS_RC=0
+RAW_SIZE=376
+DATA_OFFSET=308
+IMPORT_OFFSET=324
+DATA_RELOC_OFFSET=356
+DLL_COUNT=0
+IMPORT_TABLE_SIZE=4
+RAW_SIZE=376
+TABLE_OFFSET_DEC=356
+TABLE_OFFSET_HEX=0x164
+TABLE_TOTAL_SIZE=12
+TABLE_COUNT=1
+SUBLIST_PREFIX=0x00000000
+SUBLIST_SIZE=12
+FIRST_ENTRY=0x2000
+TABLE_END=0x178
+TABLE_BOUNDS=VALID
+ACTUAL_FIRST_DATA_RELOCATION=0x2000
+ENTRY_CHECK=PASS
+INITIALIZED_DATA_WORD=0x9abcdef0
+DATA_RELATIVE_CHECK=PASS
+CASE_RESULT=CONVERSION_OK
+
+10. STRADDLE DATA/BSS — MUST REJECT
+
+============================================================
+CASE=data_straddle_bss
+INPUT=/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_straddle_bss.elf
+EXPECTED=REJECT
+bb0147eea279066857a064351641e2ab66d85b57662539c0751562ee13c03207  /data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_straddle_bss.elf
+SENTINEL_SHA256=d1509a66a76e39d2f6813eb0e98d2a291b5bd64cfc75b0ad33f4d4b9abac9c3d
+ELFTRAN_RC=1
+elftran: DT_ARM_SYMTABSZ absent; DT_HASH nbucket=17 nchain=28 hash_bytes=188 dynsym_bytes=448
+elftran: dynamic file offsets symtab=0x2ac strtab=0x46c rel=0x670 rel_size=0x30
+elftran: undefined data relocation crosses initialized-data/BSS boundary
+elftran: DLL import libraries detected=0
+elftran: refusing to finalize E32 after dynamic parse failure
+OUTPUT_SHA256_AFTER=d1509a66a76e39d2f6813eb0e98d2a291b5bd64cfc75b0ad33f4d4b9abac9c3d
+CASE_RESULT=PASS_REJECTED_SENTINEL_PRESERVED
+
+11. BSS END CROSSING — MUST REJECT
+
+============================================================
+CASE=bss_cross_end
+INPUT=/data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_cross_end.elf
+EXPECTED=REJECT
+969ebe32e5cfdd41560e55dfe8ff1bb1f0359ed861e2c915044bcdc5f57f4e3c  /data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_cross_end.elf
+SENTINEL_SHA256=fabad5066599271ffee81e7abdd3dce88ea59559da50ee44169a7c93fa213103
+ELFTRAN_RC=1
+elftran: DT_ARM_SYMTABSZ absent; DT_HASH nbucket=17 nchain=28 hash_bytes=188 dynsym_bytes=448
+elftran: dynamic file offsets symtab=0x2ac strtab=0x46c rel=0x670 rel_size=0x30
+elftran: undefined BSS relocation exceeds BSS boundary
+elftran: DLL import libraries detected=0
+elftran: refusing to finalize E32 after dynamic parse failure
+OUTPUT_SHA256_AFTER=fabad5066599271ffee81e7abdd3dce88ea59559da50ee44169a7c93fa213103
+CASE_RESULT=PASS_REJECTED_SENTINEL_PRESERVED
+
+12. SUMMARY
+FAIL_COUNT=0
+REVIEW_COUNT=1
+SKIP_COUNT=0
+V142_RESULT=WRITER_SEMANTICS_REVIEW_REQUIRED
+REPORT=/storage/emulated/0/SYMBIAN_ELFTRAN_BSS_RELOCATION_WRITER_V142.TXT
+============================================================
