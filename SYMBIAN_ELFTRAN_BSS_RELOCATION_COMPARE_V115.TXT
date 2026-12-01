@@ -1,0 +1,1130 @@
+============================================================
+SYMBIAN ELFTRAN BSS RELOCATION COMPARISON V115
+Tue Dec  1 14:04:32 CET 2026
+Linux localhost 4.19.157-perf+ #1 SMP PREEMPT Fri Feb 27 17:21:33 CST 2026 aarch64 Android
+BASE=/data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32
+PATCH=/data/data/com.termux/files/home/symbian-abi1-v106-work/elf2e32
+GN=/data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32
+WORK=/data/data/com.termux/files/home/symbian-abi1-v115-work
+============================================================
+
+1. BASELINE HASHES
+9811f421a5981d8af263441a0b43d90b31aab3e73d24f7b0e8ad41dcea22684b  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/elftran.cpp
+acba3be9227f03a0cf6bf0619e63177ec17c78ebe46e9d45dae386cecb090b59  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/elftran
+58bb503b6554e52fde855b673d19bba4644c2d5b19f63d125f9e554dde32dbf5  /data/data/com.termux/files/home/symbian-abi1-v106-work/elf2e32/elftran.cpp
+40a89af86f82d062f42d7d6c81aa5ba11bd71d78c97076d3d1e6074e16f19c6e  /data/data/com.termux/files/home/symbian-abi1-v106-work/elf2e32/elftran
+fb6cca547d1de305595b7684085bc7c2c3961d1016a245cc812f55565ebfe616  /data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp
+7c49f08490955e87cba3cf9be1bce10bddc4d818c29bb959c243beb0b3e9eed0  /data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elftran.cpp
+164892d96ed65d6e81a0ce4f86bd4a82acec323e3890bfd20bcf436c7822a3ea  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/reloc.cpp
+5df0f234bf874d42e33fbd9465173670356985ed8e0eb77bee1e182ec7edea28  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/reloc.h
+32b32466818daedef3b4aad48567f6f9c6bea42d0f0fd48e936edbe35fa576e1  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/e32image.cpp
+53306af19ebe11f102896d0ec09113a374c2a3ed1b53743a91ae22667d2737f3  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/e32image.h
+
+2. OLD ELF2E32 RELOCATION LOOP
+
+----- /data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp [115-225] -----
+   115		Elf32_Sym* endSym = (Elf32_Sym*) ((uint8_t*)dynsyms->d_buf + dynsyms->d_size);
+   116		Elf32_Half* ver = (Elf32_Half*) symver->d_buf;
+   117		for (; rel < end; rel++) {
+   118	//		const char* name = elf_strptr(elf, sections->dynsymHeader->sh_link, ELF32_R_SYM(rel->r_info));
+   119			int type = ELF32_R_TYPE(rel->r_info);
+   120			int index = ELF32_R_SYM(rel->r_info);
+   121			Elf32_Sym* sym = &symArray[index];
+   122			Elf32_Half verIndex = ver[index];
+   123			if (sym >= symArray && sym < endSym) {
+   124				const char* name = elf_strptr(elf, sections->dynsymHeader->sh_link, symArray[index].st_name);
+   125				if (sym->st_shndx) {
+   126					Elf32_Addr value = sym->st_value;
+   127	//				if (!strcmp(name, "Image$$ER_RO$$Base"))
+   128	//					value |= 1;
+   129					if (rel->r_offset >= header->codeBase && rel->r_offset < header->codeBase + header->codeSize) {
+   130	//					if (type == R_ARM_ABS32 || type == R_ARM_GLOB_DAT)
+   131						if (type != R_ARM_RELATIVE)
+   132							fixRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, value);
+   133						relocationList.addRelocation(rel->r_offset - header->codeBase, sym->st_value);
+   134					} else if (rel->r_offset >= header->dataBase && rel->r_offset < header->dataBase + header->dataSize + header->bssSize) {
+   135	//					if (type == R_ARM_ABS32)
+   136						if (type != R_ARM_RELATIVE)
+   137							fixRelocation(rel->r_offset - header->dataBase + header->dataOffset, out, value);
+   138						dataRelocationList.addRelocation(rel->r_offset - header->dataBase, sym->st_value);
+   139					} else {
+   140						printf("unhandled relocation of symbol %s\n", name);
+   141					}
+   142				} else {
+   143	
+   144	                std::string staticDll;
+   145	                uint32_t staticOrdinal = 0;
+   146	                bool hasStaticMarker = name && strstr(name, "#<DLL>");
+   147	
+   148	                if (hasStaticMarker) {
+   149	                    if (!parseStaticImport(name, staticDll, staticOrdinal)) {
+   150	                        fprintf(stderr, "Error: malformed static import symbol: %s\n", name);
+   151	                        continue;
+   152	                    }
+   153	
+   154	                    if (type != R_ARM_NONE) {
+   155	                        if (rel->r_offset >= header->codeBase &&
+   156	                            rel->r_offset < header->codeBase + header->codeSize) {
+   157	                            fixImportRelocation(rel->r_offset - header->codeBase +
+   158	                                                header->codeOffset, out, staticOrdinal);
+   159	                            importList.addImport(staticDll.c_str(),
+   160	                                                 rel->r_offset - header->codeBase);
+   161	                        } else if (rel->r_offset >= header->dataBase &&
+   162	                                   rel->r_offset < header->dataBase +
+   163	                                                   header->dataSize + header->bssSize) {
+   164	                            printf("Error: '%s' Import relocation does not refer to code segment.\n", name);
+   165	                            fixImportRelocation(rel->r_offset - header->dataBase +
+   166	                                                header->dataOffset, out, staticOrdinal);
+   167	                            importList.addImport(staticDll.c_str(),
+   168	                                                 rel->r_offset - header->dataBase);
+   169	                        } else {
+   170	                            printf("unhandled static import relocation of symbol %s\n", name);
+   171	                        }
+   172	                    }
+   173	                } else {
+   174	                    const char* dsoname = getDsoName(
+   175	                        elf, sections->verneedHeader->sh_link, verneed,
+   176	                        sections->verneedNum, verIndex);
+   177	                    const char* dllname = getDllName(
+   178	                        elf, sections->verneedHeader->sh_link, verneed,
+   179	                        sections->verneedNum, verIndex);
+   180	
+   181	                    if (type != R_ARM_NONE) {
+   182	                        if (!dsoname || !dllname) {
+   183	                            fprintf(stderr,
+   184	                                    "Error: no DSO/DLL version information for import '%s' (version index %u)\n",
+   185	                                    name ? name : "(null)", (unsigned int)verIndex);
+   186	                            continue;
+   187	                        }
+   188	
+   189	                        if (rel->r_offset >= header->codeBase &&
+   190	                            rel->r_offset < header->codeBase + header->codeSize) {
+   191	                            fixImportRelocation(rel->r_offset - header->codeBase +
+   192	                                                header->codeOffset, out, name, dsoname, libpath);
+   193	                            importList.addImport(dllname, rel->r_offset - header->codeBase);
+   194	                        } else if (rel->r_offset >= header->dataBase &&
+   195	                                   rel->r_offset < header->dataBase +
+   196	                                                   header->dataSize + header->bssSize) {
+   197	                            printf("Error: '%s' Import relocation does not refer to code segment.\n", name);
+   198	                            fixImportRelocation(rel->r_offset - header->dataBase +
+   199	                                                header->dataOffset, out, name, dsoname, libpath);
+   200	                            importList.addImport(dllname, rel->r_offset - header->dataBase);
+   201	                        } else {
+   202	                            printf("unhandled import relocation of symbol %s\n", name);
+   203	                        }
+   204	                    }
+   205	                }
+   206				}
+   207			}
+   208		}
+   209	}
+   210	
+   211	void findExports(Elf* elf, ExportList* exportList) {
+   212		Elf_Scn* section;
+   213		Elf32_Shdr* shdr;
+   214		if (!findSection(elf, SHT_DYNSYM, &section, &shdr))
+   215			return;
+   216	
+   217		Elf_Data* data = NULL;
+   218	
+   219		if ((data = elf_getdata(section, data)) == 0 || data->d_size == 0) {
+   220			fprintf(stderr, "Symbol table has no data");
+   221			return;
+   222		}
+   223	
+   224		Elf32_Sym* sym = (Elf32_Sym*) data->d_buf;
+   225		Elf32_Sym* end = (Elf32_Sym*) ((uint8_t*)data->d_buf + data->d_size);
+
+3. CURRENT ELFTRAN RELOCATION LOOP
+
+----- /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/elftran.cpp [560-690] -----
+   560				}
+   561			}
+   562		}
+   563	
+   564		/*
+   565		 * Second pass: process dynamic relocations and DLL import markers.
+   566		 * Do not process relocations after a first-pass symbol error.
+   567		 */
+   568		if (!parseError && haveRelocations) {
+   569			Elf32_Rel* rel = (Elf32_Rel*)relData->d_buf;
+   570			Elf32_Rel* relEnd = (Elf32_Rel*)
+   571				((uint8_t*)relData->d_buf + relData->d_size);
+   572	
+   573			for (; rel < relEnd; rel++) {
+   574				Elf32_Word index = ELF32_R_SYM(rel->r_info);
+   575				int type = ELF32_R_TYPE(rel->r_info);
+   576	
+   577				if (index >= symbolCount) {
+   578					fprintf(stderr,
+   579						"elftran: relocation symbol index %u "
+   580						"outside dynsym (%u)\n",
+   581						(unsigned int)index,
+   582						(unsigned int)symbolCount);
+   583					parseError = 1;
+   584					break;
+   585				}
+   586	
+   587				Elf32_Sym* sym = &symArray[index];
+   588	
+   589				if (sym->st_name >= strtabSize) {
+   590					fprintf(stderr,
+   591						"elftran: symbol name offset %u outside DT_STRTAB (%u)\\n",
+   592						(unsigned int)sym->st_name,
+   593						(unsigned int)strtabSize);
+   594					parseError = 1;
+   595					break;
+   596				}
+   597	
+   598				const char* name = &strtabPtr[sym->st_name];
+   599				size_t remaining = strtabSize - sym->st_name;
+   600	
+   601				if (!memchr(name, '\0', remaining)) {
+   602					fprintf(stderr,
+   603						"elftran: symbol name at offset %u is not NUL-terminated within DT_STRTAB\\n",
+   604						(unsigned int)sym->st_name);
+   605					parseError = 1;
+   606					break;
+   607				}
+   608	
+   609				if (sym->st_value != 0)
+   610					continue;
+   611	
+   612				Elf32_Word value = 0;
+   613				char* dllname = parseNameValue(name, &value);
+   614	
+   615				if (rel->r_offset >= header->codeBase &&
+   616				    rel->r_offset < header->codeBase + header->codeSize) {
+   617	
+   618					if (type == R_ARM_ABS32) {
+   619						if (dllname && *dllname) {
+   620							uint32_t codeOffset =
+   621								rel->r_offset - header->codeBase;
+   622	
+   623							fixImportRelocation(
+   624								codeOffset + header->codeOffset,
+   625								out, value
+   626							);
+   627	
+   628							importList.addImport(dllname, codeOffset);
+   629	
+   630							fprintf(stderr,
+   631								"elftran: import %s "
+   632								"at code+0x%x marker=0x%x\n",
+   633								dllname,
+   634								(unsigned int)codeOffset,
+   635								(unsigned int)value);
+   636						} else {
+   637							fprintf(stderr,
+   638								"elftran: undefined ABS32 symbol "
+   639								"without DLL marker: %s\n", name);
+   640						}
+   641	
+   642					} else if (type == R_ARM_RABS22) {
+   643						value = fixRelocation(
+   644							rel->r_offset - header->codeBase +
+   645							header->codeOffset,
+   646							out, 0
+   647						);
+   648	
+   649						relocationList.addRelocation(
+   650							rel->r_offset - header->codeBase, value
+   651						);
+   652					}
+   653	
+   654				} else if (rel->r_offset >= header->dataBase &&
+   655					   rel->r_offset <
+   656					   header->dataBase + header->dataSize + header->bssSize) {
+   657	
+   658					value = fixRelocation(
+   659						rel->r_offset - header->dataBase +
+   660						header->dataOffset,
+   661						out, 0
+   662					);
+   663	
+   664					dataRelocationList.addRelocation(
+   665						rel->r_offset - header->dataBase, value
+   666					);
+   667				}
+   668	
+   669				free(dllname);
+   670			}
+   671		}
+   672	
+   673		fprintf(stderr, "elftran: DLL import libraries detected=%u\n",
+   674			(unsigned int)importList.numLibraries());
+   675	
+   676		freeElfData(relData);
+   677		freeElfData(strtabData);
+   678		freeElfData(symtabData);
+   679		freeElfData(data);
+   680	
+   681		return parseError;
+   682	}
+   683	
+   684	int parseOptions(char** argv, int argc, E32ImageHeader* header, E32ImageHeaderComp* headerComp, E32ImageHeaderV* headerV, int* dlldata, const char** elfinput, const char** output, int* dumpFlags, bool* headersModified) {
+   685		for (int i = 1; i < argc; i++) {
+   686			const char* option = argv[i];
+   687			int requiredArgs = 0;
+   688	
+   689			if (!strcmp(option, "-heap")) {
+   690				requiredArgs = 2;
+
+4. PATCH V106 RELOCATION LOOP
+
+----- /data/data/com.termux/files/home/symbian-abi1-v106-work/elf2e32/elftran.cpp [560-690] -----
+   560				}
+   561			}
+   562		}
+   563	
+   564		/*
+   565		 * Second pass: process dynamic relocations and DLL import markers.
+   566		 * Do not process relocations after a first-pass symbol error.
+   567		 */
+   568		if (!parseError && haveRelocations) {
+   569			Elf32_Rel* rel = (Elf32_Rel*)relData->d_buf;
+   570			Elf32_Rel* relEnd = (Elf32_Rel*)
+   571				((uint8_t*)relData->d_buf + relData->d_size);
+   572	
+   573			for (; rel < relEnd; rel++) {
+   574				Elf32_Word index = ELF32_R_SYM(rel->r_info);
+   575				int type = ELF32_R_TYPE(rel->r_info);
+   576				/* R_ARM_NONE has no relocation effect. */
+   577				if (type == R_ARM_NONE)
+   578					continue;
+   579	
+   580				if (index >= symbolCount) {
+   581					fprintf(stderr,
+   582						"elftran: relocation symbol index %u "
+   583						"outside dynsym (%u)\n",
+   584						(unsigned int)index,
+   585						(unsigned int)symbolCount);
+   586					parseError = 1;
+   587					break;
+   588				}
+   589	
+   590				Elf32_Sym* sym = &symArray[index];
+   591	
+   592				if (sym->st_name >= strtabSize) {
+   593					fprintf(stderr,
+   594						"elftran: symbol name offset %u outside DT_STRTAB (%u)\\n",
+   595						(unsigned int)sym->st_name,
+   596						(unsigned int)strtabSize);
+   597					parseError = 1;
+   598					break;
+   599				}
+   600	
+   601				const char* name = &strtabPtr[sym->st_name];
+   602				size_t remaining = strtabSize - sym->st_name;
+   603	
+   604				if (!memchr(name, '\0', remaining)) {
+   605					fprintf(stderr,
+   606						"elftran: symbol name at offset %u is not NUL-terminated within DT_STRTAB\\n",
+   607						(unsigned int)sym->st_name);
+   608					parseError = 1;
+   609					break;
+   610				}
+   611	
+   612				if (sym->st_value != 0)
+   613					continue;
+   614	
+   615				Elf32_Word value = 0;
+   616				char* dllname = parseNameValue(name, &value);
+   617	
+   618				if (rel->r_offset >= header->codeBase &&
+   619				    rel->r_offset < header->codeBase + header->codeSize) {
+   620	
+   621					if (type == R_ARM_ABS32) {
+   622						if (dllname && *dllname) {
+   623							uint32_t codeOffset =
+   624								rel->r_offset - header->codeBase;
+   625	
+   626							fixImportRelocation(
+   627								codeOffset + header->codeOffset,
+   628								out, value
+   629							);
+   630	
+   631							importList.addImport(dllname, codeOffset);
+   632	
+   633							fprintf(stderr,
+   634								"elftran: import %s "
+   635								"at code+0x%x marker=0x%x\n",
+   636								dllname,
+   637								(unsigned int)codeOffset,
+   638								(unsigned int)value);
+   639						} else {
+   640							fprintf(stderr,
+   641								"elftran: undefined ABS32 symbol "
+   642								"without DLL marker: %s\n", name);
+   643						}
+   644	
+   645					} else if (type == R_ARM_RABS22) {
+   646						value = fixRelocation(
+   647							rel->r_offset - header->codeBase +
+   648							header->codeOffset,
+   649							out, 0
+   650						);
+   651	
+   652						relocationList.addRelocation(
+   653							rel->r_offset - header->codeBase, value
+   654						);
+   655					}
+   656	
+   657				} else if (rel->r_offset >= header->dataBase &&
+   658					   rel->r_offset <
+   659					   header->dataBase + header->dataSize + header->bssSize) {
+   660	
+   661					value = fixRelocation(
+   662						rel->r_offset - header->dataBase +
+   663						header->dataOffset,
+   664						out, 0
+   665					);
+   666	
+   667					dataRelocationList.addRelocation(
+   668						rel->r_offset - header->dataBase, value
+   669					);
+   670				}
+   671	
+   672				free(dllname);
+   673			}
+   674		}
+   675	
+   676		fprintf(stderr, "elftran: DLL import libraries detected=%u\n",
+   677			(unsigned int)importList.numLibraries());
+   678	
+   679		freeElfData(relData);
+   680		freeElfData(strtabData);
+   681		freeElfData(symtabData);
+   682		freeElfData(data);
+   683	
+   684		return parseError;
+   685	}
+   686	
+   687	int parseOptions(char** argv, int argc, E32ImageHeader* header, E32ImageHeaderComp* headerComp, E32ImageHeaderV* headerV, int* dlldata, const char** elfinput, const char** output, int* dumpFlags, bool* headersModified) {
+   688		for (int i = 1; i < argc; i++) {
+   689			const char* option = argv[i];
+   690			int requiredArgs = 0;
+
+5. BSS SIZE AND DATA COPY: OLD SOURCE
+126-				Elf32_Addr value = sym->st_value;
+127-//				if (!strcmp(name, "Image$$ER_RO$$Base"))
+128-//					value |= 1;
+129-				if (rel->r_offset >= header->codeBase && rel->r_offset < header->codeBase + header->codeSize) {
+130-//					if (type == R_ARM_ABS32 || type == R_ARM_GLOB_DAT)
+131-					if (type != R_ARM_RELATIVE)
+132-						fixRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, value);
+133-					relocationList.addRelocation(rel->r_offset - header->codeBase, sym->st_value);
+134:				} else if (rel->r_offset >= header->dataBase && rel->r_offset < header->dataBase + header->dataSize + header->bssSize) {
+135-//					if (type == R_ARM_ABS32)
+136-					if (type != R_ARM_RELATIVE)
+137:						fixRelocation(rel->r_offset - header->dataBase + header->dataOffset, out, value);
+138-					dataRelocationList.addRelocation(rel->r_offset - header->dataBase, sym->st_value);
+139-				} else {
+140-					printf("unhandled relocation of symbol %s\n", name);
+141-				}
+142-			} else {
+143-
+144-                std::string staticDll;
+145-                uint32_t staticOrdinal = 0;
+--
+155-                        if (rel->r_offset >= header->codeBase &&
+156-                            rel->r_offset < header->codeBase + header->codeSize) {
+157-                            fixImportRelocation(rel->r_offset - header->codeBase +
+158-                                                header->codeOffset, out, staticOrdinal);
+159-                            importList.addImport(staticDll.c_str(),
+160-                                                 rel->r_offset - header->codeBase);
+161-                        } else if (rel->r_offset >= header->dataBase &&
+162-                                   rel->r_offset < header->dataBase +
+163:                                                   header->dataSize + header->bssSize) {
+164-                            printf("Error: '%s' Import relocation does not refer to code segment.\n", name);
+165-                            fixImportRelocation(rel->r_offset - header->dataBase +
+166:                                                header->dataOffset, out, staticOrdinal);
+167-                            importList.addImport(staticDll.c_str(),
+168-                                                 rel->r_offset - header->dataBase);
+169-                        } else {
+170-                            printf("unhandled static import relocation of symbol %s\n", name);
+171-                        }
+172-                    }
+173-                } else {
+174-                    const char* dsoname = getDsoName(
+--
+188-
+189-                        if (rel->r_offset >= header->codeBase &&
+190-                            rel->r_offset < header->codeBase + header->codeSize) {
+191-                            fixImportRelocation(rel->r_offset - header->codeBase +
+192-                                                header->codeOffset, out, name, dsoname, libpath);
+193-                            importList.addImport(dllname, rel->r_offset - header->codeBase);
+194-                        } else if (rel->r_offset >= header->dataBase &&
+195-                                   rel->r_offset < header->dataBase +
+196:                                                   header->dataSize + header->bssSize) {
+197-                            printf("Error: '%s' Import relocation does not refer to code segment.\n", name);
+198-                            fixImportRelocation(rel->r_offset - header->dataBase +
+199:                                                header->dataOffset, out, name, dsoname, libpath);
+200-                            importList.addImport(dllname, rel->r_offset - header->dataBase);
+201-                        } else {
+202-                            printf("unhandled import relocation of symbol %s\n", name);
+203-                        }
+204-                    }
+205-                }
+206-			}
+207-		}
+--
+399-		header.toolsVersion = 2 | (0<<8) | (512<<16); // S60 5.0 version
+400-	else
+401-		header.toolsVersion = 2 | (1<<8) | ( 15<<16); // Symbian^3 version
+402-	uint64_t timestamp = uint64_t(time(NULL))*1000000 + 0xDCDDB3E5D20000LL;
+403-	header.timeLo = (timestamp >> 0) & 0xffffffff;
+404-	header.timeHi = (timestamp >> 32) & 0xffffffff;
+405-	header.flags = KImageImpFmt_ELF | KImageHdrFmt_V | KImageEpt_Eka2 | KImageABI_EABI | KImageNoCallEntryPoint;
+406-	header.codeSize = 0;
+407:	header.dataSize = 0;
+408-	header.heapSizeMin = 0x00001000;
+409-	header.heapSizeMax = 0x00100000;
+410-	header.stackSize = 0x00002000;
+411:	header.bssSize = 0;
+412-	header.entryPoint = 0;
+413-	header.codeBase = 0;
+414-	header.dataBase = 0;
+415-	header.dllRefTableCount = 0;
+416-	header.exportDirOffset = 0;
+417-	header.exportDirCount = 0;
+418-	header.textSize = 0;
+419-	header.codeOffset = sizeof(header) + sizeof(headerComp) + sizeof(headerV);
+420:	header.dataOffset = 0;
+421-	header.importOffset = 0;
+422-	header.codeRelocOffset = 0;
+423-	header.dataRelocOffset = 0;
+424-	header.processPriority = EPriorityForeground;
+425-	header.cpuIdentifier = ECpuArmV5;
+426-	headerComp.uncompressedSize = 0;
+427-	headerV.exceptionDescriptor = 0;
+428-	headerV.spare2 = 0;
+--
+652-		headerV.exceptionDescriptor |= 1;
+653-
+654-	Elf32_Phdr* phdr = elf32_getphdr(elf);
+655-	for (unsigned int i = 0; i < ehdr->e_phnum; i++, phdr++) {
+656-		if ((phdr->p_type == PT_LOAD) && ((phdr->p_flags & (PF_R | PF_X)) == (PF_R | PF_X))) {
+657-			header.codeBase = phdr->p_vaddr;
+658-		} else if ((phdr->p_type == PT_LOAD) && ((phdr->p_flags & (PF_R | PF_W)) == (PF_R | PF_W))) {
+659-			header.dataBase = phdr->p_vaddr;
+660:			header.bssSize = phdr->p_memsz - phdr->p_filesz;
+661-		}
+662-	}
+663-
+664-	fseek(out, header.codeOffset, SEEK_SET);
+665-	while ((section = elf_nextscn(elf, section)) != NULL) {
+666-		Elf32_Shdr* shdr;
+667-		if ((shdr = elf32_getshdr(section)) != NULL) {
+668-			const char* name = elf_strptr(elf, ehdr->e_shstrndx, shdr->sh_name);
+--
+732-			if (strcmp(name, ".data") && strcmp(name, "ER_RW"))
+733-				continue;
+734-
+735-			Elf_Data* data = NULL;
+736-			if ((data = elf_rawdata(section, data)) == NULL || data->d_size == 0 || data->d_buf == 0)
+737-				continue;
+738-
+739-//			printf("writing data section %s at %x\n", name, ftell(out));
+740:			header.dataOffset = ftell(out);
+741-			fwrite(data->d_buf, 1, data->d_size, out);
+742:			header.dataSize += shdr->sh_size;
+743-//			printf("now at %x\n", ftell(out));
+744-/*
+745-			if (data->d_size & 3) {
+746-				uint32_t pad = 4 - (data->d_size & 3);
+747-				for (int i = 0; i < pad; i++) {
+748-					writeUint8(0, out);
+749:					header.dataSize++;
+750-				}
+751-			}
+752-*/
+753-		}
+754-	}
+755:	if (header.dataSize & 3) {
+756:		uint32_t pad = 4 - (header.dataSize & 3);
+757-		for (unsigned int i = 0; i < pad; i++)
+758-			writeUint8(0, out);
+759-	}
+760-
+761-	if (header.flags & KImageDll) {
+762-		// On S60 5.0, this is an error
+763:		if (header.dataSize > 0) {
+764-			printf("ELF File %s contains initialized writable data.\n", elfinput);
+765:		} else if (header.bssSize > 0) {
+766-			printf("ELF File %s contains uninitialized writable data.\n", elfinput);
+767-		}
+768-	}
+769-
+770-	header.importOffset = ftell(out);
+771-
+772-	section = NULL;
+773-//	printf("code: %x - %x\n", header.codeBase, header.codeBase + header.codeSize);
+774://	printf("data: %x - %x\n", header.dataBase, header.dataBase + header.dataSize);
+775-	while ((section = elf_nextscn(elf, section)) != NULL) {
+776-		Elf32_Shdr* shdr;
+777-		if ((shdr = elf32_getshdr(section)) != NULL) {
+778-			if (shdr->sh_type == SHT_REL) {
+779-				checkRelocations(elf, section, shdr, &relocSections, &header, out, libpath);
+780-			}
+781-		}
+782-	}
+
+6. BSS SIZE AND DATA COPY: CURRENT SOURCE
+168-		for (unsigned int i = 0; i < ehdr->e_phnum; i++) {
+169-			Elf32_Phdr* p = &phdrs[i];
+170-
+171-			if (p->p_type != PT_LOAD || value < p->p_vaddr)
+172-				continue;
+173-
+174-			uint64_t delta = (uint64_t)value - (uint64_t)p->p_vaddr;
+175-
+176:			if (delta > (uint64_t)p->p_filesz)
+177-				continue;
+178-
+179:			if ((uint64_t)size > (uint64_t)p->p_filesz - delta)
+180-				continue;
+181-
+182-			uint64_t candidate = (uint64_t)p->p_offset + delta;
+183-
+184-			if (candidate > 0xffffffffULL)
+185-				continue;
+186-
+187-			Elf_Data* check = elf_getdata_rawchunk(
+--
+249-}
+250-
+251-int parseDynamic(Elf* elf, Elf32_Phdr* phdr, FILE* out,
+252-                 E32ImageHeader* header) {
+253-	if (!phdr)
+254-		return 0;
+255-
+256-	Elf_Data* data = getTranslatedElfData(
+257:		elf, phdr->p_offset, phdr->p_filesz, ELF_T_DYN
+258-	);
+259-
+260-	if (!data || !data->d_buf ||
+261-	    data->d_size < sizeof(Elf32_Dyn) ||
+262-	    data->d_size % sizeof(Elf32_Dyn) != 0) {
+263-		fprintf(stderr, "elftran: invalid or unreadable PT_DYNAMIC\n");
+264-		freeElfData(data);
+265-		return 1;
+--
+648-
+649-					relocationList.addRelocation(
+650-						rel->r_offset - header->codeBase, value
+651-					);
+652-				}
+653-
+654-			} else if (rel->r_offset >= header->dataBase &&
+655-				   rel->r_offset <
+656:				   header->dataBase + header->dataSize + header->bssSize) {
+657-
+658-				value = fixRelocation(
+659-					rel->r_offset - header->dataBase +
+660:					header->dataOffset,
+661-					out, 0
+662-				);
+663-
+664-				dataRelocationList.addRelocation(
+665-					rel->r_offset - header->dataBase, value
+666-				);
+667-			}
+668-
+--
+923-		header.toolsVersion = 2 | (1<<8) | (596<<16);
+924-	else
+925-		header.toolsVersion = 2 | (2<<8) | (  0<<16);
+926-	uint64_t timestamp = uint64_t(time(NULL))*1000000 + 0xDCDDB3E5D20000LL;
+927-	header.timeLo = (timestamp >> 0) & 0xffffffff;
+928-	header.timeHi = (timestamp >> 32) & 0xffffffff;
+929-	header.flags = KImageImpFmt_ELF | KImageHdrFmt_V | KImageEpt_Eka2 | KImageABI_EABI;
+930-	header.codeSize = 0;
+931:	header.dataSize = 0;
+932-	header.heapSizeMin = 0x00001000;
+933-	header.heapSizeMax = 0x00100000;
+934-	header.stackSize = 0x00002000;
+935:	header.bssSize = 0;
+936-	header.entryPoint = 0;
+937-	header.codeBase = 0;
+938-	header.dataBase = 0;
+939-	header.dllRefTableCount = 0;
+940-	header.exportDirOffset = 0;
+941-	header.exportDirCount = 0;
+942-	header.textSize = 0;
+943-	header.codeOffset = sizeof(header) + sizeof(headerComp) + sizeof(headerV);
+944:	header.dataOffset = 0;
+945-	header.importOffset = 0;
+946-	header.codeRelocOffset = 0;
+947-	header.dataRelocOffset = 0;
+948-	header.processPriority = EPriorityForeground;
+949-	header.cpuIdentifier = ECpuArmV4;
+950-	headerComp.uncompressedSize = 0;
+951-	headerV.exceptionDescriptor = 0;
+952-	headerV.spare2 = 0;
+--
+1045-
+1046-	Elf32_Phdr* phdr = elf32_getphdr(elf);
+1047-	Elf32_Phdr* dynamicPhdr = NULL;
+1048-	for (unsigned int i = 0; i < ehdr->e_phnum; i++, phdr++) {
+1049-		if ((phdr->p_type == PT_LOAD) && ((phdr->p_flags & (PF_R | PF_X)) == (PF_R | PF_X))) {
+1050-			header.codeBase = phdr->p_vaddr;
+1051-		} else if ((phdr->p_type == PT_LOAD) && ((phdr->p_flags & (PF_R | PF_W)) == (PF_R | PF_W))) {
+1052-			header.dataBase = phdr->p_vaddr;
+1053:			header.bssSize = phdr->p_memsz - phdr->p_filesz;
+1054-		} else if (phdr->p_type == PT_DYNAMIC) {
+1055-			dynamicPhdr = phdr;
+1056-		}
+1057-	}
+1058-
+1059-	fseek(out, header.codeOffset, SEEK_SET);
+1060-	while ((section = elf_nextscn(elf, section)) != NULL) {
+1061-		Elf32_Shdr* shdr;
+--
+1110-			if (strcmp(name, ".data") && strcmp(name, "ER_RW"))
+1111-				continue;
+1112-
+1113-			Elf_Data* data = NULL;
+1114-			if ((data = elf_rawdata(section, data)) == NULL || data->d_size == 0 || data->d_buf == 0)
+1115-				continue;
+1116-
+1117-//			printf("writing data section %s at %x\n", name, ftell(out));
+1118:			header.dataOffset = ftell(out);
+1119-			fwrite(data->d_buf, 1, data->d_size, out);
+1120:			header.dataSize += shdr->sh_size;
+1121-//			printf("now at %x\n", ftell(out));
+1122-/*
+1123-			if (data->d_size & 3) {
+1124-				uint32_t pad = 4 - (data->d_size & 3);
+1125-				for (int i = 0; i < pad; i++) {
+1126-					writeUint8(0, out);
+1127:					header.dataSize++;
+1128-				}
+1129-			}
+1130-*/
+1131-		}
+1132-	}
+1133:	if (header.dataSize & 3) {
+1134:		uint32_t pad = 4 - (header.dataSize & 3);
+1135-		for (unsigned int i = 0; i < pad; i++)
+1136-			writeUint8(0, out);
+1137-	}
+1138-
+1139-	header.importOffset = ftell(out);
+1140-
+1141-	section = NULL;
+1142-//	printf("code: %x - %x\n", header.codeBase, header.codeBase + header.codeSize);
+1143://	printf("data: %x - %x\n", header.dataBase, header.dataBase + header.dataSize);
+1144-	if (dynamicPhdr && parseDynamic(elf, dynamicPhdr, out, &header)) {
+1145-		fprintf(stderr,
+1146-			"elftran: refusing to finalize E32 after dynamic parse failure\n");
+1147-		fclose(out);
+1148-		elf_end(elf);
+1149-		close(fd);
+1150-		unlink(tempOutput);
+1151-		return 1;
+1152-	}
+1153-
+1154-	if ((header.flags & KImageDll) && !dlldata) {
+1155-		// On S60 5.0, this is an error
+1156:		if (header.dataSize > 0) {
+1157-			printf("Dll %s has initialized data.\n", elfinput);
+1158:		} else if (header.bssSize > 0) {
+1159-			printf("Dll %s has uninitialized data.\n", elfinput);
+1160-		}
+1161-	}
+1162-
+1163-	if (headerV.exceptionDescriptor)
+1164-		headerV.exceptionDescriptor -= header.codeBase;
+1165-	header.entryPoint = ehdr->e_entry - header.codeBase;
+1166-
+
+7. RELOCATION HELPER IMPLEMENTATION
+
+8. RELOCATION TABLE SERIALIZATION
+
+----- /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/reloc.cpp [130-215] -----
+   130		close(fd);
+   131	
+   132		fixImportRelocation(offset, out, ordinal);
+   133		return true;
+   134	}
+   135	
+   136	void fixImportRelocation(uint32_t offset, FILE* out, const char* symbol, const char* lib, std::vector<const char*> libpath) {
+   137		for (std::vector<const char*>::iterator it = libpath.begin(); it != libpath.end(); it++) {
+   138			if (fixImportRelocation(offset, out, symbol, lib, *it))
+   139				return;
+   140		}
+   141		printf("file not found %s\n", lib);
+   142	}
+   143	
+   144	uint32_t fixRelocation(uint32_t offset, FILE* out, uint32_t value) {
+   145		fseek(out, offset, SEEK_SET);
+   146		uint8_t origBuf[4];
+   147		fread(origBuf, 1, sizeof(origBuf), out);
+   148		uint32_t orig = origBuf[0] | (origBuf[1]<<8) | (origBuf[2]<<16) | (origBuf[3]<<24);
+   149		value += orig;
+   150		fseek(out, offset, SEEK_SET);
+   151		writeUint32(value, out);
+   152		return value;
+   153	}
+   154	
+   155	
+   156	void ImportList::write(FILE* out, bool doSort, bool padsize) {
+   157		if (doSort)
+   158			sort(libraries.begin(), libraries.end(), Library::compare);
+   159		uint32_t size = 0;
+   160		size += 4;
+   161		for (unsigned int i = 0; i < libraries.size(); i++) {
+   162			size += 8;
+   163			size += libraries[i]->addresses.size()*4;
+   164	//		printf("%d imports for lib %s\n", libraries[i]->addresses.size(), libraries[i]->name);
+   165		}
+   166		for (unsigned int i = 0; i < libraries.size(); i++) {
+   167			libraries[i]->offset = size;
+   168			size += strlen(libraries[i]->name) + 1;
+   169		}
+   170		uint32_t padding = (size & 3) ? (4 - (size & 3)) : 0;
+   171		if (padsize)
+   172			size += padding;
+   173		writeUint32(size, out);
+   174		for (unsigned int i = 0; i < libraries.size(); i++) {
+   175			writeUint32(libraries[i]->offset, out);
+   176			writeUint32(libraries[i]->addresses.size(), out);
+   177			for (unsigned int j = 0; j < libraries[i]->addresses.size(); j++)
+   178				writeUint32(libraries[i]->addresses[j], out);
+   179		}
+   180		for (unsigned int i = 0; i < libraries.size(); i++)
+   181			fwrite(libraries[i]->name, 1, strlen(libraries[i]->name)+1, out);
+   182		for (unsigned int i = 0; i < padding; i++)
+   183			writeUint8(0, out);
+   184	}
+   185	
+   186	
+   187	void RelocationList::writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header) {
+   188		vector<Relocation>& relocations = sublists[prefix];
+   189		sort(relocations.begin(), relocations.end());
+   190		uint32_t relocPadding;
+   191		uint32_t relocSize = sublistSize(prefix, &relocPadding);
+   192		writeUint32(prefix, out);
+   193		writeUint32(relocSize, out);
+   194		for (unsigned int i = 0; i < relocations.size(); i++) {
+   195			uint16_t reloc = relocations[i].offset;
+   196			uint32_t addr = relocations[i].value;
+   197			if (addr >= header->codeBase && addr <= header->codeBase + header->codeSize) {
+   198				reloc |= KTextRelocType;
+   199			} else if (addr >= header->dataBase && addr <= header->dataBase + header->dataSize + header->bssSize) {
+   200				reloc |= KDataRelocType;
+   201			}
+   202			writeUint16(reloc, out);
+   203		}
+   204		for (unsigned int i = 0; i < relocPadding; i++)
+   205			writeUint8(0, out);
+   206	}
+   207	
+   208	void RelocationList::write(FILE* out, E32ImageHeader* header) {
+   209		uint32_t size = 0;
+   210		uint32_t num = count();
+   211		for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+   212			size += sublistSize(it->first);
+   213		writeUint32(size, out);
+   214		writeUint32(num, out);
+   215		for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+
+----- /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/reloc.h [110-155] -----
+   110				libraries[i]->list(out);
+   111		}
+   112		void write(FILE* out, bool doSort = true, bool padsize = true);
+   113	
+   114		int numLibraries() {
+   115			return libraries.size();
+   116		}
+   117	
+   118	private:
+   119		vector<Library*> libraries;
+   120	};
+   121	
+   122	class RelocationList {
+   123	public:
+   124		class Relocation {
+   125		public:
+   126			Relocation(uint16_t off, uint32_t val) {
+   127				offset = off;
+   128				value = val;
+   129			}
+   130			uint16_t offset;
+   131			uint32_t value;
+   132			bool operator<(const Relocation& reloc) const {
+   133				return offset < reloc.offset;
+   134			}
+   135		};
+   136		void addRelocation(uint32_t offset, uint32_t value) {
+   137	//		relocations.push_back(Relocation(offset, value));
+   138			uint32_t prefix = offset & 0xfffff000;
+   139			sublists[prefix].push_back(Relocation(offset & 0xfff, value));
+   140		}
+   141		uint32_t sublistSize(uint32_t prefix, uint32_t* padding = NULL) {
+   142			const vector<Relocation>& relocations = sublists[prefix];
+   143			uint32_t relocSize = 8 + 2*relocations.size();
+   144			uint32_t relocPadding = (relocSize & 3) ? (4 - (relocSize & 3)) : 0;
+   145			relocSize += relocPadding;
+   146			if (padding)
+   147				*padding = relocPadding;
+   148			return relocSize;
+   149		}
+   150		void writeSublist(uint32_t prefix, FILE* out, E32ImageHeader* header);
+   151		void write(FILE* out, E32ImageHeader* header);
+   152		int count() {
+   153			uint32_t num = 0;
+   154			for (map<uint32_t, vector<Relocation> >::iterator it = sublists.begin(); it != sublists.end(); it++)
+   155				num += it->second.size();
+
+9. SYMBOL AND RELOCATION FILTERS
+
+--- /data/data/com.termux/files/home/downloads/gnupoc-package-1.22-termux/tools/elf2e32/elf2e32.cpp ---
+125:			if (sym->st_shndx) {
+126:				Elf32_Addr value = sym->st_value;
+130://					if (type == R_ARM_ABS32 || type == R_ARM_GLOB_DAT)
+131:					if (type != R_ARM_RELATIVE)
+132:						fixRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, value);
+133:					relocationList.addRelocation(rel->r_offset - header->codeBase, sym->st_value);
+135://					if (type == R_ARM_ABS32)
+136:					if (type != R_ARM_RELATIVE)
+137:						fixRelocation(rel->r_offset - header->dataBase + header->dataOffset, out, value);
+138:					dataRelocationList.addRelocation(rel->r_offset - header->dataBase, sym->st_value);
+154:                    if (type != R_ARM_NONE) {
+181:                    if (type != R_ARM_NONE) {
+235:		if (bind == STB_GLOBAL && (type == STT_FUNC || type == STT_OBJECT) && sym->st_value) {
+238:			exportList->addExport(name, sym->st_value, type == STT_FUNC, sym->st_size);
+239://			printf("%s: %x %d %x %x %x\n", name, sym->st_value, sym->st_size, sym->st_info, sym->st_other, sym->st_shndx);
+
+--- /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/elftran.cpp ---
+541:				sym->st_value - header->codeBase + header->codeOffset;
+545:			if (sym->st_value >= header->codeBase &&
+546:			    sym->st_value < header->codeBase + header->codeSize) {
+548:					sym->st_value - header->codeBase + header->codeOffset;
+609:			if (sym->st_value != 0)
+618:				if (type == R_ARM_ABS32) {
+643:					value = fixRelocation(
+649:					relocationList.addRelocation(
+658:				value = fixRelocation(
+664:				dataRelocationList.addRelocation(
+
+--- /data/data/com.termux/files/home/symbian-abi1-v106-work/elf2e32/elftran.cpp ---
+541:				sym->st_value - header->codeBase + header->codeOffset;
+545:			if (sym->st_value >= header->codeBase &&
+546:			    sym->st_value < header->codeBase + header->codeSize) {
+548:					sym->st_value - header->codeBase + header->codeOffset;
+576:			/* R_ARM_NONE has no relocation effect. */
+577:			if (type == R_ARM_NONE)
+612:			if (sym->st_value != 0)
+621:				if (type == R_ARM_ABS32) {
+646:					value = fixRelocation(
+652:					relocationList.addRelocation(
+661:				value = fixRelocation(
+667:				dataRelocationList.addRelocation(
+
+10. EXISTING BSS TEST ARTIFACTS
+
+--- /data/data/com.termux/files/home/symbian-abi1-v110-work ---
+cf15f5286a776359ed53b14611b86157f6148635965bc8485153b280c39a5121  /data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_start.elf
+067241fa4291961ff689b611fe16b74484c0216191a72c8498cea100906f56dc  /data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_last_valid.elf
+969ebe32e5cfdd41560e55dfe8ff1bb1f0359ed861e2c915044bcdc5f57f4e3c  /data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_bss_cross_end.elf
+bb0147eea279066857a064351641e2ab66d85b57662539c0751562ee13c03207  /data/data/com.termux/files/home/symbian-abi1-v110-work/fixtures/data_straddle_bss.elf
+418b1ba1a34ce27246bcd37df36b43e447d80d04d02090942c775fd419c3316a  /data/data/com.termux/files/home/symbian-abi1-v110-work/e32/data_straddle_bss.e32
+4106ee8d16e3722d933406e8340f4089d2cbf0272bd6faf4d2ba50aeafcee446  /data/data/com.termux/files/home/symbian-abi1-v110-work/e32/data_bss_start.e32
+48f406ecb35738adaf59102f11d5580244c8c1472f2e8837c96e01b75b48a13b  /data/data/com.termux/files/home/symbian-abi1-v110-work/e32/data_bss_last_valid.e32
+def42a21718aa44a51d22d39c74395602a5dcf84c7443dda18380366f3ebc23f  /data/data/com.termux/files/home/symbian-abi1-v110-work/e32/data_bss_cross_end.e32
+b4e437e644fae25edddc16c0d47024777861f66b30aac3fe38fd14f101ff7e25  /data/data/com.termux/files/home/symbian-abi1-v110-work/raw/data_straddle_bss.raw
+b69eaa446d7c3d25b6f3e9fc6c1287b720cfdfc959f8c97a584d63e31a892ecc  /data/data/com.termux/files/home/symbian-abi1-v110-work/raw/data_bss_start.raw
+36a05d9ede410756ec46afde26a6a8bed090f22f1f56a934aaccce4d0c91ff7a  /data/data/com.termux/files/home/symbian-abi1-v110-work/raw/data_bss_last_valid.raw
+45afd7d27fa7f41a852a0ed15b6f7fb746f74327afa016f9dce20225467ef79b  /data/data/com.termux/files/home/symbian-abi1-v110-work/raw/data_bss_cross_end.raw
+ba2c6963d5eb6520e1654bbf3ccf029b85d2b7c465b82f3731cd5e1aa05fe2f4  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_1.raw
+d46669e4d43b10e2f0bc29ce7092c2ee406008ac819d36bd95bcc188abba6414  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_1.e32
+ba2c6963d5eb6520e1654bbf3ccf029b85d2b7c465b82f3731cd5e1aa05fe2f4  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_2.raw
+d46669e4d43b10e2f0bc29ce7092c2ee406008ac819d36bd95bcc188abba6414  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_2.e32
+ba2c6963d5eb6520e1654bbf3ccf029b85d2b7c465b82f3731cd5e1aa05fe2f4  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_3.raw
+d46669e4d43b10e2f0bc29ce7092c2ee406008ac819d36bd95bcc188abba6414  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_3.e32
+ba2c6963d5eb6520e1654bbf3ccf029b85d2b7c465b82f3731cd5e1aa05fe2f4  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_4.raw
+d46669e4d43b10e2f0bc29ce7092c2ee406008ac819d36bd95bcc188abba6414  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_4.e32
+ba2c6963d5eb6520e1654bbf3ccf029b85d2b7c465b82f3731cd5e1aa05fe2f4  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_5.raw
+d46669e4d43b10e2f0bc29ce7092c2ee406008ac819d36bd95bcc188abba6414  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_5.e32
+ba2c6963d5eb6520e1654bbf3ccf029b85d2b7c465b82f3731cd5e1aa05fe2f4  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_6.raw
+d46669e4d43b10e2f0bc29ce7092c2ee406008ac819d36bd95bcc188abba6414  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_6.e32
+ba2c6963d5eb6520e1654bbf3ccf029b85d2b7c465b82f3731cd5e1aa05fe2f4  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_7.raw
+d46669e4d43b10e2f0bc29ce7092c2ee406008ac819d36bd95bcc188abba6414  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_7.e32
+ba2c6963d5eb6520e1654bbf3ccf029b85d2b7c465b82f3731cd5e1aa05fe2f4  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_8.raw
+d46669e4d43b10e2f0bc29ce7092c2ee406008ac819d36bd95bcc188abba6414  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_8.e32
+ba2c6963d5eb6520e1654bbf3ccf029b85d2b7c465b82f3731cd5e1aa05fe2f4  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_9.raw
+d46669e4d43b10e2f0bc29ce7092c2ee406008ac819d36bd95bcc188abba6414  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_9.e32
+31e22ba4e7b98274df0cbd397f4d9b4c4b31d3acf2d06fa46748ad3c97d70c44  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_10.raw
+9731eae249ed9cbff5dd1da7740401ad9822f9431b8ab712a960894f2e99d2ca  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_10.e32
+31e22ba4e7b98274df0cbd397f4d9b4c4b31d3acf2d06fa46748ad3c97d70c44  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_11.raw
+9731eae249ed9cbff5dd1da7740401ad9822f9431b8ab712a960894f2e99d2ca  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_11.e32
+31e22ba4e7b98274df0cbd397f4d9b4c4b31d3acf2d06fa46748ad3c97d70c44  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_12.raw
+9731eae249ed9cbff5dd1da7740401ad9822f9431b8ab712a960894f2e99d2ca  /data/data/com.termux/files/home/symbian-abi1-v110-work/repeat/bss_repeat_12.e32
+
+--- /data/data/com.termux/files/home/symbian-abi1-v111-work ---
+91893d9cf2c19329850e4041dc8d21b10b36fc6f72948296c04efc145844abc2  /data/data/com.termux/files/home/symbian-abi1-v111-work/e32/code_last_valid.e32
+d515b8db13595dc3532e5d1b115f8548ead779f266afd0aedb2f07e8ba5fd538  /data/data/com.termux/files/home/symbian-abi1-v111-work/e32/code_cross_boundary.e32
+4c247287c945c20e9034cd02b77d344e24bc97f09b6a9c0d215753fcc0edca45  /data/data/com.termux/files/home/symbian-abi1-v111-work/e32/data_last_valid.e32
+da4478858277e92647f685229b67d06513225a760cc308d43b6cd6077e88ff34  /data/data/com.termux/files/home/symbian-abi1-v111-work/e32/data_cross_boundary.e32
+b81557e3377f6708ff3782d6a5227c3a978a5eb86f90ed9035baf9a4065d8638  /data/data/com.termux/files/home/symbian-abi1-v111-work/e32/data_straddle_bss.e32
+d8d6794a5becfe2192a7faa49de7e78e26f70f1df3d7dbec2759aacba7a27cb3  /data/data/com.termux/files/home/symbian-abi1-v111-work/e32/data_bss_start.e32
+74b702625d43b5cc15fcad0e53a600e7eee0a881bd4f00a7cd08179af8e2574c  /data/data/com.termux/files/home/symbian-abi1-v111-work/e32/data_bss_last_valid.e32
+3838cfa7a1e73f325ecdf950335399129b2963acc5ca63b78d200cd61040db59  /data/data/com.termux/files/home/symbian-abi1-v111-work/e32/data_bss_cross_end.e32
+55e7ed7d6d74f3c5199f5768947bb1f154b60356c468029e5f23e4233d246f11  /data/data/com.termux/files/home/symbian-abi1-v111-work/raw/code_last_valid.raw
+c5def10d639726d198118fa68658de4d49e7583ec01d36045f4bed68fe7596af  /data/data/com.termux/files/home/symbian-abi1-v111-work/raw/code_cross_boundary.raw
+54cea29e9a96fd347770e649faf8653fd985c9c2e218f397ae9732aeaf7f0db3  /data/data/com.termux/files/home/symbian-abi1-v111-work/raw/data_last_valid.raw
+27aef295ca3cc250ac9014570cf70b4c011209ba0077ada8af7aafc7b6461cf0  /data/data/com.termux/files/home/symbian-abi1-v111-work/raw/data_cross_boundary.raw
+c6e52c4a1bcd35c6043ead86dad1913b1ff60930f5b69638c20d40cef62e66b8  /data/data/com.termux/files/home/symbian-abi1-v111-work/raw/data_straddle_bss.raw
+ad69fc0397be04e0817071ef5c3b7c871c7d96ddbb61d649a8a369b093b091da  /data/data/com.termux/files/home/symbian-abi1-v111-work/raw/data_bss_start.raw
+f0f3635976aa9ffc5a2e024149ff52afc8446fae053ccc40bcf7ba23e3795985  /data/data/com.termux/files/home/symbian-abi1-v111-work/raw/data_bss_last_valid.raw
+33268f33cc2606a1d9ccbb01ccd69812eb5f6e2d77f4fa774cedd2f01dd63fde  /data/data/com.termux/files/home/symbian-abi1-v111-work/raw/data_bss_cross_end.raw
+
+--- /data/data/com.termux/files/home/symbian-abi1-v113-work ---
+
+11. SOURCE COMPARISON DIFF
+288--		Elf32_Half verIndex = ver[index];
+289--		if (sym >= symArray && sym < endSym) {
+290--			const char* name = elf_strptr(elf, sections->dynsymHeader->sh_link, symArray[index].st_name);
+291:-			if (sym->st_shndx) {
+292:-				Elf32_Addr value = sym->st_value;
+293--//				if (!strcmp(name, "Image$$ER_RO$$Base"))
+294--//					value |= 1;
+295--				if (rel->r_offset >= header->codeBase && rel->r_offset < header->codeBase + header->codeSize) {
+296--//					if (type == R_ARM_ABS32 || type == R_ARM_GLOB_DAT)
+297:-					if (type != R_ARM_RELATIVE)
+298:-						fixRelocation(rel->r_offset - header->codeBase + header->codeOffset, out, value);
+299:-					relocationList.addRelocation(rel->r_offset - header->codeBase, sym->st_value);
+300:-				} else if (rel->r_offset >= header->dataBase && rel->r_offset < header->dataBase + header->dataSize + header->bssSize) {
+301--//					if (type == R_ARM_ABS32)
+302:-					if (type != R_ARM_RELATIVE)
+303:-						fixRelocation(rel->r_offset - header->dataBase + header->dataOffset, out, value);
+304:-					dataRelocationList.addRelocation(rel->r_offset - header->dataBase, sym->st_value);
+305--				} else {
+306--					printf("unhandled relocation of symbol %s\n", name);
+307--				}
+--
+330--                                                 rel->r_offset - header->codeBase);
+331--                        } else if (rel->r_offset >= header->dataBase &&
+332--                                   rel->r_offset < header->dataBase +
+333:-                                                   header->dataSize + header->bssSize) {
+334--                            printf("Error: '%s' Import relocation does not refer to code segment.\n", name);
+335--                            fixImportRelocation(rel->r_offset - header->dataBase +
+336:-                                                header->dataOffset, out, staticOrdinal);
+337--                            importList.addImport(staticDll.c_str(),
+338--                                                 rel->r_offset - header->dataBase);
+339--                        } else {
+--
+363--                            importList.addImport(dllname, rel->r_offset - header->codeBase);
+364--                        } else if (rel->r_offset >= header->dataBase &&
+365--                                   rel->r_offset < header->dataBase +
+366:-                                                   header->dataSize + header->bssSize) {
+367--                            printf("Error: '%s' Import relocation does not refer to code segment.\n", name);
+368--                            fixImportRelocation(rel->r_offset - header->dataBase +
+369:-                                                header->dataOffset, out, name, dsoname, libpath);
+370--                            importList.addImport(dllname, rel->r_offset - header->dataBase);
+371--                        } else {
+372--                            printf("unhandled import relocation of symbol %s\n", name);
+--
+488- 		}
+489--		uint8_t bind = ELF32_ST_BIND(sym->st_info);
+490--		uint8_t type = ELF32_ST_TYPE(sym->st_info);
+491:-		if (bind == STB_GLOBAL && (type == STT_FUNC || type == STT_OBJECT) && sym->st_value) {
+492--			if (!strncmp(name, "_ZTS", 4))
+493--				continue;
+494:-			exportList->addExport(name, sym->st_value, type == STT_FUNC, sym->st_size);
+495:-//			printf("%s: %x %d %x %x %x\n", name, sym->st_value, sym->st_size, sym->st_info, sym->st_other, sym->st_shndx);
+496--			sum++;
+497-+
+498-+		off_t hashOffset = 0;
+--
+699-+
+700-+		if (!strcmp(name, "DLL##ExportTable")) {
+701-+			header->exportDirOffset =
+702:+				sym->st_value - header->codeBase + header->codeOffset;
+703-+			header->flags |= KImageDll;
+704-+
+705-+		} else if (!strcmp(name, "DLL##ExportTableSize")) {
+706:+			if (sym->st_value >= header->codeBase &&
+707:+			    sym->st_value < header->codeBase + header->codeSize) {
+708-+				uint32_t offset =
+709:+					sym->st_value - header->codeBase + header->codeOffset;
+710-+
+711-+				fseek(out, offset, SEEK_SET);
+712-+
+--
+767-+				break;
+768-+			}
+769-+
+770:+			if (sym->st_value != 0)
+771-+				continue;
+772-+
+773-+			Elf32_Word value = 0;
+--
+801-+					}
+802-+
+803-+				} else if (type == R_ARM_RABS22) {
+804:+					value = fixRelocation(
+805-+						rel->r_offset - header->codeBase +
+806-+						header->codeOffset,
+807-+						out, 0
+808-+					);
+809-+
+810:+					relocationList.addRelocation(
+811-+						rel->r_offset - header->codeBase, value
+812-+					);
+813-+				}
+814-+
+815-+			} else if (rel->r_offset >= header->dataBase &&
+816-+				   rel->r_offset <
+817:+				   header->dataBase + header->dataSize + header->bssSize) {
+818-+
+819:+				value = fixRelocation(
+820-+					rel->r_offset - header->dataBase +
+821:+					header->dataOffset,
+822-+					out, 0
+823-+				);
+824-+
+825:+				dataRelocationList.addRelocation(
+826-+					rel->r_offset - header->dataBase, value
+827-+				);
+828-+			}
+--
+1489- 			header.codeBase = phdr->p_vaddr;
+1490- 		} else if ((phdr->p_type == PT_LOAD) && ((phdr->p_flags & (PF_R | PF_W)) == (PF_R | PF_W))) {
+1491- 			header.dataBase = phdr->p_vaddr;
+1492: 			header.bssSize = phdr->p_memsz - phdr->p_filesz;
+1493-+		} else if (phdr->p_type == PT_DYNAMIC) {
+1494-+			dynamicPhdr = phdr;
+1495- 		}
+--
+1527--		// On S60 5.0, this is an error
+1528--		if (header.dataSize > 0) {
+1529--			printf("ELF File %s contains initialized writable data.\n", elfinput);
+1530:-		} else if (header.bssSize > 0) {
+1531--			printf("ELF File %s contains uninitialized writable data.\n", elfinput);
+1532--		}
+1533--	}
+--
+1557-+		// On S60 5.0, this is an error
+1558-+		if (header.dataSize > 0) {
+1559-+			printf("Dll %s has initialized data.\n", elfinput);
+1560:+		} else if (header.bssSize > 0) {
+1561-+			printf("Dll %s has uninitialized data.\n", elfinput);
+1562- 		}
+1563- 	}
+
+12. IMMUTABILITY RECHECK
+9811f421a5981d8af263441a0b43d90b31aab3e73d24f7b0e8ad41dcea22684b  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/elftran.cpp
+acba3be9227f03a0cf6bf0619e63177ec17c78ebe46e9d45dae386cecb090b59  /data/data/com.termux/files/home/symbian-abi1-v83-work/elf2e32/elftran
+58bb503b6554e52fde855b673d19bba4644c2d5b19f63d125f9e554dde32dbf5  /data/data/com.termux/files/home/symbian-abi1-v106-work/elf2e32/elftran.cpp
+40a89af86f82d062f42d7d6c81aa5ba11bd71d78c97076d3d1e6074e16f19c6e  /data/data/com.termux/files/home/symbian-abi1-v106-work/elf2e32/elftran
+
+13. RESULT
+NO_SOURCE_PATCH=YES
+NO_BINARY_PATCH=YES
+V115_RESULT=SOURCE_COMPARISON_AUDIT_COMPLETE
+REPORT=/storage/emulated/0/SYMBIAN_ELFTRAN_BSS_RELOCATION_COMPARE_V115.TXT
+============================================================
