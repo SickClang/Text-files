@@ -1,0 +1,782 @@
+============================================================
+SYMBIAN CSL-GCC ELFTRAN MAIN FLOW AUDIT V78
+Tue Dec  1 01:16:41 CET 2026
+Linux localhost 4.19.157-perf+ #1 SMP PREEMPT Fri Feb 27 17:21:33 CST 2026 aarch64 Android
+BASE=/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32
+WORK=/data/data/com.termux/files/home/symbian-abi1-v78-work
+FIXTURE=/data/data/com.termux/files/home/symbian-abi1-v63-work/fixtures/control.elf
+============================================================
+
+1. BASELINE HASH
+f948c8ce73f690f9a8a59b7f0a8461449c5d74aedccadf5f7f42ff03079b80b5  /data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp
+5dfb0888901823e2f152e0d6c03e9cb37c218185030f58f882026fcdf002523f  /data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran
+97c2c8211790ab7749446e198bb58078a7ce291fa55bb0bf05546b0c925e80b7  /data/data/com.termux/files/home/symbian-abi1-v63-work/fixtures/control.elf
+
+2. SOURCE FUNCTION LOCATIONS
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:860:int main(int argc, char *argv[]) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:936:		readHeaders(in, &header, &headerComp, &headerV);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:942:			dumpE32Image(e32input, in, dumpFlags, &header, &headerComp, &headerV);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:944:			finalizeE32Image(in, &header, &headerComp, &headerV, e32input, false);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:1129:	finalizeE32Image(out, &header, &headerComp, &headerV, output);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/bindiff.cpp:61:int main(int argc, char *argv[]) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/checksum.cpp:8:int main(int argc, char *argv[]) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/compress.cpp:12:int main(int argc, char *argv[]) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/decompress.cpp:7:int main(int argc, char *argv[]) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp:125:void readHeaders(FILE* in, E32ImageHeader* header, E32ImageHeaderComp* headerComp, E32ImageHeaderV* headerV) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp:296:void finalizeE32Image(FILE* out, E32ImageHeader* header, const E32ImageHeaderComp* headerComp, const E32ImageHeaderV* headerV, const char* filename, bool compress) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp:331:void dumpE32Image(const char* filename, FILE* in, int flags, const E32ImageHeader* header, const E32ImageHeaderComp* headerComp, const E32ImageHeaderV* headerV) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elf2e32.cpp:331:int main(int argc, char *argv[]) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elf2e32.cpp:804:	finalizeE32Image(out, &header, &headerComp, &headerV, output);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:860:int main(int argc, char *argv[]) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:936:		readHeaders(in, &header, &headerComp, &headerV);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:942:			dumpE32Image(e32input, in, dumpFlags, &header, &headerComp, &headerV);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:944:			finalizeE32Image(in, &header, &headerComp, &headerV, e32input, false);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:1129:	finalizeE32Image(out, &header, &headerComp, &headerV, output);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/gendirective.cpp:40:int main(int argc, char *argv[]) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/genstubs.cpp:192:int main(int argc, char *argv[]) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/getexports.cpp:40:int main(int argc, char *argv[]) {
+
+3. readHeaders IMPLEMENTATION
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-928-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-929-	if (elfinput && !output) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-930-		const char* e32input = elfinput;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-931-		FILE* in = fopen(e32input, "r+b");
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-932-		if (!in) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-933-			perror(e32input);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-934-			return 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-935-		}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:936:		readHeaders(in, &header, &headerComp, &headerV);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-937-		if (headersModified) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-938-			output = elfinput = NULL;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-939-			parseOptions(argv, argc, &header, &headerComp, &headerV, &dlldata, &elfinput, &output, &dumpFlags, &headersModified);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-940-		}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-941-		if (!headersModified || dumpFlags)
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-942-			dumpE32Image(e32input, in, dumpFlags, &header, &headerComp, &headerV);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-943-		if (headersModified) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-944-			finalizeE32Image(in, &header, &headerComp, &headerV, e32input, false);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-945-		} else
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-946-			fclose(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-947-		return 0;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-948-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-949-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-950-	header.uidChecksum = uidCrc(header.uid1, header.uid2, header.uid3);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-951-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-952-	if (!elfinput) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-953-		printf("GnuPoc native elftran replacement\n");
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-954-		printf("nothing to do\n");
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-955-		return 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-956-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-957-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-958-	if (elf_version(EV_CURRENT) == EV_NONE) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-959-		fprintf(stderr, "Elf library out of date\n");
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-960-		return 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-961-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-962-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-963-	int fd = open(elfinput, O_RDONLY);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-964-	if (fd < 0) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-965-		perror(elfinput);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-966-		return 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-967-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-968-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-969-	unlink(output);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-970-	FILE* out = fopen(output, "w+b");
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-971-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-972-	Elf* elf = elf_begin(fd, ELF_C_READ, NULL);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-973-	if (!elf) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-974-		fprintf(stderr, "%s\n", elf_errmsg(elf_errno()));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-975-		close(fd);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-976-		return 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-977-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-978-	Elf_Scn* section = NULL;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-979-	Elf32_Ehdr* ehdr = elf32_getehdr(elf);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-980-	if (!ehdr) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-981-		fprintf(stderr, "%s\n", elf_errmsg(elf_errno()));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-982-		elf_end(elf);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-983-		close(fd);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-984-		return 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-985-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-986-//	findExports(elf, &exportList);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-987-	if (findSymbol(elf, "Symbian$$CPP$$Exception$$Descriptor", &headerV.exceptionDescriptor))
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-988-		headerV.exceptionDescriptor |= 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-989-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-990-	Elf32_Phdr* phdr = elf32_getphdr(elf);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-991-	Elf32_Phdr* dynamicPhdr = NULL;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-992-	for (unsigned int i = 0; i < ehdr->e_phnum; i++, phdr++) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-993-		if ((phdr->p_type == PT_LOAD) && ((phdr->p_flags & (PF_R | PF_X)) == (PF_R | PF_X))) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-994-			header.codeBase = phdr->p_vaddr;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-995-		} else if ((phdr->p_type == PT_LOAD) && ((phdr->p_flags & (PF_R | PF_W)) == (PF_R | PF_W))) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-996-			header.dataBase = phdr->p_vaddr;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-997-			header.bssSize = phdr->p_memsz - phdr->p_filesz;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-998-		} else if (phdr->p_type == PT_DYNAMIC) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-999-			dynamicPhdr = phdr;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1000-		}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1001-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1002-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1003-	fseek(out, header.codeOffset, SEEK_SET);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1004-	while ((section = elf_nextscn(elf, section)) != NULL) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1005-		Elf32_Shdr* shdr;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1006-		if ((shdr = elf32_getshdr(section)) != NULL) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1007-			const char* name = elf_strptr(elf, ehdr->e_shstrndx, shdr->sh_name);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1008-			if ((shdr->sh_flags & SHF_ALLOC) == 0)
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1009-				continue;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1010-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1011-			if (!strcmp(name, ".data") || !strcmp(name, "ER_RW") || !strcmp(name, "ER_ZI"))
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1012-				continue;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1013-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1014-			Elf_Data* data = NULL;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1015-			if ((data = elf_rawdata(section, data)) == NULL || data->d_size == 0 || data->d_buf == 0)
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1016-				continue;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1017-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1018-			if (header.codeBase + header.codeSize < shdr->sh_addr) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1019-				uint32_t pad = shdr->sh_addr - (header.codeBase + header.codeSize);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1020-//				printf("at start of section, missing %d bytes\n", pad);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1021-//				printf("at %x\n", ftell(out));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1022-				for (unsigned int i = 0; i < pad; i++) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1023-					writeUint8(0, out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1024-					header.codeSize++;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1025-					header.textSize++;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1026-				}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1027-			} else if (header.codeBase + header.codeSize > shdr->sh_addr) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1028-				printf("at start of section, %d bytes too far\n", (header.codeBase + header.codeSize) - shdr->sh_addr);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1029-			}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1030-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1031-//			printf("writing section %s at %x\n", name, ftell(out));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1032-			fwrite(data->d_buf, 1, data->d_size, out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1033-			header.codeSize += shdr->sh_size;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1034-			header.textSize += shdr->sh_size;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1035-//			printf("now at %x\n", ftell(out));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1036-		}
+--
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-117-	writeUint32(headerV->caps[1], out);	// 8c
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-118-	writeUint32(headerV->exceptionDescriptor, out);	// 90
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-119-	writeUint32(headerV->spare2, out);	// 94
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-120-	writeUint16(headerV->exportDescSize, out);	// 98
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-121-	writeUint8(headerV->exportDescType, out);	// 9a
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-122-	writeUint8(headerV->exportDesc[0], out);	// 9b
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-123-}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-124-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp:125:void readHeaders(FILE* in, E32ImageHeader* header, E32ImageHeaderComp* headerComp, E32ImageHeaderV* headerV) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-126-	header->uid1                 = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-127-	header->uid2                 = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-128-	header->uid3                 = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-129-	header->uidChecksum          = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-130-	header->signature            = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-131-	header->headerCrc            = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-132-	header->moduleVersion        = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-133-	header->compressionType      = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-134-	header->toolsVersion         = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-135-	header->timeLo               = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-136-	header->timeHi               = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-137-	header->flags                = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-138-	header->codeSize             = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-139-	header->dataSize             = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-140-	header->heapSizeMin          = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-141-	header->heapSizeMax          = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-142-	header->stackSize            = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-143-	header->bssSize              = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-144-	header->entryPoint           = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-145-	header->codeBase             = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-146-	header->dataBase             = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-147-	header->dllRefTableCount     = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-148-	header->exportDirOffset      = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-149-	header->exportDirCount       = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-150-	header->textSize             = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-151-	header->codeOffset           = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-152-	header->dataOffset           = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-153-	header->importOffset         = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-154-	header->codeRelocOffset      = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-155-	header->dataRelocOffset      = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-156-	header->processPriority      = readUint16(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-157-	header->cpuIdentifier        = readUint16(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-158-	headerComp->uncompressedSize = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-159-	headerV->secureId            = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-160-	headerV->vendorId            = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-161-	headerV->caps[0]             = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-162-	headerV->caps[1]             = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-163-	headerV->exceptionDescriptor = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-164-	headerV->spare2              = readUint32(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-165-	headerV->exportDescSize      = readUint16(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-166-	headerV->exportDescType      = readUint8(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-167-	headerV->exportDesc[0]       = readUint8(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-168-}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-169-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-170-const Capability capabilityNames[] = {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-171-	{ "TCB",		0 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-172-	{ "CommDD",		1 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-173-	{ "PowerMgmt",		2 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-174-	{ "MultimediaDD",	3 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-175-	{ "ReadDeviceData",	4 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-176-	{ "WriteDeviceData",	5 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-177-	{ "DRM",		6 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-178-	{ "TrustedUI",		7 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-179-	{ "ProtServ",		8 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-180-	{ "DiskAdmin",		9 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-181-	{ "NetworkControl",	10 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-182-	{ "AllFiles",		11 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-183-	{ "SwEvent",		12 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-184-	{ "NetworkServices",	13 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-185-	{ "LocalServices",	14 },
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-186-	{ "ReadUserData",	15 },
+
+4. finalizeE32Image IMPLEMENTATION
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-936-		readHeaders(in, &header, &headerComp, &headerV);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-937-		if (headersModified) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-938-			output = elfinput = NULL;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-939-			parseOptions(argv, argc, &header, &headerComp, &headerV, &dlldata, &elfinput, &output, &dumpFlags, &headersModified);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-940-		}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-941-		if (!headersModified || dumpFlags)
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-942-			dumpE32Image(e32input, in, dumpFlags, &header, &headerComp, &headerV);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-943-		if (headersModified) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:944:			finalizeE32Image(in, &header, &headerComp, &headerV, e32input, false);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-945-		} else
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-946-			fclose(in);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-947-		return 0;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-948-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-949-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-950-	header.uidChecksum = uidCrc(header.uid1, header.uid2, header.uid3);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-951-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-952-	if (!elfinput) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-953-		printf("GnuPoc native elftran replacement\n");
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-954-		printf("nothing to do\n");
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-955-		return 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-956-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-957-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-958-	if (elf_version(EV_CURRENT) == EV_NONE) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-959-		fprintf(stderr, "Elf library out of date\n");
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-960-		return 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-961-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-962-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-963-	int fd = open(elfinput, O_RDONLY);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-964-	if (fd < 0) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-965-		perror(elfinput);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-966-		return 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-967-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-968-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-969-	unlink(output);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-970-	FILE* out = fopen(output, "w+b");
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-971-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-972-	Elf* elf = elf_begin(fd, ELF_C_READ, NULL);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-973-	if (!elf) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-974-		fprintf(stderr, "%s\n", elf_errmsg(elf_errno()));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-975-		close(fd);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-976-		return 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-977-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-978-	Elf_Scn* section = NULL;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-979-	Elf32_Ehdr* ehdr = elf32_getehdr(elf);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-980-	if (!ehdr) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-981-		fprintf(stderr, "%s\n", elf_errmsg(elf_errno()));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-982-		elf_end(elf);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-983-		close(fd);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-984-		return 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-985-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-986-//	findExports(elf, &exportList);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-987-	if (findSymbol(elf, "Symbian$$CPP$$Exception$$Descriptor", &headerV.exceptionDescriptor))
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-988-		headerV.exceptionDescriptor |= 1;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-989-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-990-	Elf32_Phdr* phdr = elf32_getphdr(elf);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-991-	Elf32_Phdr* dynamicPhdr = NULL;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-992-	for (unsigned int i = 0; i < ehdr->e_phnum; i++, phdr++) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-993-		if ((phdr->p_type == PT_LOAD) && ((phdr->p_flags & (PF_R | PF_X)) == (PF_R | PF_X))) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-994-			header.codeBase = phdr->p_vaddr;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-995-		} else if ((phdr->p_type == PT_LOAD) && ((phdr->p_flags & (PF_R | PF_W)) == (PF_R | PF_W))) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-996-			header.dataBase = phdr->p_vaddr;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-997-			header.bssSize = phdr->p_memsz - phdr->p_filesz;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-998-		} else if (phdr->p_type == PT_DYNAMIC) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-999-			dynamicPhdr = phdr;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1000-		}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1001-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1002-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1003-	fseek(out, header.codeOffset, SEEK_SET);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1004-	while ((section = elf_nextscn(elf, section)) != NULL) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1005-		Elf32_Shdr* shdr;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1006-		if ((shdr = elf32_getshdr(section)) != NULL) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1007-			const char* name = elf_strptr(elf, ehdr->e_shstrndx, shdr->sh_name);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1008-			if ((shdr->sh_flags & SHF_ALLOC) == 0)
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1009-				continue;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1010-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1011-			if (!strcmp(name, ".data") || !strcmp(name, "ER_RW") || !strcmp(name, "ER_ZI"))
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1012-				continue;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1013-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1014-			Elf_Data* data = NULL;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1015-			if ((data = elf_rawdata(section, data)) == NULL || data->d_size == 0 || data->d_buf == 0)
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1016-				continue;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1017-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1018-			if (header.codeBase + header.codeSize < shdr->sh_addr) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1019-				uint32_t pad = shdr->sh_addr - (header.codeBase + header.codeSize);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1020-//				printf("at start of section, missing %d bytes\n", pad);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1021-//				printf("at %x\n", ftell(out));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1022-				for (unsigned int i = 0; i < pad; i++) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1023-					writeUint8(0, out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1024-					header.codeSize++;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1025-					header.textSize++;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1026-				}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1027-			} else if (header.codeBase + header.codeSize > shdr->sh_addr) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1028-				printf("at start of section, %d bytes too far\n", (header.codeBase + header.codeSize) - shdr->sh_addr);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1029-			}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1030-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1031-//			printf("writing section %s at %x\n", name, ftell(out));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1032-			fwrite(data->d_buf, 1, data->d_size, out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1033-			header.codeSize += shdr->sh_size;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1034-			header.textSize += shdr->sh_size;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1035-//			printf("now at %x\n", ftell(out));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1036-		}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1037-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1038-	if (header.codeSize & 3) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1039-		uint32_t pad = 4 - (header.codeSize & 3);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1040-//		printf("padding %d bytes\n", pad);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1041-//		printf("at %x\n", ftell(out));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1042-		for (unsigned int i = 0; i < pad; i++) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1043-			writeUint8(0, out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1044-			header.codeSize++;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1045-			header.textSize++;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1046-		}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1047-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1048-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1049-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1050-	while ((section = elf_nextscn(elf, section)) != NULL) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1051-		Elf32_Shdr* shdr;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1052-		if ((shdr = elf32_getshdr(section)) != NULL) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1053-			const char* name = elf_strptr(elf, ehdr->e_shstrndx, shdr->sh_name);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1054-			if (strcmp(name, ".data") && strcmp(name, "ER_RW"))
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1055-				continue;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1056-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1057-			Elf_Data* data = NULL;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1058-			if ((data = elf_rawdata(section, data)) == NULL || data->d_size == 0 || data->d_buf == 0)
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1059-				continue;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1060-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1061-//			printf("writing data section %s at %x\n", name, ftell(out));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1062-			header.dataOffset = ftell(out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1063-			fwrite(data->d_buf, 1, data->d_size, out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1064-			header.dataSize += shdr->sh_size;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1065-//			printf("now at %x\n", ftell(out));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1066-/*
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1067-			if (data->d_size & 3) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1068-				uint32_t pad = 4 - (data->d_size & 3);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1069-				for (int i = 0; i < pad; i++) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1070-					writeUint8(0, out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1071-					header.dataSize++;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1072-				}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1073-			}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1074-*/
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1075-		}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1076-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1077-	if (header.dataSize & 3) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1078-		uint32_t pad = 4 - (header.dataSize & 3);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1079-		for (unsigned int i = 0; i < pad; i++)
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1080-			writeUint8(0, out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1081-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1082-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1083-	header.importOffset = ftell(out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1084-
+--
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1121-		dataRelocationList.write(out, &header);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1122-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1123-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1124-	headerComp.uncompressedSize = ftell(out) - header.codeOffset;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1125-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1126-	elf_end(elf);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1127-	close(fd);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1128-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp:1129:	finalizeE32Image(out, &header, &headerComp, &headerV, output);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1130-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1131-	return 0;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1132-}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp-1133-
+--
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-288-//	uint32_t crc1 = crc32(0, buf1, 6);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-289-//	uint32_t crc2 = crc32(0, buf2, 6);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-290-	uint16_t crc1 = crcSlow(buf1, 6);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-291-	uint16_t crc2 = crcSlow(buf2, 6);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-292-	return (crc1<<16) | crc2;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-293-}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-294-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-295-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp:296:void finalizeE32Image(FILE* out, E32ImageHeader* header, const E32ImageHeaderComp* headerComp, const E32ImageHeaderV* headerV, const char* filename, bool compress) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-297-	fseek(out, 0, SEEK_SET);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-298-	header->headerCrc = KImageCrcInitialiser;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-299-#define CRCSIZE 0x9c
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-300-	writeHeaders(out, header, headerComp, headerV);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-301-	uint8_t buf[CRCSIZE];
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-302-	fseek(out, 0, SEEK_SET);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-303-	fread(buf, 1, CRCSIZE, out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-304-	header->headerCrc = ~crc32(0xffffffff, buf, CRCSIZE);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-305-	fseek(out, 0, SEEK_SET);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-306-	writeHeaders(out, header, headerComp, headerV);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-307-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-308-	if (header->compressionType == KUidCompressionDeflate && compress) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-309-		fseek(out, 0, SEEK_END);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-310-		uint32_t len = ftell(out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-311-		len -= CRCSIZE;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-312-		uint8_t* headerData = (uint8_t*) malloc(CRCSIZE);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-313-		uint8_t* data = (uint8_t*) malloc(len);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-314-		fseek(out, 0, SEEK_SET);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-315-		fread(headerData, 1, CRCSIZE, out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-316-		fread(data, 1, len, out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-317-		fclose(out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-318-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-319-		ofstream stream(filename, ios_base::binary | ios_base::out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-320-		stream.write((const char*) headerData, CRCSIZE);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-321-		DeflateCompress((char*) data, len, stream);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-322-		stream.close();
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-323-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-324-		free(data);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-325-		free(headerData);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-326-	} else {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-327-		fclose(out);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-328-	}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-329-}
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-330-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-331-void dumpE32Image(const char* filename, FILE* in, int flags, const E32ImageHeader* header, const E32ImageHeaderComp* headerComp, const E32ImageHeaderV* headerV) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-332-	if (!flags)
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-333-		flags = KDumpFlagHeader | KDumpFlagSecurity | KDumpFlagCode | KDumpFlagData | KDumpFlagExport | KDumpFlagImport;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-334-
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-335-	FILE* out = stdout;
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-336-	fprintf(out, "E32ImageFile '%s'\n", filename);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-337-	if (flags & KDumpFlagHeader) {
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-338-		fprintf(out, "V%d.%02d(%d)\tTime Stamp: %08x,%08x\n", header->toolsVersion & 0xff, (header->toolsVersion >> 8) & 0xff, (header->toolsVersion >> 16) & 0xffff, header->timeHi, header->timeLo);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-339-		fprintf(out, "EPOC %s for %s CPU\n", header->flags & KImageDll ? "Dll" : "Exe", header->cpuIdentifier == ECpuArmV4 ? "ARMV4" : (header->cpuIdentifier == ECpuArmV5 ? "ARMV5" : "Unknown"));
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-340-		fprintf(out, "Flags:\t%08x\n", header->flags);
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-341-		fprintf(out, "Priority %s\n", header->processPriority == EPriorityForeground ? "Foreground" : "Unknown");
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-342-		// Entry points are not called
+/data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/e32image.cpp-343-		// Image header is format 2
+
+5. OUTPUT AND FILE OPERATIONS
+549:				fseek(out, offset, SEEK_SET);
+552:				if (fread(buf, 1, sizeof(buf), out) == sizeof(buf)) {
+931:		FILE* in = fopen(e32input, "r+b");
+936:		readHeaders(in, &header, &headerComp, &headerV);
+944:			finalizeE32Image(in, &header, &headerComp, &headerV, e32input, false);
+946:			fclose(in);
+969:	unlink(output);
+970:	FILE* out = fopen(output, "w+b");
+1003:	fseek(out, header.codeOffset, SEEK_SET);
+1032:			fwrite(data->d_buf, 1, data->d_size, out);
+1063:			fwrite(data->d_buf, 1, data->d_size, out);
+1091:		fclose(out);
+1094:		unlink(output);
+1111:	fseek(out, header.importOffset, SEEK_SET);
+1129:	finalizeE32Image(out, &header, &headerComp, &headerV, output);
+
+6. OUTPUT POINTER VALIDATION CONTEXT
+122-		free(data);
+123-		return NULL;
+124-	}
+125-
+126-	Elf_Data* out = elf32_xlatetom(data, &indata, ehdr->e_ident[EI_DATA]);
+127:	if (!out) {
+128-		fprintf(stderr, "%s\n", elf_errmsg(elf_errno()));
+129-		free(data->d_buf);
+130-		free(data);
+131-		return NULL;
+132-	}
+133-	return data;
+134-#else
+135-	return elf_getdata_rawchunk(elf, offset, size, type);
+--
+227-		return NULL;
+228-
+229-	int len = end - name;
+230-	char* out = (char*) malloc(len + 1);
+231-
+232:	if (!out)
+233-		return NULL;
+234-
+235-	memcpy(out, name, len);
+236-	out[len] = '\0';
+237-
+238-	end += 7;
+239-
+240-	unsigned int value = 0;
+--
+915-	headerV.spare2 = 0;
+916-	headerV.exportDescSize = 0; // FIXME: do we need to set this sometime?
+917-	headerV.exportDescType = KImageHdr_ExpD_NoHoles;
+918-	headerV.exportDesc[0] = 0; // FIXME
+919-
+920:	const char* output = NULL;
+921-	const char* elfinput = NULL;
+922-	int dumpFlags = 0;
+923-	bool headersModified = false;
+924-
+925-	int ret;
+926-	if ((ret = parseOptions(argv, argc, &header, &headerComp, &headerV, &dlldata, &elfinput, &output, &dumpFlags, &headersModified)) != 0)
+927-		return ret;
+928-
+--
+964-	if (fd < 0) {
+965-		perror(elfinput);
+966-		return 1;
+967-	}
+968-
+969:	unlink(output);
+970:	FILE* out = fopen(output, "w+b");
+971-
+972-	Elf* elf = elf_begin(fd, ELF_C_READ, NULL);
+973-	if (!elf) {
+974-		fprintf(stderr, "%s\n", elf_errmsg(elf_errno()));
+975-		close(fd);
+976-		return 1;
+977-	}
+978-	Elf_Scn* section = NULL;
+--
+1089-		fprintf(stderr,
+1090-			"elftran: refusing to finalize E32 after dynamic parse failure\n");
+1091-		fclose(out);
+1092-		elf_end(elf);
+1093-		close(fd);
+1094:		unlink(output);
+1095-		return 1;
+1096-	}
+1097-
+1098-	if ((header.flags & KImageDll) && !dlldata) {
+1099-		// On S60 5.0, this is an error
+1100-		if (header.dataSize > 0) {
+1101-			printf("Dll %s has initialized data.\n", elfinput);
+1102-		} else if (header.bssSize > 0) {
+
+7. ARGUMENT PARSING FINAL CONTEXT
+	}
+
+	fprintf(stderr, "elftran: DLL import libraries detected=%u\n",
+		(unsigned int)importList.numLibraries());
+
+	freeElfData(relData);
+	freeElfData(strtabData);
+	freeElfData(symtabData);
+	freeElfData(data);
+
+	return parseError;
+}
+
+int parseOptions(char** argv, int argc, E32ImageHeader* header, E32ImageHeaderComp* headerComp, E32ImageHeaderV* headerV, int* dlldata, const char** elfinput, const char** output, int* dumpFlags, bool* headersModified) {
+	for (int i = 1; i < argc; i++) {
+		const char* option = argv[i];
+		int requiredArgs = 0;
+
+		if (!strcmp(option, "-heap")) {
+			requiredArgs = 2;
+		} else if (!strcmp(option, "-sid") ||
+		           !strcmp(option, "-uid1") ||
+		           !strcmp(option, "-uid2") ||
+		           !strcmp(option, "-uid3") ||
+		           !strcmp(option, "-vid") ||
+		           !strcmp(option, "-capability") ||
+		           !strcmp(option, "-fpu") ||
+		           !strcmp(option, "-stack") ||
+		           !strcmp(option, "-version") ||
+		           !strcmp(option, "-compressionmethod") ||
+		           !strcmp(option, "-codepaging") ||
+		           !strcmp(option, "-datapaging") ||
+		           !strcmp(option, "-dump")) {
+			requiredArgs = 1;
+		}
+
+		if (requiredArgs && i + requiredArgs >= argc) {
+			fprintf(stderr, "elftran: option %s requires %d argument(s)\\n",
+			        option, requiredArgs);
+			return 1;
+		}
+
+		if (requiredArgs) {
+			for (int n = 1; n <= requiredArgs; n++) {
+				if (argv[i + n][0] == '-') {
+					fprintf(stderr, "elftran: missing argument for %s before %s\\n",
+					        option, argv[i + n]);
+					return 1;
+				}
+			}
+		}
+
+		if (!strcmp(option, "-sid")) {
+			headerV->secureId = strtoul(argv[i + 1], NULL, 0);
+			i++;
+		} else if (!strcmp(option, "-uid1")) {
+			header->uid1 = strtoul(argv[i + 1], NULL, 0);
+			i++;
+		} else if (!strcmp(option, "-uid2")) {
+			header->uid2 = strtoul(argv[i + 1], NULL, 0);
+			i++;
+		} else if (!strcmp(option, "-uid3")) {
+			header->uid3 = strtoul(argv[i + 1], NULL, 0);
+			i++;
+		} else if (!strcmp(option, "-vid")) {
+			headerV->vendorId = strtoul(argv[i + 1], NULL, 0);
+			i++;
+		} else if (!strcmp(option, "-capability")) {
+			getCapabilities(argv[i + 1], headerV->caps);
+			i++;
+		} else if (!strcmp(option, "-fpu")) {
+			if (!strcmp(argv[i + 1], "softvfp")) {
+				header->flags = (header->flags & ~KImageHWFloatMask);
+			} else if (!strcmp(argv[i + 1], "vfpv2")) {
+				header->flags = (header->flags & ~KImageHWFloatMask) | KImageHWFloat_VFPv2;
+			} else {
+				fprintf(stderr, "elftran: unknown argument for -fpu: %s\\n", argv[i + 1]);
+				return 1;
+			}
+			i++;
+		} else if (!strcmp(option, "-heap")) {
+			header->heapSizeMin = strtoul(argv[i + 1], NULL, 0);
+			header->heapSizeMax = strtoul(argv[i + 2], NULL, 0);
+			i += 2;
+		} else if (!strcmp(option, "-stack")) {
+			header->stackSize = strtoul(argv[i + 1], NULL, 0);
+			i++;
+		} else if (!strcmp(option, "-nocompress")) {
+			header->compressionType = 0;
+		} else if (!strcmp(option, "-compress")) {
+			header->compressionType = KUidCompressionDeflate;
+		} else if (!strcmp(option, "-nocall") || !strcmp(option, "-nocallentrypoint")) {
+			header->flags |= KImageNoCallEntryPoint;
+		} else if (!strcmp(option, "-call") || !strcmp(option, "-callentrypoint")) {
+			header->flags &= ~KImageNoCallEntryPoint;
+		} else if (!strcmp(option, "-fixed")) {
+		} else if (!strcmp(option, "-allowdlldata")) {
+			*dlldata = 1;
+		} else if (!strcmp(option, "-version")) {
+			int major = 10, minor = 0;
+			if (sscanf(argv[i + 1], "%d.%d", &major, &minor) < 1) {
+				fprintf(stderr, "elftran: invalid -version value: %s\\n", argv[i + 1]);
+				return 1;
+			}
+			header->moduleVersion = (major << 16) | minor;
+			i++;
+		} else if (!strcmp(option, "-compressionmethod")) {
+			if (!strcmp(argv[i + 1], "none"))
+				header->compressionType = 0;
+			else if (!strcmp(argv[i + 1], "deflate"))
+				header->compressionType = KUidCompressionDeflate;
+			else if (!strcmp(argv[i + 1], "bytepair")) {
+				fprintf(stderr, "elftran: bytepair compression not supported\\n");
+				return 1;
+			} else {
+				fprintf(stderr, "elftran: unknown compression method: %s\\n", argv[i + 1]);
+				return 1;
+			}
+			i++;
+		} else if (!strcmp(option, "-defaultpaged")) {
+		} else if (!strcmp(option, "-unpaged")) {
+			header->flags |= KImageUnpaged;
+		} else if (!strcmp(option, "-paged")) {
+			header->flags |= KImagePaged;
+		} else if (!strcmp(option, "-sym_name_lkup")) {
+		} else if (!strcmp(option, "-debuggable")) {
+			header->flags |= KImageDebuggable;
+		} else if (!strcmp(option, "-codepaging")) {
+			if (!strcmp(argv[i + 1], "paged")) {
+				header->flags |= KImagePaged;
+			} else if (!strcmp(argv[i + 1], "unpaged")) {
+				header->flags |= KImageUnpaged;
+			} else if (!strcmp(argv[i + 1], "default")) {
+				header->flags &= ~(KImageUnpaged | KImagePaged);
+			} else {
+				fprintf(stderr, "elftran: unsupported -codepaging value: %s\\n", argv[i + 1]);
+				return 1;
+			}
+			i++;
+		} else if (!strcmp(option, "-datapaging")) {
+			if (!strcmp(argv[i + 1], "paged")) {
+				header->flags |= KImageDataPaged;
+			} else if (!strcmp(argv[i + 1], "unpaged")) {
+				header->flags |= KImageDataUnpaged;
+			} else if (!strcmp(argv[i + 1], "default")) {
+				header->flags &= ~(KImageDataUnpaged | KImageDataPaged);
+			} else {
+				fprintf(stderr, "elftran: unsupported -datapaging value: %s\\n", argv[i + 1]);
+				return 1;
+			}
+			i++;
+		} else if (!strcmp(option, "-smpsafe")) {
+			header->flags |= KImageSMPSafe;
+		} else if (!strcmp(option, "-dump")) {
+			for (const char* c = argv[i + 1]; *c; c++) {
+				if (tolower(*c) == 'h')
+					*dumpFlags |= KDumpFlagHeader;
+				else if (tolower(*c) == 's')
+					*dumpFlags |= KDumpFlagSecurity;
+				else if (tolower(*c) == 'c')
+					*dumpFlags |= KDumpFlagCode;
+				else if (tolower(*c) == 'd')
+					*dumpFlags |= KDumpFlagData;
+				else if (tolower(*c) == 'e')
+					*dumpFlags |= KDumpFlagExport;
+				else if (tolower(*c) == 'i')
+					*dumpFlags |= KDumpFlagImport;
+			}
+			i++;
+			continue;
+		} else {
+			if (option[0] == '-') {
+				fprintf(stderr, "elftran: unhandled parameter %s\\n", option);
+				return 1;
+			}
+			if (!*elfinput)
+				*elfinput = option;
+			else if (!*output)
+				*output = option;
+			else {
+				fprintf(stderr, "elftran: unexpected extra positional argument: %s\\n", option);
+				return 1;
+			}
+			continue;
+		}
+		*headersModified = true;
+	}
+	return 0;
+}
+
+int main(int argc, char *argv[]) {
+
+8. SAFE INPUT-WITHOUT-OUTPUT TEST
+RC=0
+FIXTURE_BEFORE=97c2c8211790ab7749446e198bb58078a7ce291fa55bb0bf05546b0c925e80b7
+FIXTURE_AFTER=97c2c8211790ab7749446e198bb58078a7ce291fa55bb0bf05546b0c925e80b7
+FIXTURE_UNCHANGED=YES
+--- LOG ---
+E32ImageFile '/data/data/com.termux/files/home/symbian-abi1-v63-work/fixtures/control.elf'
+V128.07(0)	Time Stamp: 00200034,04000000
+EPOC Dll for Unknown CPU
+Flags:	00280003
+Priority Unknown
+Image is compressed using an unknown algorithm
+Uncompressed size 00008134
+Image FPU support : Other
+Pageability : Default
+Secure ID: 00008098
+Vendor ID: 00000010
+Capabilities: 00000006 00000020
+              WriteDeviceData
+Exception Descriptor Offset:  00000008
+Module Version: 0.0
+Uids:		464c457f 00010101 00000000 (00000000)
+Header CRC:	00000001
+File Size:	00008134
+Code Size:	00130016
+Data Size:	00000002
+Compression:	00000034
+Min Heap Size:	00000140
+Max Heap Size:	00000000
+Stack Size:	00000000
+Code link addr:	00000006
+Data link addr:	00000004
+Code reloc offset:	00000004
+Data reloc offset:	00000001
+
+
+9. SOURCE-LEVEL SAFETY CHECKS
+output_null_check_before_unlink=NOT_FOUND
+fopen_output_null_check=PRESENT
+elfinput_null_check=PRESENT
+dynamic_failure_cleanup_unlink=PRESENT
+
+10. BASELINE HASH RECHECK
+f948c8ce73f690f9a8a59b7f0a8461449c5d74aedccadf5f7f42ff03079b80b5  /data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran.cpp
+5dfb0888901823e2f152e0d6c03e9cb37c218185030f58f882026fcdf002523f  /data/data/com.termux/files/home/symbian-abi1-v76-work/elf2e32/elftran
+97c2c8211790ab7749446e198bb58078a7ce291fa55bb0bf05546b0c925e80b7  /data/data/com.termux/files/home/symbian-abi1-v63-work/fixtures/control.elf
+
+11. WORKSPACE INVENTORY
+/data/data/com.termux/files/home/symbian-abi1-v78-work/input_without_output.log 797 bytes
+
+12. FINE REPORT
+REPORT=/storage/emulated/0/SYMBIAN_ELFTRAN_MAIN_FLOW_AUDIT_V78.TXT
+============================================================
